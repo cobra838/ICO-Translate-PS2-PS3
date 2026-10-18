@@ -1,21 +1,18 @@
-"""Lossless unpack/repack of ICO PAL DATA.DF, including nested DF archives.
+"""Unpack or pack the complete top level of ICO PAL DATA.DF.
 
-Only the observed SCES-50760 layout is supported. No command overwrites files.
+Nested DF and JIM files remain untouched. Packing reads every extracted file.
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
+import shutil
 import struct
-import zlib
 from dataclasses import dataclass
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 
-
-ROOT_RECORD = 40
-INNER_RECORD = 0x224
+RECORD = 40
 ALIGNMENT = 2048
 CHUNK = 1024 * 1024
 
@@ -28,318 +25,215 @@ class Entry:
     size: int
 
 
-def digest(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
-def file_digest(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as stream:
-        while block := stream.read(CHUNK):
-            h.update(block)
-    return h.hexdigest()
-
-
-def safe_name(raw: bytes) -> str:
-    name = raw.split(b"\0", 1)[0].decode("ascii")
-    parts = PurePosixPath(name).parts
-    if not name or name.startswith("/") or "\\" in name or not parts:
-        raise ValueError(f"unsafe archive name: {name!r}")
-    if not all(c.isalnum() or c in "_-./" for c in name):
-        raise ValueError(f"unexpected archive name: {name!r}")
-    return name
-
-
-def inside(base: Path, relative: str) -> Path:
-    path = base / relative
-    if not path.resolve().is_relative_to(base.resolve()):
-        raise ValueError(f"path outside unpack directory: {relative}")
-    return path
-
-
-def root_entries(stream) -> tuple[list[Entry], int]:
-    stream.seek(0, 2)
-    archive_size = stream.tell()
-    stream.seek(0)
-    count_bytes = stream.read(4)
-    if len(count_bytes) != 4:
+def table(prefix: bytes) -> list[Entry]:
+    if len(prefix) < 4:
         raise ValueError("short DATA.DF header")
-    count = struct.unpack("<I", count_bytes)[0]
-    if not 0 < count < 10000 or 4 + count * ROOT_RECORD > archive_size:
-        raise ValueError("invalid DATA.DF root table")
+    count = struct.unpack_from("<I", prefix)[0]
+    if not 0 < count < 10000 or 4 + count * RECORD > len(prefix):
+        raise ValueError("invalid DATA.DF table")
     rows = []
     for index in range(count):
-        row = stream.read(ROOT_RECORD)
-        name = safe_name(row[:32])
-        offset, size = struct.unpack_from("<II", row, 32)
+        start = 4 + index * RECORD
+        name = prefix[start:start + 32].split(b"\0", 1)[0].decode("ascii")
+        if not name or "/" in name or "\\" in name or name in {".", ".."}:
+            raise ValueError(f"unsafe name at index {index}: {name!r}")
+        offset, size = struct.unpack_from("<II", prefix, start + 32)
+        if not size:
+            raise ValueError(f"empty entry at index {index}")
         rows.append(Entry(index, name, offset, size))
-    previous_end = 4 + count * ROOT_RECORD
+    if rows[0].offset != len(prefix):
+        raise ValueError("header length does not match first file offset")
+    previous_end = len(prefix)
     for row in rows:
-        if row.offset < previous_end or row.offset + row.size > archive_size or row.size == 0:
-            raise ValueError(f"invalid root extent at {row.index}: {row.name}")
+        if row.offset < previous_end:
+            raise ValueError(f"overlapping entry at index {row.index}")
         previous_end = row.offset + row.size
-    return rows, archive_size
+    return rows
 
 
-def inner_entries(data: bytes) -> tuple[list[Entry], int]:
-    if len(data) < 16:
-        raise ValueError("short nested DF header")
-    count, special_offset = struct.unpack_from("<II", data)
-    table_end = 16 + count * INNER_RECORD
-    if not 0 < count < 10000 or table_end > len(data):
-        raise ValueError("invalid nested DF table")
-    rows = []
-    previous_end = table_end
-    for index in range(count):
-        start = 16 + index * INNER_RECORD
-        name = safe_name(data[start + 16 : start + 16 + 0x200])
-        size = struct.unpack_from("<I", data, start + 12)[0]
-        offset = struct.unpack_from("<I", data, start + 0x214)[0]
-        if offset != previous_end or offset + size > len(data) or size % 16:
-            raise ValueError(f"invalid nested extent at {index}: {name}")
-        rows.append(Entry(index, name, offset, size))
-        previous_end = offset + size
-    if previous_end != len(data) or special_offset not in {r.offset for r in rows}:
-        raise ValueError("unsupported nested DF layout")
-    return rows, special_offset
+def read_table(source) -> tuple[bytes, list[Entry], int]:
+    source.seek(0, 2)
+    total = source.tell()
+    source.seek(0)
+    count_data = source.read(4)
+    if len(count_data) != 4:
+        raise ValueError("short DATA.DF header")
+    count = struct.unpack("<I", count_data)[0]
+    if not 0 < count < 10000:
+        raise ValueError("invalid DATA.DF entry count")
+    source.seek(4)
+    records = source.read(count * RECORD)
+    if len(records) != count * RECORD:
+        raise ValueError("short DATA.DF table")
+    first_offset = struct.unpack_from("<I", records, 32)[0]
+    if first_offset < 4 + count * RECORD or first_offset > total:
+        raise ValueError("invalid first file offset")
+    source.seek(0)
+    prefix = source.read(first_offset)
+    rows = table(prefix)
+    if rows[-1].offset + rows[-1].size > total:
+        raise ValueError("last file exceeds DATA.DF")
+    return prefix, rows, total
 
 
-def read_at(stream, offset: int, size: int) -> bytes:
-    stream.seek(offset)
-    data = stream.read(size)
-    if len(data) != size:
-        raise EOFError(f"wanted {size} bytes at {offset}")
-    return data
+def copy_at(source, destination, offset: int, size: int) -> None:
+    source.seek(offset)
+    while size:
+        block = source.read(min(size, CHUNK))
+        if not block:
+            raise EOFError(f"short read at {offset}")
+        destination.write(block)
+        size -= len(block)
 
 
-def write_new(path: Path, data: bytes) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("xb") as stream:
-        stream.write(data)
-
-
-def unpack(archive: Path, target: Path) -> None:
-    # Refuse reuse: old edits and a new manifest must never be silently mixed.
-    target.mkdir(parents=True, exist_ok=False)
-    manifest = {"format": "ico-pal-df-v1", "archive_size": archive.stat().st_size, "roots": []}
-    with archive.open("rb") as source:
-        roots, total_size = root_entries(source)
-        manifest["archive_size"] = total_size
-        prefix = read_at(source, 0, roots[0].offset)
-        write_new(target / "layout/prefix.bin", prefix)
-        manifest["prefix_sha256"] = digest(prefix)
-        for row in roots:
-            raw = read_at(source, row.offset, row.size)
-            label = f"{row.index:04}_{row.name}"
-            raw_path = f"root/{label}"
-            write_new(target / raw_path, raw)
-            item = {
-                "index": row.index,
-                "name": row.name,
-                "offset": row.offset,
-                "size": row.size,
-                "raw_path": raw_path,
-                "raw_sha256": digest(raw),
-            }
-            if row.name.upper().endswith(".DF"):
-                data = zlib.decompress(raw, -15)
-                members, special_offset = inner_entries(data)
-                item["special_index"] = next(r.index for r in members if r.offset == special_offset)
-                item["members"] = []
-                for member in members:
-                    source_name = PurePosixPath(member.name)
-                    # Some original names contain ../; encode it as a literal
-                    # directory name so it cannot escape the extraction tree.
-                    parts = ["__parent__" if part == ".." else part for part in source_name.parts]
-                    relative = PurePosixPath("nested", label, *parts[:-1],
-                                             f"{member.index:05}_{parts[-1]}").as_posix()
-                    content = data[member.offset : member.offset + member.size]
-                    write_new(target / relative, content)
-                    item["members"].append({
-                        "index": member.index,
-                        "name": member.name,
-                        "offset": member.offset,
-                        "size": member.size,
-                        "path": relative,
-                        "sha256": digest(content),
-                    })
-            manifest["roots"].append(item)
-            next_offset = roots[row.index + 1].offset if row.index + 1 < len(roots) else total_size
-            gap = read_at(source, row.offset + row.size, next_offset - row.offset - row.size)
-            write_new(target / f"layout/gaps/{row.index:04}.bin", gap)
-            print(f"[{row.index + 1}/{len(roots)}] {row.name}", flush=True)
-    write_new(target / "manifest.json", (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
-    print(f"Unpacked {len(roots)} root entries to {target}")
-
-
-def rebuild_inner(original: bytes, item: dict, base: Path) -> bytes | None:
-    rows, special_offset = inner_entries(original)
-    listed = item["members"]
-    if len(rows) != len(listed):
-        raise ValueError(f"member count changed in {item['name']}")
-    replacement = []
-    changed = False
-    for row, metadata in zip(rows, listed):
-        if row.index != metadata["index"] or row.name != metadata["name"]:
-            raise ValueError(f"manifest mismatch in {item['name']}")
-        data = inside(base, metadata["path"]).read_bytes()
-        if len(data) % 16:
-            raise ValueError(f"{metadata['path']}: size must be a multiple of 16 bytes")
-        replacement.append(data)
-        changed |= digest(data) != metadata["sha256"]
-    if not changed:
-        return None
-    table_end = 16 + len(rows) * INNER_RECORD
-    rebuilt = bytearray(original[:table_end])
-    special_index = item["special_index"]
-    if rows[special_index].offset != special_offset:
-        raise ValueError(f"special offset mismatch in {item['name']}")
-    for row, data in zip(rows, replacement):
-        offset = len(rebuilt)
-        start = 16 + row.index * INNER_RECORD
-        struct.pack_into("<I", rebuilt, start + 12, len(data))
-        struct.pack_into("<I", rebuilt, start + 0x214, offset)
-        if row.index == special_index:
-            struct.pack_into("<I", rebuilt, 4, offset)
-        rebuilt.extend(data)
-    inner_entries(rebuilt)
-    compressor = zlib.compressobj(level=9, wbits=-15)
-    return compressor.compress(rebuilt) + compressor.flush()
-
-
-def stream_copy(source: Path, destination) -> None:
-    with source.open("rb") as stream:
-        while block := stream.read(CHUNK):
-            destination.write(block)
-
-
-def pad_to(stream, offset: int) -> None:
-    if stream.tell() > offset:
+def pad_to(destination, offset: int) -> None:
+    remaining = offset - destination.tell()
+    if remaining < 0:
         raise ValueError("archive layout overlap")
-    remaining = offset - stream.tell()
     while remaining:
-        part = min(CHUNK, remaining)
-        stream.write(b"\0" * part)
-        remaining -= part
+        length = min(remaining, CHUNK)
+        destination.write(b"\0" * length)
+        remaining -= length
 
 
-def align(value: int) -> int:
-    return (value + ALIGNMENT - 1) // ALIGNMENT * ALIGNMENT
+def file_name(row: Entry) -> str:
+    return row.name
 
 
-def pack(folder: Path, output: Path, fixed_size: bool) -> None:
+def list_archive(archive: Path) -> None:
+    with archive.open("rb") as source:
+        _, rows, _ = read_table(source)
+    for row in rows:
+        print(f"{row.index:04}  {row.size:>10}  {row.name}")
+
+
+def unpack(archive: Path, folder: Path) -> None:
+    if folder.exists():
+        raise FileExistsError(f"output folder already exists: {folder}")
+    with archive.open("rb") as source:
+        prefix, rows, total = read_table(source)
+        folder.mkdir(parents=True)
+        files = folder / "files"
+        gaps = folder / "layout" / "gaps"
+        files.mkdir()
+        gaps.mkdir(parents=True)
+        (folder / "layout" / "prefix.bin").write_bytes(prefix)
+        for index, row in enumerate(rows):
+            target = files / file_name(row)
+            if not target.exists():
+                with target.open("xb") as destination:
+                    copy_at(source, destination, row.offset, row.size)
+            next_offset = rows[index + 1].offset if index + 1 < len(rows) else total
+            with (gaps / f"{index:04}.bin").open("xb") as destination:
+                copy_at(source, destination, row.offset + row.size,
+                        next_offset - row.offset - row.size)
+            print(f"{index + 1}/{len(rows)}  {row.name}", flush=True)
+    manifest = {
+        "format": "ico-pal-data-df-v1",
+        "archive_size": total,
+        "entries": [{"index": row.index, "name": row.name,
+                     "offset": row.offset, "size": row.size} for row in rows],
+    }
+    (folder / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Unpacked {len(rows)} entries ({len({row.name.casefold() for row in rows})} unique files) to {folder}")
+
+
+def pack(folder: Path, output: Path) -> None:
+    if output.exists():
+        raise FileExistsError(f"output already exists: {output}")
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
-    if manifest.get("format") != "ico-pal-df-v1":
-        raise ValueError("unsupported manifest format")
-    prefix = (folder / "layout/prefix.bin").read_bytes()
-    if digest(prefix) != manifest["prefix_sha256"]:
-        raise ValueError("layout/prefix.bin was changed")
-    roots = manifest["roots"]
-    if struct.unpack_from("<I", prefix)[0] != len(roots):
-        raise ValueError("root table count mismatch")
-    payloads: list[tuple[Path | bytes, int, bool]] = []
-    for index, item in enumerate(roots):
-        if item["index"] != index:
-            raise ValueError("root index mismatch")
-        table_start = 4 + index * ROOT_RECORD
-        if safe_name(prefix[table_start:table_start + 32]) != item["name"]:
-            raise ValueError(f"root name mismatch at {index}")
-        raw_path = inside(folder, item["raw_path"])
-        raw_changed = file_digest(raw_path) != item["raw_sha256"]
-        if "members" in item:
-            raw = raw_path.read_bytes()
-            if raw_changed:
-                if any(file_digest(inside(folder, m["path"])) != m["sha256"] for m in item["members"]):
-                    raise ValueError(f"both compressed DF and members changed: {item['name']}")
-                inner_entries(zlib.decompress(raw, -15))
-                new = None
-            else:
-                new = rebuild_inner(zlib.decompress(raw, -15), item, folder)
-            payload = new if new is not None else raw_path
-        else:
-            payload = raw_path
-        size = len(payload) if isinstance(payload, bytes) else payload.stat().st_size
-        payloads.append((payload, size, raw_changed or isinstance(payload, bytes)))
-
-    # Keep all original offsets when every payload still fits its original slot.
-    old_size = manifest["archive_size"]
-    keep_layout = True
-    for index, (_, size, _) in enumerate(payloads):
-        next_offset = roots[index + 1]["offset"] if index + 1 < len(roots) else old_size
-        if size > next_offset - roots[index]["offset"]:
-            keep_layout = False
-            break
-    positions = []
-    if keep_layout:
-        positions = [item["offset"] for item in roots]
+    if manifest.get("format") != "ico-pal-data-df-v1":
+        raise ValueError("unsupported DATA.DF manifest")
+    prefix = (folder / "layout" / "prefix.bin").read_bytes()
+    rows = table(prefix)
+    listed = [{"index": row.index, "name": row.name,
+               "offset": row.offset, "size": row.size} for row in rows]
+    if manifest.get("entries") != listed:
+        raise ValueError("manifest does not match DATA.DF header")
+    files = folder / "files"
+    expected = {file_name(row) for row in rows}
+    actual = {path.name for path in files.iterdir() if path.is_file()}
+    if actual != expected or any(not path.is_file() for path in files.iterdir()):
+        raise ValueError(f"files folder must contain exactly {len(rows)} extracted files")
+    gaps = [folder / "layout" / "gaps" / f"{index:04}.bin"
+            for index in range(len(rows))]
+    if any(not gap.is_file() for gap in gaps):
+        raise ValueError("missing layout gap")
+    old_size = manifest.get("archive_size")
+    if not isinstance(old_size, int) or old_size < rows[-1].offset + rows[-1].size:
+        raise ValueError("invalid original archive size")
+    for index, row in enumerate(rows):
+        next_offset = rows[index + 1].offset if index + 1 < len(rows) else old_size
+        if gaps[index].stat().st_size != next_offset - row.offset - row.size:
+            raise ValueError(f"layout gap size mismatch at {index}")
+    paths = [files / file_name(row) for row in rows]
+    sizes = [path.stat().st_size for path in paths]
+    if any(not 0 < size <= 0xFFFFFFFF for size in sizes):
+        raise ValueError("invalid extracted file size")
+    fits = all(
+        sizes[index] <= (rows[index + 1].offset if index + 1 < len(rows)
+                         else old_size) - row.offset
+        for index, row in enumerate(rows)
+    )
+    if fits:
+        positions = [row.offset for row in rows]
         result_size = old_size
     else:
+        positions = []
         cursor = len(prefix)
-        for _, size, _ in payloads:
-            cursor = align(cursor)
+        for size in sizes:
+            cursor = (cursor + ALIGNMENT - 1) // ALIGNMENT * ALIGNMENT
             positions.append(cursor)
             cursor += size
-        result_size = align(cursor)
-        if fixed_size:
-            if result_size > old_size:
-                raise ValueError(f"repacked archive needs {result_size} bytes; original has {old_size}")
-            result_size = old_size
+        result_size = (cursor + ALIGNMENT - 1) // ALIGNMENT * ALIGNMENT
+    if any(position > 0xFFFFFFFF for position in positions):
+        raise ValueError("DATA.DF exceeds 32-bit offset limit")
     header = bytearray(prefix)
-    for index, (_, size, _) in enumerate(payloads):
-        struct.pack_into("<II", header, 4 + index * ROOT_RECORD + 32, positions[index], size)
+    for index, size in enumerate(sizes):
+        struct.pack_into("<II", header, 4 + index * RECORD + 32,
+                         positions[index], size)
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("xb") as destination:
         destination.write(header)
-        for index, (payload, size, changed) in enumerate(payloads):
+        for index, row in enumerate(rows):
             pad_to(destination, positions[index])
-            if isinstance(payload, bytes):
-                destination.write(payload)
+            with paths[index].open("rb") as payload:
+                shutil.copyfileobj(payload, destination, CHUNK)
+            if destination.tell() != positions[index] + sizes[index]:
+                raise ValueError(f"file changed during packing: {paths[index]}")
+            next_offset = positions[index + 1] if index + 1 < len(rows) else result_size
+            if fits and sizes[index] == row.size:
+                with gaps[index].open("rb") as gap:
+                    shutil.copyfileobj(gap, destination, CHUNK)
             else:
-                stream_copy(payload, destination)
-            if keep_layout and not changed and size == roots[index]["size"]:
-                gap = folder / f"layout/gaps/{index:04}.bin"
-                expected = (positions[index + 1] if index + 1 < len(roots) else old_size) - positions[index] - size
-                if gap.stat().st_size != expected:
-                    raise ValueError(f"gap size mismatch at {index}")
-                stream_copy(gap, destination)
+                pad_to(destination, next_offset)
         pad_to(destination, result_size)
-    print(f"Packed {len(roots)} root entries to {output} ({result_size} bytes)")
-    if not any(changed for _, _, changed in payloads):
-        print("No content changes; expected byte-identical round trip")
-
-
-def check(archive: Path) -> None:
-    inner_total = 0
-    with archive.open("rb") as stream:
-        roots, size = root_entries(stream)
-        for row in roots:
-            if row.name.upper().endswith(".DF"):
-                inner, _ = inner_entries(zlib.decompress(read_at(stream, row.offset, row.size), -15))
-                inner_total += len(inner)
-    print(f"OK: {len(roots)} root entries, {inner_total} nested entries, {size} bytes")
+    print(f"Packed {len(rows)} top-level files to {output} ({result_size} bytes)")
+    if not fits:
+        print(f"Offsets recalculated; archive size {old_size} -> {result_size} bytes")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    cmd = commands.add_parser("unpack", help="extract all entries and a lossless manifest")
-    cmd.add_argument("archive", type=Path)
-    cmd.add_argument("folder", type=Path, help="must not already exist")
-    cmd = commands.add_parser("pack", help="rebuild DATA.DF from an unpacked folder")
-    cmd.add_argument("folder", type=Path)
-    cmd.add_argument("output", type=Path, help="must not already exist")
-    cmd.add_argument("--fixed-size", action="store_true", help="reject output larger than original")
-    cmd = commands.add_parser("check", help="validate root and nested archive structures")
-    cmd.add_argument("archive", type=Path)
+    listing = commands.add_parser("list", help="list top-level files")
+    listing.add_argument("archive", type=Path)
+    extracting = commands.add_parser("unpack", help="unpack all top-level files")
+    extracting.add_argument("archive", type=Path)
+    extracting.add_argument("folder", type=Path)
+    packing = commands.add_parser("pack", help="pack all files from the unpacked folder")
+    packing.add_argument("folder", type=Path)
+    packing.add_argument("output", type=Path)
     args = parser.parse_args()
     try:
-        if args.command == "unpack":
+        if args.command == "list":
+            list_archive(args.archive)
+        elif args.command == "unpack":
             unpack(args.archive, args.folder)
-        elif args.command == "pack":
-            pack(args.folder, args.output, args.fixed_size)
         else:
-            check(args.archive)
-    except (OSError, ValueError, EOFError, zlib.error) as error:
+            pack(args.folder, args.output)
+    except (OSError, UnicodeError, ValueError, EOFError) as error:
         parser.exit(1, f"error: {error}\n")
 
 
