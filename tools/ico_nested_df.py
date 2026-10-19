@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import struct
+import subprocess
 import zlib
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -106,7 +107,32 @@ def unpack(archive: Path, folder: Path, *, verbose: bool = True) -> None:
     print(f"Unpacked {len(rows)} entries from {archive} to {folder}")
 
 
-def pack(folder: Path, output: Path) -> None:
+def compress_df(data: bytes, gzip_path: Path | None = None) -> bytes:
+    if gzip_path is None:
+        gzip_path = Path(__file__).resolve().parent / "gzip-1.15" / "gzip.exe"
+    if not gzip_path.is_file():
+        raise ValueError(f"gzip executable not found: {gzip_path}")
+    result = subprocess.run([str(gzip_path), "-n", "-6", "-c"], input=data,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            check=False)
+    if result.returncode:
+        message = result.stderr.decode("utf-8", errors="replace").strip()
+        raise ValueError(f"gzip failed: {message}")
+    wrapped = result.stdout
+    if len(wrapped) < 18 or wrapped[:4] != b"\x1f\x8b\x08\x00":
+        raise ValueError("gzip produced an unexpected header")
+    expected_crc, expected_size = struct.unpack_from("<II", wrapped, len(wrapped) - 8)
+    if expected_crc != zlib.crc32(data) or expected_size != (len(data) & 0xFFFFFFFF):
+        raise ValueError("gzip produced an invalid checksum or size")
+    compressed = wrapped[10:-8]
+    decoder = zlib.decompressobj(-15)
+    decoded = decoder.decompress(compressed) + decoder.flush()
+    if not decoder.eof or decoder.unused_data or decoded != data:
+        raise ValueError("DEFLATE output does not reproduce the input")
+    return compressed
+
+
+def pack(folder: Path, output: Path, *, gzip_path: Path | None = None) -> None:
     if output.exists():
         raise FileExistsError(f"output already exists: {output}")
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
@@ -142,8 +168,7 @@ def pack(folder: Path, output: Path) -> None:
         rebuilt.extend(payload)
     if len(rebuilt) > 0xFFFFFFFF:
         raise ValueError("DF exceeds 32-bit size limit")
-    compressor = zlib.compressobj(level=9, wbits=-15)
-    compressed = compressor.compress(rebuilt) + compressor.flush()
+    compressed = compress_df(bytes(rebuilt), gzip_path)
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("xb") as destination:
         destination.write(compressed)
@@ -175,7 +200,7 @@ def unpack_dir(source: Path, folder: Path) -> None:
     print(f"Unpacked {len(archives)} DF archives to {folder}")
 
 
-def pack_dir(folder: Path, output: Path) -> None:
+def pack_dir(folder: Path, output: Path, *, gzip_path: Path | None = None) -> None:
     if output.exists():
         raise FileExistsError(f"output folder already exists: {output}")
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
@@ -193,7 +218,7 @@ def pack_dir(folder: Path, output: Path) -> None:
         raise ValueError("batch folder must contain every listed DF folder")
     output.mkdir(parents=True)
     for index, name in enumerate(names, 1):
-        pack(folder / name, output / name)
+        pack(folder / name, output / name, gzip_path=gzip_path)
         print(f"{index}/{len(names)}  {name}", flush=True)
     print(f"Packed {len(names)} DF archives to {output}")
 
@@ -209,12 +234,14 @@ def main() -> None:
     packing = commands.add_parser("pack", help="pack every file from the unpacked folder")
     packing.add_argument("folder", type=Path)
     packing.add_argument("output", type=Path)
+    packing.add_argument("--gzip", type=Path, help="use another gzip executable instead of bundled gzip 1.15")
     batch_extract = commands.add_parser("unpack-dir", help="unpack every DF directly in a folder")
     batch_extract.add_argument("source", type=Path)
     batch_extract.add_argument("folder", type=Path)
     batch_pack = commands.add_parser("pack-dir", help="pack every DF folder from a batch")
     batch_pack.add_argument("folder", type=Path)
     batch_pack.add_argument("output", type=Path)
+    batch_pack.add_argument("--gzip", type=Path, help="use another gzip executable instead of bundled gzip 1.15")
     args = parser.parse_args()
     try:
         if args.command == "list":
@@ -222,11 +249,11 @@ def main() -> None:
         elif args.command == "unpack":
             unpack(args.archive, args.folder)
         elif args.command == "pack":
-            pack(args.folder, args.output)
+            pack(args.folder, args.output, gzip_path=args.gzip)
         elif args.command == "unpack-dir":
             unpack_dir(args.source, args.folder)
         else:
-            pack_dir(args.folder, args.output)
+            pack_dir(args.folder, args.output, gzip_path=args.gzip)
     except (OSError, UnicodeError, ValueError, EOFError, zlib.error) as error:
         parser.exit(1, f"error: {error}\n")
 
