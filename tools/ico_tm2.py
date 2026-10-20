@@ -10,6 +10,7 @@ import argparse
 import json
 import re
 import struct
+from io import BytesIO
 from pathlib import Path
 
 try:
@@ -456,6 +457,29 @@ def unpack_dir(source: Path, output: Path, mode: str = "files") -> None:
         unpack_file(path, output / (path.stem + ".png"), mode)
     print(f"Unpacked {len(files)} TM2 files -> {output}")
 
+def unpack_all(source: Path, output: Path, mode: str = "files") -> bool:
+    """Unpack every TM2 below source, preserving its relative directory path."""
+    if not source.is_dir():
+        raise ValueError(f"source folder does not exist: {source}")
+    if output.exists():
+        raise FileExistsError(f"output folder already exists: {output}")
+    files = sorted(path for path in source.rglob("*")
+                    if path.is_file() and path.suffix.lower() == ".tm2")
+    if not files:
+        raise ValueError(f"no TM2 files below {source}")
+    unpacked = rejected = 0
+    for path in files:
+        target = output / path.relative_to(source).with_suffix(".png")
+        try:
+            unpack_file(path, target, mode)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            rejected += 1
+            print(f"REJECTED {path}: {exc}")
+        else:
+            unpacked += 1
+    print(f"Checked {len(files)} TM2: unpacked {unpacked}, rejected {rejected}")
+    return rejected == 0
+
 
 def pack_dir(source: Path, output: Path, bpp: int | None,
              mode: str = "files") -> None:
@@ -470,8 +494,7 @@ def pack_dir(source: Path, output: Path, bpp: int | None,
     print(f"Packed {len(payloads)} PNG files -> {output}")
 
 
-def verify(source: Path, png: Path, bpp: int | None,
-           mode: str = "files") -> None:
+def verify(source: Path, png: Path, bpp: int | None, mode: str = "files") -> None:
     original = source.read_bytes()
     rebuilt = pack_png(png, bpp, mode)
     if original == rebuilt:
@@ -479,30 +502,70 @@ def verify(source: Path, png: Path, bpp: int | None,
         return
     offset = next((i for i, (a, b) in enumerate(zip(original, rebuilt))
                    if a != b), min(len(original), len(rebuilt)))
-    raise ValueError(f"TM2 differs at offset {offset}; "
-                     f"original {len(original)} bytes, rebuilt {len(rebuilt)} bytes")
+    raise ValueError(f"TM2 differs at offset {offset}; original {len(original)} bytes, rebuilt {len(rebuilt)} bytes")
+
+
+def verify_all(folders: list[Path]) -> bool:
+    """Check every TM2 below the given folders through PNG encoding and decoding."""
+    files = sorted({path for folder in folders for path in folder.rglob("*")
+                    if path.is_file() and path.suffix.lower() == ".tm2"})
+    if not files:
+        raise ValueError("no TM2 files in the given folders")
+    exact = rejected = different = 0
+    for path in files:
+        try:
+            original = path.read_bytes()
+            images, bpp, user_space = decode_tm2(original)
+            png_images = []
+            for image in images:
+                buffer = BytesIO()
+                image.save(buffer, format="PNG", bits=bpp)
+                with Image.open(BytesIO(buffer.getvalue())) as png:
+                    png.load()
+                    png_images.append(png.copy())
+            rebuilt = pack_levels(png_images, bpp, user_space)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            rejected += 1
+            print(f"REJECTED {path}: {exc}")
+            continue
+        if rebuilt == original:
+            exact += 1
+        else:
+            different += 1
+            offset = next((i for i, (a, b) in enumerate(zip(original, rebuilt))
+                           if a != b), min(len(original), len(rebuilt)))
+            print(f"DIFFERENT {path}: byte {offset}; original {len(original)}, rebuilt {len(rebuilt)}")
+    print(f"Checked {len(files)} TM2: byte-exact {exact}, rejected {rejected}, different {different}")
+    return rejected == 0 and different == 0
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
-    for action in ("unpack", "pack", "unpack-dir", "pack-dir", "verify"):
+    all_command = commands.add_parser("verify-all")
+    all_command.add_argument("source", type=Path, nargs="+",
+                             help="recursively check every TM2 in these folders")
+    for action in ("unpack", "pack", "unpack-dir", "unpack-all", "pack-dir", "verify"):
         command = commands.add_parser(action)
         command.add_argument("source", type=Path)
         command.add_argument("output", type=Path)
-        command.add_argument("--mipmaps", choices=("files", "json"), default="files",
-                             help="separate mip PNG files (default), or regenerate from JSON")
+        command.add_argument("--mipmaps", choices=("files", "json"), default="files", help="separate mip PNG files (default), or regenerate from JSON")
         if action in ("pack", "pack-dir", "verify"):
-            command.add_argument("--bpp", type=int, choices=(4, 8),
-                                 help="force 4/8-bit TIM2 if the editor changed PNG bit depth")
+            command.add_argument("--bpp", type=int, choices=(4, 8), help="force 4/8-bit TIM2 if the editor changed PNG bit depth")
     args = parser.parse_args()
     try:
-        if args.action == "unpack":
+        if args.action == "verify-all":
+            if not verify_all(args.source):
+                parser.exit(1)
+        elif args.action == "unpack":
             unpack_file(args.source, args.output, args.mipmaps)
         elif args.action == "pack":
             pack_file(args.source, args.output, args.bpp, args.mipmaps)
         elif args.action == "unpack-dir":
             unpack_dir(args.source, args.output, args.mipmaps)
+        elif args.action == "unpack-all":
+            if not unpack_all(args.source, args.output, args.mipmaps):
+                parser.exit(1)
         elif args.action == "pack-dir":
             pack_dir(args.source, args.output, args.bpp, args.mipmaps)
         else:
