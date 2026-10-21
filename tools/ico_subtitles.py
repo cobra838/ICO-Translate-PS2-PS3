@@ -10,7 +10,7 @@ canvas_height (48): Whole text canvas height; positive and divisible by 3.
 debug_bounds (false): Paint the outermost valid canvas pixels opaque red (x=0, x=width-1, y=0, y=height-1). The game displays these pixels too: text may occupy them, and the border overwrites it. The clipping boundary is just OUTSIDE this 1-pixel border. No pixels are added and the image size stays unchanged. Included in the output PNG for out-game testing; does not affect text placement.
 
 font (Arial): Installed font name or .ttf/.otf/.ttc path relative to the text file. A family name selects the closest bold/italic match, preferring ordinary styles over variants such as Narrow when bold/italic matches are equal. To request a variant, use its full installed name, e.g. font = Arial Narrow. An exact family + style name takes priority over the bold/italic preference. extra_style stores additional style words internally; it is not a manifest option. A font file path bypasses system font selection.
-font_size (18): Font size in pixels, a positive integer.
+font_size (18): Font size in pixels, at least 1; fractional values such as 17.5 are supported.
 font_scale_x (100): Horizontal text scale in percent; height and effects unchanged.
 bold (false): Request a bold face; synthesize bold if the selected face lacks it.
 italic (false): Request an italic face; synthesize slant if the face lacks it.
@@ -20,8 +20,8 @@ color (#FFFFFFFF): Text fill color.
 
 align (center): Horizontal alignment: left, center, right.
 vertical_align (center): Align text with its outline: top, center, bottom. Glow does not affect placement.
-margin_x (8): Reserved space on each side of the canvas.
-margin_y (2): Reserved space at the top and bottom of the canvas.
+margin_x (8): Horizontal inset in pixels. Negative values extend the placement area beyond the canvas; symmetric insets do not move centered text.
+margin_y (2): Vertical inset in pixels. Negative values extend the placement area beyond the canvas; symmetric insets do not move centered text.
 line_spacing (2): Gap between outlined line boxes, not baseline-to-baseline distance.
 letter_spacing (0): Extra character spacing before font_scale_x; may be negative.
 
@@ -32,7 +32,7 @@ glow_color (#000000C0): Glow color and opacity; black produces a dark halo.
 
 wrap (false): Wrap at spaces to fit the width; explicit line breaks are retained.
 overflow (error): error rejects visible text/outline outside the canvas after placement; shrink reduces font_size until it fits or reaches min_font_size.
-min_font_size (1): Smallest font size allowed by overflow=shrink.
+min_font_size (1): Smallest font size allowed by overflow=shrink; may be fractional. Shrink tries 1-pixel decrements and then this exact minimum.
 
 Output PNG size: canvas_width/2 by canvas_height*8/3.
 Text after [filename.png] on the same line is an ignored comment.
@@ -60,7 +60,7 @@ class Settings:
     canvas_height: int = 48
     debug_bounds: bool = False
     font: str = "Arial"
-    font_size: int = 18
+    font_size: float = 18.0
     font_scale_x: float = 100.0
     bold: bool = False
     italic: bool = False
@@ -78,7 +78,7 @@ class Settings:
     glow_color: str = "#000000C0"
     wrap: bool = False
     overflow: str = "error"
-    min_font_size: int = 1
+    min_font_size: float = 1.0
 
 
 def rgba(value: str) -> tuple[int, int, int, int]:
@@ -98,7 +98,7 @@ def validate(settings: Settings) -> None:
         raise ValueError("font_scale_x must be a finite positive percentage")
     limits = {
         "font_size": (1, max(width, height)), "min_font_size": (1, settings.font_size),
-        "margin_x": (0, (width - 1) // 2), "margin_y": (0, (height - 1) // 2),
+        "margin_x": (-math.inf, (width - 1) // 2), "margin_y": (-math.inf, (height - 1) // 2),
         "line_spacing": (0, height), "letter_spacing": (-width, width),
         "outline_width": (0, height), "glow_radius": (0, height),
     }
@@ -263,7 +263,7 @@ def letter_positions(text: str, font: ImageFont.FreeTypeFont, spacing: float):
 
 def glyph_mask(text: str, font: ImageFont.FreeTypeFont, settings: Settings, synthetic_bold: bool, synthetic_italic: bool) -> Image.Image:
     if not text:
-        return Image.new("L", (1, font.size))
+        return Image.new("L", (1, max(1, math.ceil(font.size))))
     stroke = max(1, round(font.size / 24)) if synthetic_bold else 0
     pieces = (list(letter_positions(text, font, settings.letter_spacing))
               if settings.letter_spacing else [(text, 0)])
@@ -286,7 +286,7 @@ def glyph_mask(text: str, font: ImageFont.FreeTypeFont, settings: Settings, synt
             resample=Image.Resampling.BICUBIC,
         )
     box = image.getbbox()
-    image = image.crop(box) if box else Image.new("L", (1, font.size))
+    image = image.crop(box) if box else Image.new("L", (1, max(1, math.ceil(font.size))))
     if settings.font_scale_x != 100:
         scaled_width = max(1, round(image.width * settings.font_scale_x / 100))
         image = image.resize((scaled_width, image.height), Image.Resampling.LANCZOS)
@@ -386,13 +386,14 @@ def indexed_png(image: Image.Image) -> Image.Image:
     return result
 
 
-def render(text: str, settings: Settings, font_spec, *, force: bool = False, filename: str | None = None) -> tuple[Image.Image, int]:
+def render(text: str, settings: Settings, font_spec, *, force: bool = False, filename: str | None = None) -> tuple[Image.Image, float]:
     path, index, bold, italic = font_spec
     canvas_width, canvas_height = settings.canvas_width, settings.canvas_height
     width = canvas_width - 2 * settings.margin_x
     height = canvas_height - 2 * settings.margin_y
     lower = settings.min_font_size if settings.overflow == "shrink" else settings.font_size
-    for size in range(settings.font_size, lower - 1, -1):
+    for step in range(math.ceil(settings.font_size - lower) + 1):
+        size = max(lower, settings.font_size - step)
         font = ImageFont.truetype(str(path), size, index=index)
         layer, text_box, ink_box = text_layer(text, font, settings, bold, italic, width)
         text_width, text_height = text_box[2] - text_box[0], text_box[3] - text_box[1]
@@ -408,7 +409,7 @@ def render(text: str, settings: Settings, font_spec, *, force: bool = False, fil
             break
     else:
         clipped = ", ".join(f"{side}={pixels}px" for side, pixels in outside.items() if pixels)
-        message = f"text with outline extends outside the canvas ({clipped}) at font_size={size}"
+        message = f"text with outline extends outside the canvas ({clipped}) at font_size={size:g}"
         if not force:
             raise ValueError(message + "; increase canvas_width/canvas_height, reduce font_size/outline_width/line_spacing/margins, use overflow=shrink or --force to allow clipping")
         prefix = f"{filename}: " if filename else ""
@@ -432,7 +433,7 @@ def main() -> None:
     parser.add_argument("source", nargs="?", type=Path, default=Path("work/text.txt"))
     parser.add_argument("output", nargs="?", type=Path, help="output folder (default: <text filename>_png beside the text)")
     parser.add_argument("--font", help="override the font setting for this run")
-    parser.add_argument("--font-size", type=int, help="override font_size for this run")
+    parser.add_argument("--font-size", type=float, help="override font_size for this run")
     parser.add_argument("--list-fonts", action="store_true", help="list installed font names")
     parser.add_argument("--overwrite", action="store_true", help="replace existing output PNGs")
     parser.add_argument("--force", action="store_true", help="allow overflowing text; anything outside the canvas is clipped")
@@ -471,7 +472,7 @@ def main() -> None:
         for name, image, size in results:
             with (output / name).open("wb" if args.overwrite else "xb") as stream:
                 image.save(stream, format="PNG", bits=8)
-            print(f"Created {output / name} (font_size={size})")
+            print(f"Created {output / name} (font_size={size:g})")
         print(f"Created {len(results)} PNGs")
     except (OSError, ValueError) as exc:
         parser.exit(1, f"Error: {exc}\n")
