@@ -20,8 +20,8 @@ color (#FFFFFFFF): Text fill color.
 
 align (center): Horizontal alignment: left, center, right.
 vertical_align (center): Align text with its outline: top, center, bottom. Glow does not affect placement.
-margin_x (8): Horizontal inset in pixels. Negative values extend the placement area beyond the canvas; symmetric insets do not move centered text.
-margin_y (2): Vertical inset in pixels. Negative values extend the placement area beyond the canvas; symmetric insets do not move centered text.
+margin_x (0): Signed horizontal placement in pixels. With center, shifts from the canvas center (positive right, negative left); with left/right, sets the inset from that edge.
+margin_y (0): Signed vertical placement in pixels. With center, shifts from the canvas center (positive down, negative up); with top/bottom, sets the inset from that edge.
 line_spacing (2): Gap between outlined line boxes, not baseline-to-baseline distance.
 letter_spacing (0): Extra character spacing before font_scale_x; may be negative.
 
@@ -98,7 +98,6 @@ def validate(settings: Settings) -> None:
         raise ValueError("font_scale_x must be a finite positive percentage")
     limits = {
         "font_size": (1, max(width, height)), "min_font_size": (1, settings.font_size),
-        "margin_x": (-math.inf, (width - 1) // 2), "margin_y": (-math.inf, (height - 1) // 2),
         "line_spacing": (0, height), "letter_spacing": (-width, width),
         "outline_width": (0, height), "glow_radius": (0, height),
     }
@@ -389,8 +388,8 @@ def indexed_png(image: Image.Image) -> Image.Image:
 def render(text: str, settings: Settings, font_spec, *, force: bool = False, filename: str | None = None) -> tuple[Image.Image, float]:
     path, index, bold, italic = font_spec
     canvas_width, canvas_height = settings.canvas_width, settings.canvas_height
-    width = canvas_width - 2 * settings.margin_x
-    height = canvas_height - 2 * settings.margin_y
+    width = canvas_width if settings.align == "center" else canvas_width - 2 * settings.margin_x
+    height = canvas_height if settings.vertical_align == "center" else canvas_height - 2 * settings.margin_y
     lower = settings.min_font_size if settings.overflow == "shrink" else settings.font_size
     for step in range(math.ceil(settings.font_size - lower) + 1):
         size = max(lower, settings.font_size - step)
