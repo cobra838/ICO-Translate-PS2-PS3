@@ -1,5 +1,15 @@
 # ICO (PAL): Краткая инструкция
 
+## Sub creator
+
+Создать PNG субтитров из `work\text_rus.txt`:
+
+```cmd
+python tools\ico_subtitles.py "work\text_rus.txt" "work\text_rus_png" --overwrite
+```
+
+Каждый блок `[XXX.png]` создает отдельную текстуру. Формат TXT и параметры запуска описаны в разделе 6. Созданные PNG используются в «Сборке обратно» ниже.
+
 ## Распаковка
 
 1. Распаковать `data.df` в `work\data`
@@ -47,11 +57,10 @@ ___
 
 ## Сборка обратно
 
-1. Собрать PNG в `.tm2`:
+1. Собрать PNG субтитров, созданные `ico_subtitles.py` в `work\text_rus_png`, в `work\text_rus_tm2`. Затем собрать PNG меню и шрифта:
 
 ```cmd
-python tools\ico_tm2.py pack-dir "work\EG01\files_png" "work\EG01\files_new"
-python tools\ico_tm2.py pack-dir "work\EG02\files_png" "work\EG02\files_new"
+python tools\ico_tm2.py pack-dir "work\text_rus_png" "work\text_rus_tm2"
 python tools\ico_tm2.py pack-dir "work\menu_png" "work\menu_new"
 python tools\ico_tm2.py pack-dir "work\menu_common_png\Font" "work\menu_common_new\Font"
 python tools\ico_tm2.py pack-dir "work\menu_common_png\text" "work\menu_common_new\text"
@@ -70,11 +79,11 @@ copy /Y "work\menu_common_new\text\*.tm2" "work\all_df\COMMON.DF\files\text\"
 python tools\ico_menu_sync.py copy "work\menu_new" "work\all_df"
 ```
 
-4. Вернуть текстуры субтитров, собрать `.jim` и обновить их в `OTHERS1.DF` и в `work\data\files`:
+4. Скопировать созданные TM2 с заменой: в EG01 — только 35 разрешенных номеров, в EG02 — все, кроме 38 неиспользуемых. Копируются только файлы, имеющиеся в `work\text_rus_tm2`; остальные исходные текстуры сохраняются. Затем собрать `.jim` и обновить обе копии:
 
 ```cmd
-copy /Y "work\EG01\files_new\*.tm2" "work\EG01\files\"
-copy /Y "work\EG02\files_new\*.tm2" "work\EG02\files\"
+python -c "from pathlib import Path; import shutil; allowed=set('000 001 002 004 005 006 007 008 010 011 012 013 019 025 026 027 034 035 036 037 038 043 088 093 096 097 098 099 100 104 105 106 109 110 111'.split()); [shutil.copy2(p, Path(r'work\EG01\files') / p.name) for p in Path(r'work\text_rus_tm2').glob('*.tm2') if p.stem in allowed]"
+python -c "from pathlib import Path; import shutil; unused=set('003 014 015 017 018 022 023 024 028 030 033 039 040 041 042 044 051 073 075 078 080 082 084 085 087 089 090 092 094 095 101 102 103 107 108 113 114 115'.split()); [shutil.copy2(p, Path(r'work\EG02\files') / p.name) for p in Path(r'work\text_rus_tm2').glob('*.tm2') if p.stem not in unused]"
 python tools\ico_jim.py pack "work\EG01" "work\data_EG01.jim"
 python tools\ico_jim.py pack "work\EG02" "work\data_EG02.jim"
 copy /Y "work\data_EG01.jim" "work\all_df\OTHERS1.DF\files\text\"
@@ -299,3 +308,79 @@ python tools\ico_tm2.py pack-dir "work\menu_common_png\text" "work\menu_common_n
 | `work\menu_common_new\text` | `work\all_df\COMMON.DF\files\text` |
 
 Затем соберите субтитры по разделу 3, скопируйте общее меню по разделу 4.5 и соберите `.DF` по разделу 2.
+
+## 6. `.txt` в ICO `.png`
+
+`tools\ico_subtitles.py` создает текстуры субтитров из txt файла. В `work\text.txt` настройки находятся перед первым блоком, затем идут имена PNG и текст:
+
+```ini
+canvas_width = 512
+canvas_height = 48
+debug_bounds = false
+
+font = font/BalsamiqSans-Bold.ttf
+font_size = 15
+font_scale_x = 130
+bold = true
+italic = false
+
+align = center
+vertical_align = center
+margin_x = 0
+margin_y = 0
+line_spacing = 2
+letter_spacing = 0
+overflow = error
+
+[000.png] Комментарий к реплике
+Принеси меч.
+
+[001.png] Еще один комментарий
+Не сердись на нас.
+Так нужно ради блага деревни.
+```
+
+- `font` — имя системного шрифта (например, `Arial`) или путь относительно TXT: здесь `work\font\BalsamiqSans-Bold.ttf`.
+- `font_size` допускает дробные значения через точку, например `17.5`; `font_scale_x` задаёт ширину букв в процентах.
+- При `center` параметры `margin_x` и `margin_y` сдвигают текст от центра: положительные значения вправо и вниз, отрицательные — влево и вверх. `0` оставляет текст по центру.
+- `line_spacing` — расстояние между строками, от нуля; `letter_spacing` — дополнительное расстояние между буквами.
+- При холсте `512×48` получается PNG `256×128`: скрипт сам разделяет надпись на две половины для игры.
+- `debug_bounds = true` закрашивает крайние допустимые пиксели красной рамкой. Для финальной генерации задайте `false`.
+
+Остальные параметры, включая цвет, обводку и свечение, перечислены в начале `tools\ico_subtitles.py`. Неуказанные настройки используют значения по умолчанию.
+
+Создать или обновить PNG:
+
+```cmd
+python tools\ico_subtitles.py "work\text_rus.txt" "work\text_rus_png" --overwrite
+```
+
+`--overwrite` разрешает перезапись PNG. `--force` разрешает обрезание текста за границами холста; `overflow = shrink` вместо этого уменьшает размер шрифта.
+
+Посмотреть системные шрифты:
+
+```cmd
+python tools\ico_subtitles.py --list-fonts
+```
+
+### Распределение переведённых субтитров
+
+В EG01 копируются только эти 35 номеров:
+
+```text
+000 001 002 004 005 006 007 008 010 011 012 013 019 025 026 027 034 035 036 037 038 043 088 093 096 097 098 099 100 104 105 106 109 110 111
+```
+
+Эти 38 номеров не используются игрой; переведённые версии не копируются ни в EG01, ни в EG02:
+
+```text
+003 014 015 017 018 022 023 024 028 030 033 039 040 041 042 044 051 073 075 078 080 082 084 085 087 089 090 092 094 095 101 102 103 107 108 113 114 115
+```
+
+Эти 43 номера нельзя заменять переводом из EG02 в EG01:
+
+```text
+009 016 020 021 029 031 032 045 046 047 048 049 050 052 053 054 055 056 057 058 059 060 061 062 063 064 065 066 067 068 069 070 071 072 074 076 077 079 081 083 086 091 112
+```
+
+В EG02 копируются все созданные субтитры, кроме неиспользуемых.
