@@ -7,6 +7,7 @@ changing the canvas size does not scale them. Colors use #RRGGBBAA
 
 canvas_width (512): Whole text canvas width before splitting; positive and even.
 canvas_height (48): Whole text canvas height; positive and divisible by 3.
+debug_bounds (false): Paint the outermost valid canvas pixels opaque red (x=0, x=width-1, y=0, y=height-1). The game displays these pixels too: text may occupy them, and the border overwrites it. The clipping boundary is just OUTSIDE this 1-pixel border. No pixels are added and the image size stays unchanged. Included in the output PNG for out-game testing; does not affect text placement.
 
 font (Arial): Installed font name or .ttf/.otf/.ttc path relative to the text file. A family name selects the closest bold/italic match, preferring ordinary styles over variants such as Narrow when bold/italic matches are equal. To request a variant, use its full installed name, e.g. font = Arial Narrow. An exact family + style name takes priority over the bold/italic preference. extra_style stores additional style words internally; it is not a manifest option. A font file path bypasses system font selection.
 font_size (18): Font size in pixels, a positive integer.
@@ -57,6 +58,7 @@ except ImportError as exc:
 class Settings:
     canvas_width: int = 512
     canvas_height: int = 48
+    debug_bounds: bool = False
     font: str = "Arial"
     font_size: int = 18
     font_scale_x: float = 100.0
@@ -397,6 +399,10 @@ def render(text: str, settings: Settings, font_spec, *, force: bool = False, fil
     x = settings.margin_x + aligned(width, layer.width, settings.align)
     y = settings.margin_y + aligned(height, layer.height, settings.vertical_align)
     canvas.alpha_composite(layer, (x, y))
+    if settings.debug_bounds:
+        ImageDraw.Draw(canvas).rectangle(
+            (0, 0, canvas_width - 1, canvas_height - 1),
+            outline=(255, 0, 0, 255), width=1)
     half_width = canvas_width // 2
     packed = Image.new("RGBA", (half_width, canvas_height * 8 // 3))
     packed.paste(canvas.crop((0, 0, half_width, canvas_height)), (0, 0))
