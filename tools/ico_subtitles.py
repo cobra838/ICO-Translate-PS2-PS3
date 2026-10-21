@@ -19,7 +19,7 @@ background (#00000000): Canvas background color.
 color (#FFFFFFFF): Text fill color.
 
 align (center): Horizontal alignment: left, center, right.
-vertical_align (bottom): Vertical alignment of text with effects: top, center, bottom.
+vertical_align (center): Align text with its outline: top, center, bottom. Glow does not affect placement.
 margin_x (8): Reserved space on each side of the canvas.
 margin_y (2): Reserved space at the top and bottom of the canvas.
 line_spacing (2): Gap between outlined line boxes, not baseline-to-baseline distance.
@@ -27,11 +27,11 @@ letter_spacing (0): Extra character spacing before font_scale_x; may be negative
 
 outline_width (1): Outline thickness; 0 disables the outline.
 outline_color (#000000FF): Outline color.
-glow_radius (2): Gaussian blur radius of the glow; 0 disables it.
+glow_radius (2): Gaussian blur radius; 0 disables it. Glow does not affect placement or fit checks and may be clipped at canvas edges.
 glow_color (#000000C0): Glow color and opacity; black produces a dark halo.
 
 wrap (false): Wrap at spaces to fit the width; explicit line breaks are retained.
-overflow (error): error rejects text that does not fit with effects; shrink reduces font_size until it fits or reaches min_font_size.
+overflow (error): error rejects visible text/outline outside the canvas after placement; shrink reduces font_size until it fits or reaches min_font_size.
 min_font_size (1): Smallest font size allowed by overflow=shrink.
 
 Output PNG size: canvas_width/2 by canvas_height*8/3.
@@ -67,7 +67,7 @@ class Settings:
     background: str = "#00000000"
     color: str = "#FFFFFFFF"
     align: str = "center"
-    vertical_align: str = "bottom"
+    vertical_align: str = "center"
     margin_x: int = 8
     margin_y: int = 2
     line_spacing: int = 2
@@ -318,7 +318,8 @@ def aligned(space: int, size: int, alignment: str) -> int:
     return (space - size) // 2 if alignment == "center" else space - size
 
 
-def text_layer(text: str, font: ImageFont.FreeTypeFont, settings: Settings, bold: bool, italic: bool, width: int) -> Image.Image:
+def text_layer(text: str, font: ImageFont.FreeTypeFont, settings: Settings, bold: bool, italic: bool, width: int) -> tuple[Image.Image, tuple[int, int, int, int], tuple[int, int, int, int] | None]:
+    """Return the effect layer, placement box, and visible text/outline bounds."""
     lines = wrapped_lines(text, font, settings, bold, italic, width)
     radius = settings.outline_width
     masks = []
@@ -342,16 +343,23 @@ def text_layer(text: str, font: ImageFont.FreeTypeFont, settings: Settings, bold
     result = Image.new("RGBA", size)
     layers = []
     if settings.glow_radius:
-        layers.append((edge_mask.filter(ImageFilter.GaussianBlur(settings.glow_radius)), rgba(settings.glow_color)))
+        layers.append((edge_mask.filter(ImageFilter.GaussianBlur(settings.glow_radius)), rgba(settings.glow_color), False))
     if radius:
-        layers.append((edge_mask, rgba(settings.outline_color)))
-    layers.append((fill_mask, rgba(settings.color)))
-    for mask, color in layers:
+        layers.append((edge_mask, rgba(settings.outline_color), True))
+    layers.append((fill_mask, rgba(settings.color), True))
+    ink_boxes = []
+    for mask, color, is_text in layers:
         layer = Image.new("RGBA", size, color)
-        layer.putalpha(mask.point([round(a * color[3] / 255) for a in range(256)]))
+        alpha = mask.point([round(a * color[3] / 255) for a in range(256)])
+        layer.putalpha(alpha)
+        if is_text:
+            box = alpha.getbbox()
+            if box:
+                ink_boxes.append(box)
         result = Image.alpha_composite(result, layer)
-    box = result.getchannel("A").getbbox()
-    return result.crop(box) if box else Image.new("RGBA", (1, 1))
+    ink_box = (min(b[0] for b in ink_boxes), min(b[1] for b in ink_boxes),
+               max(b[2] for b in ink_boxes), max(b[3] for b in ink_boxes)) if ink_boxes else None
+    return result, (pad, pad, pad + body_width, pad + body_height), ink_box
 
 
 def indexed_png(image: Image.Image) -> Image.Image:
@@ -386,18 +394,26 @@ def render(text: str, settings: Settings, font_spec, *, force: bool = False, fil
     lower = settings.min_font_size if settings.overflow == "shrink" else settings.font_size
     for size in range(settings.font_size, lower - 1, -1):
         font = ImageFont.truetype(str(path), size, index=index)
-        layer = text_layer(text, font, settings, bold, italic, width)
-        if layer.width <= width and layer.height <= height:
+        layer, text_box, ink_box = text_layer(text, font, settings, bold, italic, width)
+        text_width, text_height = text_box[2] - text_box[0], text_box[3] - text_box[1]
+        x = settings.margin_x + aligned(width, text_width, settings.align) - text_box[0]
+        y = settings.margin_y + aligned(height, text_height, settings.vertical_align) - text_box[1]
+        outside = {} if ink_box is None else {
+            "left": max(0, -(x + ink_box[0])),
+            "top": max(0, -(y + ink_box[1])),
+            "right": max(0, x + ink_box[2] - canvas_width),
+            "bottom": max(0, y + ink_box[3] - canvas_height),
+        }
+        if not any(outside.values()):
             break
     else:
-        message = (f"text with effects needs {layer.width}x{layer.height}, available {width}x{height} at font_size={size}")
+        clipped = ", ".join(f"{side}={pixels}px" for side, pixels in outside.items() if pixels)
+        message = f"text with outline extends outside the canvas ({clipped}) at font_size={size}"
         if not force:
-            raise ValueError(message + "; increase canvas_width/canvas_height, reduce font_size/effects/margins, use overflow=shrink or --force to allow clipping")
+            raise ValueError(message + "; increase canvas_width/canvas_height, reduce font_size/outline_width/line_spacing/margins, use overflow=shrink or --force to allow clipping")
         prefix = f"{filename}: " if filename else ""
         print(f"Warning: {prefix}{message}; --force allows overflow; anything outside the canvas will be clipped", file=sys.stderr)
     canvas = Image.new("RGBA", (canvas_width, canvas_height), rgba(settings.background))
-    x = settings.margin_x + aligned(width, layer.width, settings.align)
-    y = settings.margin_y + aligned(height, layer.height, settings.vertical_align)
     canvas.alpha_composite(layer, (x, y))
     if settings.debug_bounds:
         ImageDraw.Draw(canvas).rectangle(
