@@ -1,6 +1,6 @@
-"""Copy one edited English menu set to all unpacked ICO PAL stage archives.
+"""Copy one edited menu set to all unpacked ICO PAL stage archives.
 
-This changes only the five TIM2 files in files/text/menu_PAL_EG. It does not
+This changes only the five TIM2 files in files/text/menu_PAL_<language>. It does not
 pack any .DF archives or touch the outer data.df.
 """
 
@@ -19,7 +19,6 @@ MENU_FILES = (
     "menu_PAL_04.tm2",
     "scei.tm2",
 )
-MENU_PATH = Path("files") / "text" / "menu_PAL_EG"
 
 
 def menu_files(folder: Path) -> dict[str, bytes]:
@@ -57,7 +56,10 @@ def archive_names(batch: Path) -> list[str]:
     return names
 
 
-def prepare(source: Path, batch: Path) -> tuple[list[tuple[Path, bytes]], int]:
+def prepare(source: Path, batch: Path, language: str = "EG") -> tuple[list[tuple[Path, bytes]], int]:
+    if language not in ("EG", "FR", "GR", "IT", "SP"):
+        raise ValueError(f"unsupported menu language: {language}")
+    menu_path = Path("files") / "text" / f"menu_PAL_{language}"
     originals = menu_files(source)
     source_layouts = {
         name: tm2_layout(data, source / name) for name, data in originals.items()
@@ -66,7 +68,7 @@ def prepare(source: Path, batch: Path) -> tuple[list[tuple[Path, bytes]], int]:
     variants: dict[str, set[bytes]] = {name: set() for name in MENU_FILES}
     count = 0
     for archive in archive_names(batch):
-        target_dir = batch / archive / MENU_PATH
+        target_dir = batch / archive / menu_path
         if not target_dir.exists():
             continue
         count += 1
@@ -90,11 +92,12 @@ def prepare(source: Path, batch: Path) -> tuple[list[tuple[Path, bytes]], int]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("check", "copy"))
-    parser.add_argument("source", type=Path, help="edited menu_PAL_EG folder")
+    parser.add_argument("source", type=Path, help="edited menu folder for the selected language")
     parser.add_argument("batch", type=Path, help="unpacked DF batch folder")
+    parser.add_argument("--language", type=str.upper, choices=("EG", "FR", "GR", "IT", "SP"), default="EG", help="menu language to replace (default: EG)")
     args = parser.parse_args()
     try:
-        changes, count = prepare(args.source, args.batch)
+        changes, count = prepare(args.source, args.batch, args.language)
         print(f"Stage folders: {count}; TIM2 files to copy: {len(changes)}")
         if args.action == "copy":
             for target, data in changes:
