@@ -1,0 +1,508 @@
+texture = menu_PAL_03.tm2
+canvas_width = 512
+canvas_height = 256
+colors = 16
+
+font = Arial
+font_size = 15
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = center
+margin_x = 0
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+wrap = false
+overflow = error
+min_font_size = 1
+debug_bounds = false
+
+
+[vibration]
+rect = 0, 0, 128, 20
+font_size = 13.5
+letter_spacing = 0.12
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Вибрация
+
+[activate]
+rect = 256, 160, 128, 20
+font_size = 13.17
+letter_spacing = 0.09
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Включить
+
+[deactivate]
+rect = 384, 160, 128, 20
+font_size = 13.39
+letter_spacing = 0.08
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Выключить
+
+[continue]
+rect = 384, 140, 128, 20
+font_size = 13.5
+letter_spacing = -0.14
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Продолжить
+
+[new_game]
+rect = 340, 0, 172, 20
+font_size = 13.47
+letter_spacing = 0.11
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 3
+margin_y = 5
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Новая игра
+
+[back]
+rect = 384, 80, 128, 20
+font_size = 13.77
+letter_spacing = -0.06
+color = #FFFFFFFF
+align = left
+vertical_align = top
+margin_x = 6
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Назад
+
+[back_id201]
+rect = 0, 20, 128, 20
+font_size = 13.7
+letter_spacing = -0.42
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Назад
+
+[save_q]
+rect = 300, 180, 212, 25
+font_size = 17.9
+letter_spacing = 0
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -2
+margin_y = 5
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Сохранить?
+
+[options]
+rect = 384, 120, 128, 20
+font_size = 13.64
+letter_spacing = -0.2
+color = #FFFFFFFF
+align = left
+vertical_align = top
+margin_x = 6
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Настройки
+
+[pause_back]
+rect = 128, 20, 128, 20
+font_size = 13.56
+letter_spacing = 0
+color = #FFFFFFFF
+align = left
+vertical_align = top
+margin_x = 6
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Назад
+
+[end_game]
+rect = 128, 0, 212, 20
+font_size = 13.56
+letter_spacing = -0.05
+color = #FFFFFFFF
+align = left
+vertical_align = top
+margin_x = 6
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Завершить игру
+
+[options_id299]
+rect = 384, 225, 128, 20
+font_size = 13.43
+letter_spacing = -0.11
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Настройки
+
+[film_effect]
+rect = 0, 100, 192, 20
+font_size = 14.09
+letter_spacing = -0.15
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 8
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Эффект пленки
+
+[sound]
+rect = 426, 40, 86, 20
+font_size = 13.69
+letter_spacing = -0.35
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 6
+margin_y = 5
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Звук
+
+[stereo]
+rect = 128, 160, 128, 20
+font_size = 13.33
+letter_spacing = -0.69
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Стерео
+
+[mono]
+rect = 340, 20, 86, 20
+font_size = 13.9
+letter_spacing = -0.31
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Моно
+
+[vibration_id313]
+rect = 384, 100, 128, 20
+font_size = 13.5
+letter_spacing = 0.06
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 6
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Вибрация
+
+[hold_type]
+rect = 192, 100, 192, 20
+font_size = 14.25
+letter_spacing = -0.06
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 7
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Как держать Йорду
+
+[button_config]
+rect = 0, 120, 256, 20
+font_size = 13.49
+;letter_spacing = -0.53
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 6
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Настройки управления
+
+[brightness]
+rect = 256, 120, 128, 20
+font_size = 13.63
+letter_spacing = -0.12
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 7
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Яркость
+
+[players]
+rect = 0, 140, 128, 20
+font_size = 14.39
+letter_spacing = -0.02
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 7
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Игроки
+
+[button_config_id335]
+rect = 0, 225, 256, 20
+font_size = 13.84
+letter_spacing = -0.25
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Настройки управления
+
+[jump]
+rect = 128, 140, 128, 20
+font_size = 13.5
+letter_spacing = 0.05
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 7
+margin_y = 5
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Прыжок
+
+[attack]
+rect = 256, 140, 128, 20
+font_size = 13.9
+letter_spacing = -0.08
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 7
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Атака
+
+[action]
+rect = 426, 20, 86, 20
+font_size = 12
+letter_spacing = -0.12
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 6
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Действие
+
+[release]
+rect = 0, 160, 128, 20
+font_size = 13.23
+letter_spacing = 0
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 6
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Отпустить
+
+[hold_hand_call]
+rect = 0, 60, 300, 20
+font_size = 13.7
+letter_spacing = -0.01
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 6
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Взять за руку / Позвать
+
+[zoom]
+rect = 340, 40, 86, 20
+font_size = 13.68
+letter_spacing = -0.25
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 5
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Зум
+
+[default]
+rect = 300, 60, 210, 20
+font_size = 13.84
+letter_spacing = 0.17
+color = #FFFFFFFF
+align = left
+vertical_align = top
+margin_x = 6
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+По умолчанию
+
+[brightness_id394]
+rect = 256, 225, 128, 20
+font_size = 13.36
+letter_spacing = -0.4
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Яркость
+
+[adjust_hint]
+rect = 0, 80, 384, 20
+font_size = 13.43
+letter_spacing = 0.31
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Настройте кнопками направления
+
+[continue_q]
+rect = 0, 180, 300, 25
+font_size = 17.48
+letter_spacing = 0
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Продолжить?
+
+[copyright]
+rect = 0, 205, 512, 20
+text =
+©  2002  Sony Computer Entertainment Inc.

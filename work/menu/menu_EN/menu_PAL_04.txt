@@ -1,0 +1,264 @@
+texture = menu_PAL_04.tm2
+canvas_width = 256
+canvas_height = 256
+colors = 16
+
+font = Arial
+font_size = 15
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = center
+margin_x = 0
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+wrap = false
+overflow = error
+min_font_size = 1
+debug_bounds = false
+
+
+[accessing]
+rect = 0, 0, 256, 15
+font_size = 12.6
+letter_spacing = 0.03
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Accessing
+
+[saving]
+rect = 0, 15, 256, 15
+font_size = 12.57
+letter_spacing = 0.25
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Saving
+
+[loading]
+rect = 0, 30, 256, 15
+font_size = 12.59
+letter_spacing = -0.06
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Loading
+
+[formatting]
+rect = 0, 45, 256, 15
+font_size = 12.45
+letter_spacing = -0.05
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Formatting
+
+[loc_west_idol_stairs]
+rect = 0, 60, 256, 15
+font_size = 14.22
+letter_spacing = 0.06
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+West Idol Stairs
+
+[file_saved]
+rect = 0, 75, 256, 15
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+File saved.
+
+[not_formatted]
+rect = 0, 90, 256, 45
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 2
+line_spacing = 4
+outline_width = 0
+glow_radius = 0
+text =
+The Memory Card (PS2)
+is not formatted
+Format?
+
+[resume_game]
+rect = 0, 135, 256, 20
+font_size = 13.69
+letter_spacing = 0
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 5
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Resume Game
+
+[end_game]
+rect = 0, 155, 256, 20
+font_size = 13.57
+letter_spacing = 0
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+End Game
+
+[game_will_end]
+rect = 0, 175, 256, 30
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 2
+line_spacing = 4
+outline_width = 0
+glow_radius = 0
+text =
+The game will end.
+Is this okay?
+
+[game_will_end_id423]
+rect = 0, 205, 256, 35
+font_size = 13.5
+letter_spacing = -0.06
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 5
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+The game will end.
+Is this okay?
+
+[ruler_tick_shadow]
+shape = rectangle
+rect = 0, 241, 7, 1
+color = #0000000E
+debug_bounds = false
+repeat = 8
+repeat_step = 32, 0
+
+[ruler_tick_shadow_inner]
+shape = rectangle
+rect = 1, 241, 5, 1
+color = #0000007A
+debug_bounds = false
+repeat = 8
+repeat_step = 32, 0
+
+[ruler_tick_border]
+shape = rectangle
+rect = 0, 242, 7, 11
+color = #000000FE
+debug_bounds = false
+repeat = 8
+repeat_step = 32, 0
+
+[ruler_rail_edge]
+shape = rectangle
+rect = 2, 250, 227, 3
+color = #808080FF
+debug_bounds = false
+
+[ruler_rail]
+shape = rectangle
+rect = 2, 251, 227, 1
+color = #FFFFFFFC
+debug_bounds = false
+
+[ruler_tick_top]
+shape = rectangle
+rect = 2, 242, 3, 1
+color = #808080FF
+debug_bounds = false
+repeat = 8
+repeat_step = 32, 0
+
+[ruler_tick]
+shape = rectangle
+rect = 2, 243, 3, 9
+color = #FFFFFFFC
+debug_bounds = false
+repeat = 8
+repeat_step = 32, 0
+
+[ruler_bottom_shadow]
+shape = rectangle
+rect = 0, 253, 231, 1
+color = #0000000E
+debug_bounds = false
+
+[ruler_bottom_shadow_inner]
+shape = rectangle
+rect = 1, 253, 229, 1
+color = #0000007A
+debug_bounds = false
+
+[ruler_gap_shadow]
+shape = rectangle
+rect = 7, 249, 25, 1
+color = #0000007A
+debug_bounds = false
+repeat = 7
+repeat_step = 32, 0

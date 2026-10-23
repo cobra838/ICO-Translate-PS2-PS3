@@ -1,0 +1,377 @@
+texture = menu_PAL_02.tm2
+canvas_width = 512
+canvas_height = 256
+colors = 16
+
+font = Arial
+font_size = 15
+font_scale_x = 150
+color = #FFFFFFFF
+align = center
+vertical_align = center
+margin_x = 0
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+wrap = false
+overflow = error
+min_font_size = 1
+debug_bounds = false
+
+
+[no_card]
+rect = 0, 0, 340, 30
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 8
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+No Memory Card (PS2) inserted
+
+[no_space]
+rect = 0, 30, 340, 30
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 0
+line_spacing = 3
+outline_width = 0
+glow_radius = 0
+text =
+There is insufficient space
+on the Memory Card (PS2).
+
+[no_access]
+rect = 0, 60, 340, 30
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 5
+outline_width = 0
+glow_radius = 0
+text =
+Cannot access the
+Memory Card (PS2)
+
+[format_failed]
+rect = 0, 90, 340, 15
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 2
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Format failed.
+
+[load_failed]
+rect = 0, 105, 340, 15
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Load data failed
+
+[overwrite]
+rect = 0, 120, 340, 45
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 4
+outline_width = 0
+glow_radius = 0
+text =
+Saving will overwrite
+the data on this file.
+Is this okay?
+
+[save_failed]
+rect = 0, 165, 320, 15
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Save failed.
+
+[do_not_remove]
+rect = 0, 180, 340, 45
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 4
+outline_width = 0
+glow_radius = 0
+text =
+Do not remove the
+Memory Card (PS2)
+or turn off the power
+
+[no_save_data]
+rect = 0, 225, 340, 15
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+There is no save data.
+
+[need_360]
+rect = 0, 240, 340, 15
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+(Need 360KB or more)
+
+[loc_old_bridge]
+rect = 340, 0, 172, 15
+font_size = 15.24
+letter_spacing = -0.43
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Old Bridge
+
+[loc_trolley_b]
+rect = 340, 15, 172, 15
+font_size = 15.04
+letter_spacing = -0.12
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 2
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Trolley 1
+
+[loc_trolley_a]
+rect = 340, 30, 172, 15
+font_size = 14.98
+letter_spacing = -0.14
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 2
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Trolley 2
+
+[loc_crane]
+rect = 340, 45, 172, 15
+font_size = 15.26
+letter_spacing = 0
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Crane
+
+[loc_graveyard]
+rect = 340, 60, 172, 15
+font_size = 14.95
+letter_spacing = 0.02
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Graveyard
+
+[loc_east_arena]
+rect = 340, 75, 172, 15
+font_size = 15.26
+letter_spacing = 0.25
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+East Arena
+
+[loc_east_reflector]
+rect = 340, 90, 172, 15
+font_size = 15.19
+letter_spacing = -0.16
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+East Reflector
+
+[loc_waterfall]
+rect = 340, 105, 172, 15
+font_size = 14.6
+letter_spacing = -0.07
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Waterfall
+
+[loc_gondola]
+rect = 340, 120, 172, 15
+font_size = 14.89
+letter_spacing = -0.09
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Gondola
+
+[loc_water_tower]
+rect = 340, 135, 172, 15
+font_size = 14.66
+letter_spacing = 0.32
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Water Tower
+
+[loc_sandy_beach]
+rect = 340, 150, 172, 15
+font_size = 14.75
+letter_spacing = 0.06
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Sandy Beach
+
+[loc_windmill]
+rect = 320, 165, 192, 15
+font_size = 14.32
+letter_spacing = 0.13
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 4
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Windmill
+
+[r1]
+rect = 340, 240, 40, 15
+text =
+R1
+
+[r2]
+rect = 380, 240, 40, 15
+text =
+R2
+
+[l1]
+rect = 420, 240, 40, 15
+text =
+L1
+
+[l2]
+rect = 460, 240, 40, 15
+text =
+L2

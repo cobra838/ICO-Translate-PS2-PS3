@@ -1,0 +1,844 @@
+texture = menu_PAL_01.tm2
+canvas_width = 512
+canvas_height = 256
+colors = 16
+
+font = Arial
+font_size = 15
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = center
+margin_x = 0
+margin_y = 0
+line_spacing = 2
+letter_spacing = 0
+outline_width = 1
+outline_color = #000000FF
+glow_radius = 2
+glow_color = #000000C0
+wrap = false
+overflow = error
+min_font_size = 1
+debug_bounds = false
+
+[panel_background]
+shape = rectangle
+rect = 0, 0, 384, 120
+color = #010101FF
+debug_bounds = false
+
+[panel_top_edge]
+shape = rectangle
+rect = 2, 1, 380, 1
+color = #EEEEEEF4
+debug_bounds = false
+
+[panel_white]
+shape = rectangle
+rect = 2, 2, 380, 66
+color = #FFFFFFFF
+debug_bounds = false
+
+[panel_bottom_edge]
+shape = rectangle
+rect = 2, 68, 380, 1
+color = #7F7F7FF8
+debug_bounds = false
+
+[panel_separator]
+shape = rectangle
+rect = 4, 94, 376, 2
+color = #979797EE
+debug_bounds = false
+
+[select_slot]
+rect = 0, 120, 384, 30
+font_size = 13
+letter_spacing = 0.15
+color = #FFFFFFFF
+align = center
+vertical_align = bottom
+margin_x = 0
+margin_y = 4
+line_spacing = 1
+outline_width = 0
+glow_radius = 0
+text =
+Select MEMORY CARD slot.
+
+[select_save]
+rect = 0, 150, 384, 15
+font_size = 12.52
+letter_spacing = 0
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Select user file to save to.
+
+[select_load]
+rect = 0, 165, 384, 15
+font_size = 12.65
+letter_spacing = -0.05
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Select a file to load.
+
+[need_360_save]
+rect = 0, 180, 384, 45
+font_size = 15
+letter_spacing = 0
+color = #FFFFFFFF
+align = center
+vertical_align = center
+margin_x = 0
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+At least 360KB is needed
+to save this game data.
+Do you want to save?
+
+[slot_1]
+rect = 0, 225, 300, 15
+font_size = 12
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 3
+outline_width = 0
+glow_radius = 0
+text =
+MEMORY CARD slot 1
+
+[slot_2]
+rect = 0, 240, 300, 15
+font_size = 12
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 3
+outline_width = 0
+glow_radius = 0
+text =
+MEMORY CARD slot 2
+
+[digit_1_id62]
+rect = 390, 0, 20, 15
+font_size = 18.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+1
+
+[digit_2_id63]
+rect = 410, 0, 20, 15
+font_size = 18.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+2
+
+[digit_3_id64]
+rect = 430, 0, 20, 15
+font_size = 18.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+3
+
+[digit_4_id65]
+rect = 450, 0, 20, 15
+font_size = 18.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+4
+
+[digit_5_id66]
+rect = 470, 0, 20, 15
+font_size = 18.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+5
+
+[digit_6_id67]
+rect = 490, 0, 20, 15
+font_size = 18.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+6
+
+[digit_7_id68]
+rect = 390, 15, 20, 15
+font_size = 18.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+7
+
+[digit_8_id69]
+rect = 410, 15, 20, 15
+font_size = 18.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+8
+
+[digit_9_id70]
+rect = 430, 15, 20, 15
+font_size = 18.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+9
+
+[digit_10_id71]
+rect = 450, 15, 33, 15
+font_size = 18.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+10
+
+[digit_10]
+rect = 483, 15, 29, 15
+font_size = 15
+letter_spacing = 0.44
+color = #979797FF
+align = center
+vertical_align = top
+margin_x = 3
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+10
+
+[digit_1]
+rect = 390, 30, 20, 15
+font_size = 16.73
+letter_spacing = 0.44
+color = #979797FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+1
+
+[digit_2]
+rect = 410, 30, 20, 15
+font_size = 16.73
+letter_spacing = 0.44
+color = #979797FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+2
+
+[digit_3]
+rect = 430, 30, 20, 15
+font_size = 16.73
+letter_spacing = 0.44
+color = #979797FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+3
+
+[digit_4]
+rect = 450, 30, 20, 15
+font_size = 16.73
+letter_spacing = 0.44
+color = #979797FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+4
+
+[digit_5]
+rect = 470, 30, 20, 15
+font_size = 16.73
+letter_spacing = 0.44
+color = #979797FF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+5
+
+[digit_6]
+rect = 490, 30, 20, 15
+font_size = 16.73
+letter_spacing = 0.44
+color = #979797FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+6
+
+[digit_7]
+rect = 390, 45, 20, 15
+font_size = 16.73
+letter_spacing = 0.44
+color = #979797FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+7
+
+[digit_8]
+rect = 410, 45, 20, 15
+font_size = 16.73
+letter_spacing = 0.44
+color = #979797FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+8
+
+[digit_9]
+rect = 430, 45, 20, 15
+font_size = 16.73
+letter_spacing = 0.44
+color = #979797FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+9
+
+[digit_1_id76]
+rect = 450, 45, 20, 15
+font_size = 17.72
+letter_spacing = -0.205
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+1
+
+[digit_2_id77]
+rect = 470, 45, 20, 15
+font_size = 17.72
+letter_spacing = -0.205
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+2
+
+[digit_3_id78]
+rect = 490, 45, 20, 15
+font_size = 17.72
+letter_spacing = -0.205
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+3
+
+[digit_4_id79]
+rect = 390, 60, 20, 15
+font_size = 17.72
+letter_spacing = -0.205
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+4
+
+[digit_5_id80]
+rect = 410, 60, 20, 15
+font_size = 17.72
+letter_spacing = -0.205
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+5
+
+[digit_6_id81]
+rect = 430, 60, 20, 15
+font_size = 17.72
+letter_spacing = -0.205
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+6
+
+[digit_7_id82]
+rect = 450, 60, 20, 15
+font_size = 17.72
+letter_spacing = -0.205
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+7
+
+[digit_8_id83]
+rect = 390, 75, 20, 15
+font_size = 17.72
+letter_spacing = -0.205
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+8
+
+[digit_9_id84]
+rect = 410, 75, 20, 15
+font_size = 17.72
+letter_spacing = -0.205
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+9
+
+[digit_0]
+rect = 430, 75, 20, 15
+font_size = 17.72
+letter_spacing = -0.205
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+0
+
+[colon]
+rect = 450, 75, 20, 15
+font_size = 17.66
+letter_spacing = -0.62
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+:
+
+[val_b]
+rect = 470, 70, 40, 20
+font_size = 17.65
+letter_spacing = -0.34
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+B
+
+[digit_0_id303]
+rect = 390, 90, 40, 20
+font_size = 18.35
+letter_spacing = 0.22
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+0
+
+[digit_1_id304]
+rect = 430, 90, 40, 20
+font_size = 18.35
+letter_spacing = 0.22
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 3
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+1
+
+[digit_2_id305]
+rect = 470, 90, 40, 20
+font_size = 18.35
+letter_spacing = 0.22
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+2
+
+[digit_3_id306]
+rect = 390, 110, 40, 20
+font_size = 18.35
+letter_spacing = 0.22
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+3
+
+[digit_4_id307]
+rect = 430, 110, 40, 20
+font_size = 18.35
+letter_spacing = 0.22
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+4
+
+[val_a]
+rect = 470, 110, 40, 20
+font_size = 18.36
+letter_spacing = 0
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+A
+
+[light]
+rect = 390, 130, 100, 20
+font_size = 13.81
+letter_spacing = -0.23
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Light
+
+[dark]
+rect = 390, 150, 100, 20
+font_size = 13.97
+letter_spacing = -0.25
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 4
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Dark
+
+[yes]
+rect = 390, 170, 60, 20
+font_size = 13.97
+color = #FFFFFFFF
+outline_width = 0
+text =
+Yes
+
+[no]
+rect = 450, 170, 60, 20
+font_size = 13.97
+color = #FFFFFFFF
+outline_width = 0
+text =
+No
+
+[ok]
+rect = 390, 190, 100, 20
+font_size = 15.57
+letter_spacing = -0.44
+color = #FFFFFFFF
+align = left
+vertical_align = top
+margin_x = 6
+margin_y = 3
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+OK
+
+[loc_main_gate]
+rect = 300, 225, 210, 15
+font_size = 14.82
+letter_spacing = 0
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Main Gate
+
+[loc_stone_pillar]
+rect = 300, 240, 210, 15
+font_size = 14.46
+letter_spacing = -0.06
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Stone Pillar
+
+[bracket_left]
+rect = 490, 130, 20, 20
+color = #FFFFFFFF
+outline_width = 0
+glow_radius = 0
+text =
+(
+
+[bracket_right]
+rect = 490, 150, 20, 20
+color = #FFFFFFFF
+outline_width = 0
+glow_radius = 0
+text =
+)
+
+[clear_mark]
+shape = polyline
+rect = 390, 210, 20, 15
+points = 10.3,12.5; 10.3,1.5; 3.5,8.7; 17,8.7
+stroke_width = 1.2
+color = #FFFFFFFF
+debug_bounds = false
+
+[clear_mark_base]
+shape = polyline
+rect = 390, 210, 20, 15
+points = 3.5,12.7; 17,12.7
+stroke_width = 1
+color = #FFFFFF86
+debug_bounds = false
+
+[clear_brackets]
+font_size = 12
+rect = 410, 210, 20, 15
+color = #000000FF
+outline_width = 0
+glow_radius = 0
+text = [  ]

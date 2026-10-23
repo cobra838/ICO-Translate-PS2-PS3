@@ -1,0 +1,375 @@
+texture = menu_PAL_02.tm2
+canvas_width = 512
+canvas_height = 256
+colors = 16
+
+font = Arial
+font_size = 15
+font_scale_x = 150
+color = #FFFFFFFF
+align = center
+vertical_align = center
+margin_x = 0
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+wrap = false
+overflow = error
+min_font_size = 1
+debug_bounds = false
+
+
+[no_card]
+rect = 0, 0, 340, 30
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 8
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Карта памяти (PS2) не вставлена
+
+[no_space]
+rect = 0, 30, 340, 30
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 0
+line_spacing = 3
+outline_width = 0
+glow_radius = 0
+text =
+На карте памяти (PS2)
+недостаточно свободного места.
+
+[no_access]
+rect = 0, 60, 340, 30
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 5
+outline_width = 0
+glow_radius = 0
+text =
+Нет доступа к
+карте памяти (PS2)
+
+[format_failed]
+rect = 0, 90, 340, 15
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 2
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Ошибка форматирования.
+
+[load_failed]
+rect = 0, 105, 340, 15
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Ошибка загрузки данных
+
+[overwrite]
+rect = 0, 120, 340, 45
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 4
+outline_width = 0
+glow_radius = 0
+text =
+Данные в этом файле
+будут перезаписаны.
+Продолжить?
+
+[save_failed]
+rect = 0, 165, 320, 15
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Ошибка сохранения.
+
+[do_not_remove]
+rect = 0, 180, 340, 45
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 4
+outline_width = 0
+glow_radius = 0
+text =
+Не извлекайте карту памяти (PS2)
+и не выключайте консоль
+
+[no_save_data]
+rect = 0, 225, 340, 15
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Нет сохраненных данных.
+
+[need_360]
+rect = 0, 240, 340, 15
+font_size = 12.1
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 2
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+(Требуется не менее 360 КБ)
+
+[loc_old_bridge]
+rect = 340, 0, 172, 15
+font_size = 15.24
+letter_spacing = -0.43
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Старый мост
+
+[loc_trolley_b]
+rect = 340, 15, 172, 15
+font_size = 15.04
+letter_spacing = -0.12
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 2
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Вагонетка 1
+
+[loc_trolley_a]
+rect = 340, 30, 172, 15
+font_size = 14.98
+letter_spacing = -0.14
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 2
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Вагонетка 2
+
+[loc_crane]
+rect = 340, 45, 172, 15
+font_size = 14
+letter_spacing = 0
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Подъемный кран
+
+[loc_graveyard]
+rect = 340, 60, 172, 15
+font_size = 14.95
+letter_spacing = 0.02
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Кладбище
+
+[loc_east_arena]
+rect = 340, 75, 172, 15
+font_size = 13
+letter_spacing = 0.25
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Восточная арена
+
+[loc_east_reflector]
+rect = 340, 90, 172, 15
+font_size = 13
+letter_spacing = -0.16
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Вост. отражатель
+
+[loc_waterfall]
+rect = 340, 105, 172, 15
+font_size = 14.6
+letter_spacing = -0.07
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Водопад
+
+[loc_gondola]
+rect = 340, 120, 172, 15
+font_size = 14.89
+letter_spacing = -0.09
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Гондола
+
+[loc_water_tower]
+rect = 340, 135, 172, 15
+font_size = 14.66
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Водохранилище
+
+[loc_sandy_beach]
+rect = 340, 150, 172, 15
+font_size = 14.75
+letter_spacing = 0.06
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Песчаный пляж
+
+[loc_windmill]
+rect = 320, 165, 192, 15
+font_size = 13.40
+letter_spacing = 0.13
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 4
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+text =
+Ветряная мельница
+
+[r1]
+rect = 340, 240, 40, 15
+text =
+R1
+
+[r2]
+rect = 380, 240, 40, 15
+text =
+R2
+
+[l1]
+rect = 420, 240, 40, 15
+text =
+L1
+
+[l2]
+rect = 460, 240, 40, 15
+text =
+L2
