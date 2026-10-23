@@ -1,4 +1,6 @@
 ﻿"""Unpack and pack indexed TIM2 textures as PNG, mipmap PNGs, and .user.bin.
+RGB/RGBA PNGs are packed through srgb_to_tm2 as single-level 32-bit TIM2.
+Also unpack single-level 32-bit RGBA TIM2 textures to RGBA PNG.
 
 By default, each mipmap is a separate name_mipN.png file. Optional JSON mode
 regenerates mipmaps and need not reproduce the original bytes.
@@ -10,6 +12,7 @@ import argparse
 import json
 import re
 import struct
+import sys
 from io import BytesIO
 from pathlib import Path
 
@@ -217,12 +220,42 @@ def palette_position(index: int, bpp: int) -> int:
     return (index & 0xE7) | ((index & 8) << 1) | ((index & 16) >> 1)
 
 
+def decode_rgba32(data: bytes) -> tuple[list[Image.Image], int, bytes]:
+    """Decode a single-level, linear RGBA32 picture after file-header validation."""
+    total_size, clut_size, image_size, header_size, colors = struct.unpack_from(
+        "<IIIHH", data, 16
+    )
+    width, height = struct.unpack_from("<HH", data, 36)
+    if data[33] != 1:
+        raise ValueError("32-bit TIM2 unpack currently supports one level only")
+    if data[32] != 0 or clut_size or colors or data[34]:
+        raise ValueError("unsupported 32-bit TIM2 picture or palette layout")
+    if not width or not height or image_size != width * height * 4:
+        raise ValueError("invalid 32-bit TIM2 dimensions or image size")
+    if (header_size < 48 or total_size != header_size + image_size
+            or len(data) != 16 + total_size):
+        raise ValueError("invalid 32-bit TIM2 header or file size")
+    user_space = data[64:16 + header_size]
+    if user_space and (len(user_space) != 64 or not user_space.startswith(b"ICO\0")):
+        raise ValueError("User Space must be exactly 64 bytes beginning with ICO\\0")
+    pixels = bytearray(data[16 + header_size:])
+    if any(alpha > 128 for alpha in pixels[3::4]):
+        raise ValueError(
+            "TIM2 has alpha above 128; standard PNG alpha conversion cannot reproduce it byte-for-byte"
+        )
+    pixels[3::4] = bytes(255 if alpha == 128 else alpha * 2 for alpha in pixels[3::4])
+    image = Image.frombytes("RGBA", (width, height), bytes(pixels))
+    return [image], 32, user_space
+
+
 def decode_tm2(data: bytes) -> tuple[list[Image.Image], int, bytes]:
     if len(data) < 64 or data[:4] != b"TIM2":
         raise ValueError("not a TIM2 file")
     if data[:16] != FILE_HEADER:
         raise ValueError("only one-picture TIM2 version 4 files are supported")
     image_type = data[35]
+    if image_type == 3:
+        return decode_rgba32(data)
     if image_type not in (4, 5):
         raise ValueError(f"unsupported TIM2 image type {image_type}")
     bpp = 4 if image_type == 4 else 8
@@ -353,6 +386,24 @@ def asset_paths(png: Path, count: int, user_space: bytes, mode: str) -> list[Pat
 
 def pack_png(path: Path, forced_bpp: int | None = None,
              mode: str = "files") -> bytes:
+    with path.open("rb") as source:
+        header = source.read(26)
+    if (len(header) == 26 and header[:8] == PNG_MAGIC
+            and header[12:16] == b"IHDR" and header[25] in (2, 6)):
+        if forced_bpp is not None:
+            raise ValueError("palette bit depth cannot be selected for RGB/RGBA PNG")
+        if (user_path(path).exists() or json_path(path).exists()
+                or any(mip_index(p, path.stem) is not None for p in path.parent.iterdir())):
+            raise ValueError(
+                f"RGB/RGBA helper does not support mipmaps or User Space: {path}"
+            )
+        from srgb_to_tm2 import encode
+        data = encode(path)
+        print(
+            f"WARNING: {path}: RGB/RGBA PNG detected. Saving as 32-bit TIM2 WITHOUT A PALETTE via srgb_to_tm2.",
+            file=sys.stderr, flush=True,
+        )
+        return data
     bpp = forced_bpp or png_depth(path)
     base = read_png(path)
     mip_files = [p for p in path.parent.iterdir()
@@ -386,12 +437,12 @@ def unpack_file(source: Path, output: Path, mode: str = "files") -> None:
             raise FileExistsError(f"output already exists: {path}")
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("xb") as target:
-        images[0].save(target, format="PNG", bits=bpp)
+        images[0].save(target, format="PNG", bits=bpp if images[0].mode == "P" else 8)
     if len(images) > 1:
         if mode == "files":
             for index, image in enumerate(images[1:], 1):
                 with output.with_name(f"{output.stem}_mip{index}.png").open("xb") as target:
-                    image.save(target, format="PNG", bits=bpp)
+                    image.save(target, format="PNG", bits=bpp if image.mode == "P" else 8)
         elif mode == "json":
             json_path(output).write_text(
                 json.dumps({"levels": len(images), "filter": "box"}, indent=2) + "\n",
