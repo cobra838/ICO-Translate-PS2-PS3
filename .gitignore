@@ -2,3 +2,13 @@ __pycache__/
 work_build*
 .idea*/
 text_*/
+
+menu_png*/
+work/menu_new/
+work/menu_common_new/
+
+work/data/
+work/all_df/
+work/EG01/
+work/EG02/
+work/all_df_packed/

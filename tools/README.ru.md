@@ -147,10 +147,6 @@ ___
 python tools\ico_nested_df.py pack-dir "work\all_df" "work\all_df_packed"
 ```
 
-___
-
-Чтобы включить собранные/измененные `.DF` в основной архив `data.df`, скопируйте собранные файлы в `work\data` под теми же именами и соберите основной архив `data_new.df` из конца раздела 1.
-
 ## 2.5. ico_nested_df.py — Опционально: Распаковать один `OTHERS1.DF` в `work\OTHERS1`
 
 Распаковать один `OTHERS1.DF` в `work\OTHERS1`:
@@ -193,11 +189,6 @@ python tools\ico_jim.py pack "work\EG01" "work\data_EG01.jim"
 python tools\ico_jim.py pack "work\EG02" "work\data_EG02.jim"
 ```
 
-___
-
-Чтобы включить собранные/измененные `.jim` во вложенные `.DF`, скопируйте собранные файлы в `work\all_df\OTHERS1.DF\files\text` под теми же именами и соберите все `.DF` из всех папок из раздела 2, либо для одного OTHERS1.DF из раздела 2.5.  
-Для создания основного архива `data_new.df` с собранными/измененными `.DF` читайте конец раздела 2.
-
 ## 3.5. ico_jim.py — Опционально: распаковать все языки `.jim` в `all_df`
 
 Распаковать все из `work\all_df\OTHERS1.DF\files\text` в `work\all_jim`:
@@ -229,10 +220,6 @@ python -c "import shutil; shutil.copytree(r'work\all_df\COMMON.DF\files\text', r
 work\all_df\COMMON.DF\files\Font  
 work\all_df\COMMON.DF\files\text
 
-___
-
-Для сборки `COMMON.DF` следуйте разделу 2.
-
 ## 4.5. ico_menu_sync.py — Общее меню
 
 Это автоматический скрипт только для европейской версии игры, который собирает ваши готовые tm2-файлы из указанной папки и копирует их в 62 директории STGxxx.DF (которые лежат в work\all_df после распаковки `.DF` из раздела 2).
@@ -255,10 +242,6 @@ ___
 ```cmd
 python tools\ico_menu_sync.py copy "work\menu" "work\all_df"
 ```
-
-___
-
-Для сборки всех измененных `.DF` следуйте разделу 2.
 
 ## 5. ico_tm2.py — `.tm2` в `.png`
 
@@ -289,18 +272,6 @@ python tools\ico_tm2.py pack-dir "work\menu_png" "work\menu_new"
 python tools\ico_tm2.py pack-dir "work\menu_common_png\Font" "work\menu_common_new\Font"
 python tools\ico_tm2.py pack-dir "work\menu_common_png\text" "work\menu_common_new\text"
 ```
-
-Верните собранные `.tm2` под исходными именами:
-
-| Откуда | Куда |
-| --- | --- |
-| `work\EG01\files_new` | `work\EG01\files` |
-| `work\EG02\files_new` | `work\EG02\files` |
-| `work\menu_new` | `work\menu` |
-| `work\menu_common_new\Font` | `work\all_df\COMMON.DF\files\Font` |
-| `work\menu_common_new\text` | `work\all_df\COMMON.DF\files\text` |
-
-Затем соберите субтитры по разделу 3, скопируйте общее меню по разделу 4.5 и соберите `.DF` по разделу 2.
 
 ## 6. ico_subtitles.py — субтитры из TXT в ICO PNG
 
