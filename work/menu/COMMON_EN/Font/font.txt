@@ -1,0 +1,772 @@
+texture = font.tm2
+canvas_width = 256
+canvas_height = 256
+colors = 16
+
+font = Arial bold
+font_size = 15
+font_scale_x = 100
+color = #FFFFFFFF
+align = center
+vertical_align = center
+margin_x = 0
+margin_y = 0
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+wrap = false
+overflow = error
+min_font_size = 1
+debug_bounds = false
+
+[char_21]
+rect = 28, 0, 5, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+!
+
+[char_22]
+rect = 47, 0, 7, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+"
+
+[char_23]
+rect = 63, 0, 15, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+#
+
+[char_24]
+rect = 84, 0, 13, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+$
+
+[char_25]
+rect = 102, 0, 17, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+%
+
+[char_26]
+rect = 123, 0, 15, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+&
+
+[char_27]
+rect = 147, 0, 7, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+'
+
+[char_28]
+rect = 166, 0, 8, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+(
+
+[char_29]
+rect = 187, 0, 8, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+)
+
+[char_2A]
+rect = 204, 0, 13, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+*
+
+[char_2B]
+rect = 223, 0, 15, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
++
+
+[char_2C]
+rect = 8, 20, 5, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+,
+
+[char_2D]
+rect = 27, 20, 7, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+-
+
+[char_2E]
+rect = 48, 20, 5, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+.
+
+[char_2F]
+rect = 65, 20, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+/
+
+[char_30]
+rect = 84, 20, 12, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+0
+
+[char_31]
+rect = 107, 20, 7, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+1
+
+[char_32]
+rect = 125, 20, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+2
+
+[char_33]
+rect = 145, 20, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+3
+
+[char_34]
+rect = 165, 20, 12, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+4
+
+[char_35]
+rect = 185, 20, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+5
+
+[char_36]
+rect = 205, 20, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+6
+
+[char_37]
+rect = 225, 20, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+7
+
+[char_38]
+rect = 4, 40, 12, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+8
+
+[char_39]
+rect = 25, 40, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+9
+
+[char_3A]
+rect = 48, 40, 5, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+:
+
+[char_3B]
+rect = 68, 40, 5, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+;
+
+[char_3C]
+rect = 85, 40, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+<
+
+[char_3D]
+rect = 106, 40, 9, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+=
+
+[char_3E]
+rect = 125, 40, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+>
+
+[char_3F]
+rect = 145, 40, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+?
+
+[char_40]
+rect = 161, 40, 19, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+©
+
+[char_41]
+rect = 183, 40, 15, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+A
+
+[char_42]
+rect = 204, 40, 13, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+B
+
+[char_43]
+rect = 224, 40, 14, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+C
+
+[char_44]
+rect = 3, 60, 14, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+D
+
+[char_45]
+rect = 24, 60, 12, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+E
+
+[char_46]
+rect = 44, 60, 12, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+F
+
+[char_47]
+rect = 63, 60, 14, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+G
+
+[char_48]
+rect = 84, 60, 13, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+H
+
+[char_49]
+rect = 108, 60, 5, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+I
+
+[char_4A]
+rect = 126, 60, 9, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+J
+
+[char_4B]
+rect = 144, 60, 14, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+K
+
+[char_4C]
+rect = 165, 60, 12, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+L
+
+[char_4D]
+rect = 183, 60, 15, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+M
+
+[char_4E]
+rect = 204, 60, 13, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+N
+
+[char_4F]
+rect = 223, 60, 15, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+O
+
+[char_50]
+rect = 4, 80, 12, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+P
+
+[char_51]
+rect = 23, 80, 15, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+Q
+
+[char_52]
+rect = 44, 80, 13, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+R
+
+[char_53]
+rect = 64, 80, 13, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+S
+
+[char_54]
+rect = 83, 80, 15, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+T
+
+[char_55]
+rect = 104, 80, 13, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+U
+
+[char_56]
+rect = 123, 80, 15, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+V
+
+[char_57]
+rect = 142, 80, 17, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+W
+
+[char_58]
+rect = 163, 80, 15, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+X
+
+[char_59]
+rect = 183, 80, 15, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+Y
+
+[char_5A]
+rect = 204, 80, 13, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+Z
+
+[char_5B]
+rect = 227, 80, 8, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+[
+
+[char_5C]
+rect = 3, 100, 15, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+¥
+
+[char_5D]
+rect = 26, 100, 8, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+]
+
+[char_5E]
+rect = 45, 100, 10, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+^
+
+[char_5F]
+rect = 64, 100, 12, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+_
+
+[char_61]
+rect = 105, 100, 12, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+a
+
+[char_62]
+rect = 124, 100, 12, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+b
+
+[char_63]
+rect = 145, 100, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+c
+
+[char_64]
+rect = 165, 100, 12, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+d
+
+[char_65]
+rect = 185, 100, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+e
+
+[char_66]
+rect = 206, 100, 9, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+f
+
+[char_67]
+rect = 224, 100, 13, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+g
+
+[char_68]
+rect = 5, 120, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+h
+
+[char_69]
+rect = 28, 120, 5, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+i
+
+[char_6A]
+rect = 46, 120, 8, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+j
+
+[char_6B]
+rect = 65, 120, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+k
+
+[char_6C]
+rect = 88, 120, 5, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+l
+
+[char_6D]
+rect = 102, 120, 17, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+m
+
+[char_6E]
+rect = 125, 120, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+n
+
+[char_6F]
+rect = 145, 120, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+o
+
+[char_70]
+rect = 165, 120, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+p
+
+[char_71]
+rect = 185, 120, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+q
+
+[char_72]
+rect = 206, 120, 9, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+r
+
+[char_73]
+rect = 226, 120, 10, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+s
+
+[char_74]
+rect = 6, 140, 9, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+t
+
+[char_75]
+rect = 25, 140, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+u
+
+[char_76]
+rect = 44, 140, 12, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+v
+
+[char_77]
+rect = 62, 140, 17, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+w
+
+[char_78]
+rect = 84, 140, 13, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+x
+
+[char_79]
+rect = 104, 140, 12, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+y
+
+[char_7A]
+rect = 125, 140, 11, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+z
+
+[char_7B]
+rect = 146, 140, 8, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+{
+
+[char_7C]
+rect = 168, 140, 5, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+|
+
+[char_7D]
+rect = 187, 140, 8, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+}
+
+[char_7E]
+rect = 205, 140, 12, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+~
+
+[char_7F]
+rect = 225, 140, 12, 20
+font_size = 18
+vertical_align = center
+overflow = shrink
+text =
+@

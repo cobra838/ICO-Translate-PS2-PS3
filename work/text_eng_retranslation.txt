@@ -1,0 +1,425 @@
+;From https://glitterberri.com/ico/unused-dialogue-and-retranslation/
+;Archive https://web.archive.org/web/20261020182141/https://glitterberri.com/ico/unused-dialogue-and-retranslation/
+canvas_width = 512
+canvas_height = 48
+debug_bounds = true
+
+font = font/BalsamiqSans-Bold.ttf
+font_size = 17
+font_scale_x = 130
+bold = true
+italic = false
+
+background = #00000000
+color = #FFFFFFFF
+
+align = center
+vertical_align = center
+margin_x = 0
+margin_y = 0
+line_spacing = 2
+letter_spacing = 0
+
+outline_width = 1
+outline_color = #000000FF
+glow_radius = 2
+glow_color = #000000C0
+
+wrap = false
+overflow = error
+
+[000.png] Man
+Bring me the sword.
+
+[001.png] Man
+Do not think ill of us.
+This is all for the good of the village.
+
+[002.png] Ico
+Who is it? Is someone there?
+
+[003.png] Ico
+Oi–!
+
+[004.png] Ico
+What are you doing up there?
+
+[005.png] Ico
+Hang on a minute.
+I’ll get you down!
+
+[006.png] Ico
+I, I’m a sacrifice.
+Because I have horns, see?
+
+[007.png] Ico
+Children who grow horns
+get taken to this place.
+
+[008.png] Ico
+Are you a sacrifice, too?
+
+[009.png] Yorda
+Who are you?
+How did you get in here?
+
+[010.png] Ico
+??
+
+[011.png] Ico
+What was that just now?
+Was it after you?
+
+[012.png] Ico
+It’s dangerous for you
+to be here, too.
+
+[013.png] Ico
+Anyhow, let’s get out of here!
+
+[014.png] Ico
+Oh yeah, what’s your name?
+
+[015.png] Ico
+What’s your name?
+
+[016.png] Yorda
+Yorda…
+
+[017.png] Ico
+Nice to meet you, Yorda!
+
+[018.png] Ico
+That thing might come back
+again, so let’s hurry.
+
+[019.png] Ico
+How did you do that?
+
+[020.png] Yorda
+I can’t leave
+this place…
+
+[021.png] Yorda
+You go on alone.
+
+[022.png] Ico
+It’s OK! If it’s those things you’re
+worried about, I’ll take care of them.
+
+[023.png] Ico
+So, don’t be afraid… alright?
+
+[024.png] Ico
+It’s fine, I told you!
+Just leave it to me.
+
+[025.png] Ico
+Look! The gate’s open!
+We can get out!
+
+[026.png] Ico
+Let’s go!
+
+[027.png] Ico
+Are you alright?
+
+[028.png] Ico
+Who… was that?
+
+[029.png] Yorda
+I’ve gone and made
+her angry…
+
+[030.png] Ico
+Don’t worry. I know we can escape.
+Let’s keep going a little longer.
+
+[031.png] Queen
+It’s time for you to come home, Yorda.
+
+[032.png] Queen
+Yorda…
+Why do you say nothing?
+
+[033.png] Ico
+Who’re you?!
+
+[034.png] Queen
+So, you’re the one who’s been
+leading my little Yorda around.
+
+[035.png] Queen
+Do you have any idea
+who she is?
+
+[036.png] Queen
+The girl who stands beside you
+is my beloved daughter and sole heir.
+
+[037.png] Queen
+Someday, she will inherit this castle.
+
+[038.png] Queen
+You and my daughter inhabit
+different worlds, horned boy.
+
+[039.png] Queen
+You and my daughter inhabit different worlds.
+
+[040.png] Queen
+To give your life in service
+to nobility such as we…
+
+[041.png] Queen
+Such is your lot.
+
+[042.png] Queen
+That is why you were brought
+to this castle, is it not?
+
+[043.png] Queen
+Now, remember your place,
+and begone from here.
+
+[044.png] Queen
+Now, remember your place,
+and give up your designs on my daughter.
+
+[045.png] Queen
+Come along, now, Yorda.
+
+[046.png] Yorda
+You are not
+my mother!
+
+[047.png] Queen
+Disobedient child…
+
+[048.png] Queen
+Why do you not understand?
+
+[049.png] Queen
+You cannot survive
+in the outside world.
+
+[050.png] Yorda
+I’m sure she said horrible things to
+you. And it’s all my fault… I’m sorry.
+
+[051.png] Ico
+Don’t worry about me.
+Come on, let’s go.
+
+[052.png] Queen
+I have had enough of waiting.
+
+[053.png] Queen
+Yorda, please try to
+understand.
+
+[054.png] Queen
+I do not wish to hurt you.
+
+[055.png] Queen
+You have always been at
+the forefront of my thoughts, and yet…
+
+[056.png] Queen
+You say you intend to leave me
+and run off to who-knows-where?
+
+[057.png] Queen
+You cannot live
+outside these walls.
+
+[058.png] Yorda
+I know that…
+
+[059.png] Queen
+Then why aren’t you here by my side?
+
+[060.png] Yorda
+I’m not coming back.
+
+[061.png] Yorda
+You’ve got it
+all wrong, Mother.
+
+[062.png] Yorda
+I’m going to live the way
+I want to.
+
+[063.png] Yorda
+Even if I have to
+pay for it with my life.
+
+[064.png] Yorda
+It’s far better than surviving on the
+sacrifices of an innocent people.
+
+[065.png] Queen
+What are you saying, Yorda?
+
+[066.png] Queen
+You have always been so obedient…
+
+[067.png] Queen
+Do you still not
+understand?
+
+[068.png] Yorda
+That’s right.
+I’m not going to back down.
+
+[069.png] Queen
+Is it the horned boy who has
+caused you to change so?
+
+[070.png] Yorda
+He has nothing to do with this!
+
+[071.png] Queen
+In any case, I shall have to
+issue him a little punishment.
+
+[072.png] Queen
+It will also serve to put his people
+in their place.
+
+[073.png] Queen
+Ohoho. Are those horns of yours
+mere ornament?
+
+[074.png] Queen
+There, the wicked one is gone.
+Now, let’s go home, Yorda.
+
+[075.png] Ico
+Whew. Looks like she’s still breathing.
+I’ll let her rest for now.
+
+[076.png] Yorda
+Stop!
+
+[077.png] Yorda
+Are you alright?
+
+[078.png] Ico
+Y, yes…
+
+[079.png] Yorda
+I’m sorry…
+It’s my fault that this happened to you.
+
+[080.png] Ico
+Where is she?!
+
+[081.png] Yorda
+She’s not here… She vanished.
+Everything’s alright now.
+
+[082.png] Ico
+You understood what I said just now, didn’t you?
+
+[083.png] Yorda
+Yes…
+
+[084.png] Ico
+In any case, we have to hurry…
+
+[085.png] Ico
+Yorda!
+
+[086.png] Yorda
+Just a little further…
+
+[087.png] Ico
+Just a little further! Let’s keep going!
+
+[088.png] Ico
+Are you alright?
+
+[089.png] Ico
+Just a little further!
+
+[090.png] Ico
+Yorda!
+
+[091.png] Yorda
+Thank you…
+
+[092.png] Ico
+Yorda––!
+
+[093.png] Queen
+Stop right there.
+
+[094.png] Ico
+What did you do to her?!
+
+[095.png] Queen
+Did you really imagine that I would
+let you two slip away from here?
+
+[096.png] Ico
+What do you want with Yorda?
+
+[097.png] Queen
+Give up your foolish ambitions. You are already too late…
+
+[098.png] Queen
+This body of mine
+will not last much longer…
+
+[099.png] Queen
+I shall bind my will to Yorda,
+and use her to reincarnate as master of this castle.
+
+[100.png] Queen
+That is the girl’s destiny.
+She is the vessel for my soul.
+
+[101.png] Ico
+I’ll never let you do it!
+
+[102.png] Queen
+This is none of
+your affair.
+
+[103.png] Queen
+No matter how hard you struggle,
+the girl will never return to normal.
+
+[104.png] Queen
+The next time she wakes,
+she will remember nothing of you or your time together.
+
+[105.png] Queen
+Now…
+Put down the sword and leave this place.
+
+[106.png] Queen
+That is what Yorda wished you to do, too.
+
+[107.png] Ico
+Liar!
+
+[108.png] Queen
+Luck has helped you survive this long.
+It would be a shame to throw it all away now.
+
+[109.png] Queen
+Foolish child.
+Do you truly wish for death so badly?
+
+[110.png] Queen
+The girl will never be able to
+leave the castle…
+
+[111.png] Queen
+Even if…
+you take my life…
+
+[112.png] Yorda
+Goodbye…

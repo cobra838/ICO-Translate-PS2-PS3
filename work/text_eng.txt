@@ -1,0 +1,176 @@
+canvas_width = 512
+canvas_height = 48
+debug_bounds = true
+
+font = font/BalsamiqSans-Bold.ttf
+font_size = 17
+font_scale_x = 130
+bold = true
+italic = false
+
+background = #00000000
+color = #FFFFFFFF
+
+align = center
+vertical_align = center
+margin_x = 0
+margin_y = 0
+line_spacing = 2
+letter_spacing = 0
+
+outline_width = 1
+outline_color = #000000FF
+glow_radius = 2
+glow_color = #000000C0
+
+wrap = false
+overflow = error
+
+[000.png] Man
+Get the sword.
+
+[001.png] Man
+Do not be angry with us.
+This is for the good of the village.
+
+[002.png] Ico
+Is anybody there? Who are you?
+
+[004.png] Ico
+What are you doing in there?
+
+[005.png] Ico
+Hold on. I will get you down.
+
+[006.png] Ico
+They… They tried to sacrifice me
+because I have horns.
+
+[007.png] Ico
+Kids with horns are brought here.
+
+[008.png] Ico
+Were they trying to
+sacrifice you too?
+
+[009.png] Yorda
+Who are you?
+How did you get in here?
+
+[010.png] Ico
+??
+
+[011.png] Ico
+What was that creature
+that came after you?
+
+[012.png] Ico
+It’s too dangerous for us
+to be here!
+
+[013.png] Ico
+We need to get out of here.
+
+[019.png] Ico
+How did you do that?
+
+[025.png] Ico
+Look, the gate is open!
+Now we can get out of here!
+
+[026.png] Ico
+Let’s go!
+
+[027.png] Ico
+Are you okay?
+
+[029.png] Yorda
+I have angered her…
+
+[031.png] Queen
+Come back, Yorda.
+
+[034.png] Queen
+So, you’re the one aimlessly
+leading my Yorda around.
+
+[035.png] Queen
+Do you know who this girl is?
+
+[036.png] Queen
+That girl you’re with is my one
+and only beloved daughter.
+
+[037.png] Queen
+Stop wasting your time with her.
+
+[038.png] Queen
+She lives in a different world
+than some boy with horns!
+
+[043.png] Queen
+Now, know your place
+and leave here.
+
+[048.png] Queen
+Yorda, why can’t you understand?
+
+[049.png] Queen
+You cannot survive in the
+outside world.
+
+[086.png] Yorda
+A little more.
+
+[088.png] Ico
+Are you okay?
+
+[091.png] Yorda
+Thank you…
+
+[093.png] Queen
+Wait.
+
+[096.png] Ico
+What did you do to her?
+
+[097.png] Queen
+Silence boy. You’re too late.
+
+[098.png] Queen
+My body has become too old
+and won’t last much longer.
+
+[099.png] Queen
+But Yorda is going to grant me
+the power to be resurrected.
+
+[100.png] Queen
+To be my spiritual vessel is the
+fulfillment of her destiny!
+
+[104.png] Queen
+The next time her body wakes,
+Yorda will be no more.
+
+[105.png] Queen
+Now put down the sword
+and leave.
+
+[106.png] Queen
+That is what she would
+want you to do.
+
+[109.png] Queen
+You’re a nuisance, boy.
+Do you want to die that much?
+
+[110.png] Queen
+Yorda will never be able to
+escape this castle…
+
+[111.png] Queen
+Even if you take… my life…
+
+[112.png] Yorda
+Good-bye.
