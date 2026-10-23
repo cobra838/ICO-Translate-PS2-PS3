@@ -10,6 +10,21 @@ python tools\ico_subtitles.py "work\text_rus.txt" "work\text_rus_png" --overwrit
 
 Каждый блок `[XXX.png]` создает отдельную текстуру. Формат TXT и параметры запуска описаны в разделе 6. Созданные PNG используются в «Сборке обратно» ниже.
 
+___
+
+Создать PNG меню из `work\menu\menu_RU`:
+
+```cmd
+python tools\ico_menu.py "work\menu\menu_RU\menu_PAL_01.txt" "work\menu_png" --overwrite
+python tools\ico_menu.py "work\menu\menu_RU\menu_PAL_02.txt" "work\menu_png" --overwrite
+python tools\ico_menu.py "work\menu\menu_RU\menu_PAL_03.txt" "work\menu_png" --overwrite
+python tools\ico_menu.py "work\menu\menu_RU\menu_PAL_04.txt" "work\menu_png" --overwrite
+python tools\ico_menu.py "work\menu\menu_RU\scei.txt" "work\menu_png" --overwrite
+```
+
+Для меню запуска COMMON с выбором языка используем подготовленный полноцветный RGB `work\menu\COMMON_RU\text\title.png`.
+
+
 ## Распаковка
 
 1. Распаковать `data.df` в `work\data`
@@ -31,46 +46,29 @@ python tools\ico_jim.py unpack "work\all_df\OTHERS1.DF\files\text\data_EG01.jim"
 python tools\ico_jim.py unpack "work\all_df\OTHERS1.DF\files\text\data_EG02.jim" "work\EG02"
 ```
 
-4. Скопировать файлы шрифта и меню запуска из COMMON.DF в "work\menu_common":
-
-```cmd
-python -c "import shutil; shutil.copytree(r'work\all_df\COMMON.DF\files\Font', r'work\menu_common\Font')"
-python -c "import shutil; shutil.copytree(r'work\all_df\COMMON.DF\files\text', r'work\menu_common\text')"
-```
-
-4. Скопировать все английские PAL текстуры из "work\all_df\STG13A2.DF\files\text\menu_PAL_EG" в "work\menu" для перевода:
-
-```cmd
-python -c "import shutil; shutil.copytree(r'work\all_df\STG13A2.DF\files\text\menu_PAL_EG', r'work\menu')"
-```
-
-5. Конвертировать `.tm2` в `.png`:
+4. Конвертировать `.tm2` в `.png`:
 
 ```cmd
 python tools\ico_tm2.py unpack-dir "work\EG01\files" "work\EG01\files_png"
 python tools\ico_tm2.py unpack-dir "work\EG02\files" "work\EG02\files_png"
-python tools\ico_tm2.py unpack-dir "work\menu" "work\menu_png"
-python tools\ico_tm2.py unpack-all "work\menu_common" "work\menu_common_png"
 ```
 
 ___
 
 ## Сборка обратно
 
-1. Собрать PNG субтитров, созданные `ico_subtitles.py` в `work\text_rus_png`, в `work\text_rus_tm2`. Затем собрать PNG меню и шрифта:
+1. Собрать PNG субтитров, созданные `ico_subtitles.py` в `work\text_rus_png`, в `work\text_rus_tm2`. Затем собрать PNG PAL меню и меню запуска:
 
 ```cmd
 python tools\ico_tm2.py pack-dir "work\text_rus_png" "work\text_rus_tm2"
 python tools\ico_tm2.py pack-dir "work\menu_png" "work\menu_new"
-python tools\ico_tm2.py pack-dir "work\menu_common_png\Font" "work\menu_common_new\Font"
-python tools\ico_tm2.py pack-dir "work\menu_common_png\text" "work\menu_common_new\text"
+python tools\ico_tm2.py pack "work\menu\COMMON_RU\text\title.png" "work\menu_common_new\text\title.tm2"
 ```
 
-2. Вернуть текстуры шрифта и меню запуска с заменой исходных `.tm2`:
+2. Скопировать собранную текстуру меню запуска в COMMON.DF:
 
 ```cmd
-copy /Y "work\menu_common_new\Font\*.tm2" "work\all_df\COMMON.DF\files\Font\"
-copy /Y "work\menu_common_new\text\*.tm2" "work\all_df\COMMON.DF\files\text\"
+copy /Y "work\menu_common_new\text\title.tm2" "work\all_df\COMMON.DF\files\text\"
 ```
 
 3. Скопировать собранное английское меню во все 62 стадии:
@@ -203,24 +201,7 @@ python tools\ico_jim.py unpack-dir "work\all_df\OTHERS1.DF\files\text" "work\all
 python tools\ico_jim.py pack-dir "work\all_jim" "work\all_jim_packed"
 ```
 
-## 4. Шрифт и меню запуска из COMMON.DF
-
-После распаковки всех `.DF` из раздела 2 в папке COMMON.DF содержатся:
-- `font.tm2` - шрифт
-- `exp.tm2` и `title.tm2` - меню при запуске игры
-
-Скопировать их из COMMON.DF в "work\menu_common" для перевода:
-
-```cmd
-python -c "import shutil; shutil.copytree(r'work\all_df\COMMON.DF\files\Font', r'work\menu_common\Font')"
-python -c "import shutil; shutil.copytree(r'work\all_df\COMMON.DF\files\text', r'work\menu_common\text')"
-```
-
-Отредактируйте нужные `.tm2` в `work\menu_common` по разделу 5 и поместите их обратно в:  
-work\all_df\COMMON.DF\files\Font  
-work\all_df\COMMON.DF\files\text
-
-## 4.5. ico_menu_sync.py — Общее меню
+## 4. ico_menu_sync.py — Общее меню
 
 Это автоматический скрипт только для европейской версии игры, который собирает ваши готовые tm2-файлы из указанной папки и копирует их в 62 директории STGxxx.DF (которые лежат в work\all_df после распаковки `.DF` из раздела 2).
 
@@ -245,7 +226,7 @@ python tools\ico_menu_sync.py copy "work\menu" "work\all_df"
 
 ## 5. ico_tm2.py — `.tm2` в `.png`
 
-Распаковать оригинальные текстуры субтитров, меню и шрифта:
+Распаковать оригинальные текстуры субтитров, меню и шрифта для изучения:
 
 ```cmd
 python tools\ico_tm2.py unpack-dir "work\EG01\files" "work\EG01\files_png"
@@ -263,7 +244,7 @@ User Space сохраняется в `имя.user.bin`.
 
 ___
 
-Собрать измененные PNG обратно в `.tm2`:
+Собрать PNG обратно в `.tm2`:
 
 ```cmd
 python tools\ico_tm2.py pack-dir "work\EG01\files_png" "work\EG01\files_new"
@@ -326,3 +307,20 @@ python tools\ico_subtitles.py --list-fonts
 
 В EG02 можно копировать все созданные субтитры.
 
+## 7. ico_menu.py — меню из TXT
+
+```cmd
+python tools\ico_menu.py "work\menu\menu_RU\menu_PAL_01.txt" "work\menu\menu_RU\menu_PAL_01.png"
+```
+
+Настройки сверху общие для всех блоков. Настройки перед `text =` внутри `[имя]` переопределяют общие только для этой надписи.
+
+`rect = X, Y, W, H` задает область надписи. Выравнивание и отступы действуют внутри нее.  
+Все за границами области обрезается, что приведет к ошибке.  
+`--overwrite` разрешает перезапись PNG. `--force` разрешает обрезание текста за границами холста; `overflow = shrink` вместо этого уменьшает размер шрифта.
+
+`colors = 16` сохраняет индексированный 4-битный PNG.  
+`colors = 256` — 8-битный.  
+Палитра подбирается для всего нового изображения, прозрачность приводится к значениям для PS2.
+
+Список параметров на английском находится в начале `tools/ico_menu.py`.
