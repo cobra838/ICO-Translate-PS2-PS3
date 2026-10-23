@@ -87,11 +87,13 @@ def rgba(value: str) -> tuple[int, int, int, int]:
     return tuple(int(value[i:i + 2], 16) for i in (1, 3, 5, 7))
 
 
-def validate(settings: Settings) -> None:
+def validate(settings: Settings, *, split_canvas: bool = True) -> None:
     width, height = settings.canvas_width, settings.canvas_height
-    if width < 2 or width % 2:
+    if width < 1 or height < 1:
+        raise ValueError("canvas dimensions must be positive")
+    if split_canvas and (width < 2 or width % 2):
         raise ValueError("canvas_width must be a positive even integer")
-    if height < 3 or height % 3:
+    if split_canvas and (height < 3 or height % 3):
         raise ValueError("canvas_height must be a positive multiple of 3 "
                          "(for example 48, 96, 192, 384)")
     if not math.isfinite(settings.font_scale_x) or settings.font_scale_x <= 0:
@@ -131,14 +133,16 @@ def output_name(name: str) -> str:
     return name
 
 
-def read_text(path: Path) -> tuple[Settings, list[tuple[str, str]]]:
-    settings = Settings()
+def read_text(path: Path, *, extensions: tuple[str, ...] = ("png",),
+              settings: Settings | None = None) -> tuple[Settings, list[tuple[str, str]]]:
+    settings = Settings() if settings is None else settings
+    suffixes = "|".join(re.escape(ext) for ext in extensions)
     known = {field.name for field in fields(Settings)}
     assigned: set[str] = set()
     names: set[str] = set()
     blocks: list[tuple[str, list[str]]] = []
     for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
-        header = re.fullmatch(r"\[([^\]\r\n]+\.png)\].*", line.strip(), re.IGNORECASE)
+        header = re.fullmatch(r"\[([^\]\r\n]+\.(?:" + suffixes + r"))\].*", line.strip(), re.IGNORECASE)
         if header:
             name = output_name(header[1])
             if name.casefold() in names:
@@ -169,7 +173,7 @@ def read_text(path: Path) -> tuple[Settings, list[tuple[str, str]]]:
             setattr(settings, key, converted)
             assigned.add(key)
     if not blocks:
-        raise ValueError("no [filename.png] blocks found")
+        raise ValueError(f"no filename blocks found; expected extensions: {', '.join(extensions)}")
     result = []
     for name, lines in blocks:
         while lines and not lines[-1].strip():
@@ -385,7 +389,7 @@ def indexed_png(image: Image.Image) -> Image.Image:
     return result
 
 
-def render(text: str, settings: Settings, font_spec, *, force: bool = False, filename: str | None = None) -> tuple[Image.Image, float]:
+def render_canvas(text: str, settings: Settings, font_spec, *, force: bool = False, filename: str | None = None) -> tuple[Image.Image, float]:
     path, index, bold, italic = font_spec
     canvas_width, canvas_height = settings.canvas_width, settings.canvas_height
     width = canvas_width if settings.align == "center" else canvas_width - 2 * settings.margin_x
@@ -419,6 +423,12 @@ def render(text: str, settings: Settings, font_spec, *, force: bool = False, fil
         ImageDraw.Draw(canvas).rectangle(
             (0, 0, canvas_width - 1, canvas_height - 1),
             outline=(255, 0, 0, 255), width=1)
+    return canvas, size
+
+
+def render(text: str, settings: Settings, font_spec, *, force: bool = False, filename: str | None = None) -> tuple[Image.Image, float]:
+    canvas, size = render_canvas(text, settings, font_spec, force=force, filename=filename)
+    canvas_width, canvas_height = canvas.size
     half_width = canvas_width // 2
     packed = Image.new("RGBA", (half_width, canvas_height * 8 // 3))
     packed.paste(canvas.crop((0, 0, half_width, canvas_height)), (0, 0))
