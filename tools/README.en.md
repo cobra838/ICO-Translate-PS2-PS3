@@ -42,8 +42,8 @@ python tools\ico_nested_df.py unpack-dir "work\data\files" "work\all_df"
 3. Unpack `data_EG01` and `data_EG02` to `work\EG01` and `work\EG02`:
 
 ```cmd
-python tools\ico_jim.py unpack "work\all_df\OTHERS1.DF\files\text\data_EG01.jim" "work\EG01"
-python tools\ico_jim.py unpack "work\all_df\OTHERS1.DF\files\text\data_EG02.jim" "work\EG02"
+python tools\ico_jim.py unpack "work\data\files\data_EG01.jim" "work\EG01"
+python tools\ico_jim.py unpack "work\data\files\data_EG02.jim" "work\EG02"
 ```
 
 4. Convert `.tm2` to `.png`:
@@ -77,17 +77,22 @@ copy /Y "work\menu_common_new\text\title.tm2" "work\all_df\COMMON.DF\files\text\
 python tools\ico_menu_sync.py copy "work\menu_new" "work\all_df"
 ```
 
-4. Copy the generated TM2 files, replacing existing files: only the 35 allowed numbers into EG01, and all except the 38 unused ones into EG02. Only files present in `work\text_rus_tm2` are copied; the remaining original textures are preserved. Then pack the `.jim` files and update both copies:
+4. Copy the generated TM2 files, replacing existing files: only the 35 allowed numbers into EG01, and all except the 38 unused ones into EG02. Only files present in `work\text_rus_tm2` are copied; the remaining original textures are preserved. Then pack the `.jim` files and update the files in `work\data\files`, which the game reads:
 
 ```cmd
 python -c "from pathlib import Path; import shutil; allowed=set('000 001 002 004 005 006 007 008 010 011 012 013 019 025 026 027 034 035 036 037 038 043 088 093 096 097 098 099 100 104 105 106 109 110 111'.split()); [shutil.copy2(p, Path(r'work\EG01\files') / p.name) for p in Path(r'work\text_rus_tm2').glob('*.tm2') if p.stem in allowed]"
 python -c "from pathlib import Path; import shutil; unused=set('003 014 015 017 018 022 023 024 028 030 033 039 040 041 042 044 051 073 075 078 080 082 084 085 087 089 090 092 094 095 101 102 103 107 108 113 114 115'.split()); [shutil.copy2(p, Path(r'work\EG02\files') / p.name) for p in Path(r'work\text_rus_tm2').glob('*.tm2') if p.stem not in unused]"
 python tools\ico_jim.py pack "work\EG01" "work\data_EG01.jim"
 python tools\ico_jim.py pack "work\EG02" "work\data_EG02.jim"
-copy /Y "work\data_EG01.jim" "work\all_df\OTHERS1.DF\files\text\"
-copy /Y "work\data_EG02.jim" "work\all_df\OTHERS1.DF\files\text\"
 copy /Y "work\data_EG01.jim" "work\data\files\"
 copy /Y "work\data_EG02.jim" "work\data\files\"
+```
+
+The commands below also update the duplicates in `OTHERS1.DF`, this additional replacement is not required to display the translation:
+
+```cmd
+copy /Y "work\data_EG01.jim" "work\all_df\OTHERS1.DF\files\text\"
+copy /Y "work\data_EG02.jim" "work\all_df\OTHERS1.DF\files\text\"
 ```
 
 5. Pack all `.DF` files and copy them into `work\data\files`, replacing existing files:
@@ -161,8 +166,7 @@ python tools\ico_nested_df.py pack "work\OTHERS1" "work\OTHERS1_new.DF"
 
 ## 3. ico_jim.py — `.jim` subtitles
 
-Subtitle texture files are located in  
-`work\all_df\OTHERS1.DF\files\text`
+The game reads the top-level `.jim` entries in `data.df`, extracted to `work\data\files`. The original copies in `work\all_df\OTHERS1.DF\files\text` are byte-identical and are not used by the subtitle loader. `build.py` takes its source `.jim` files from `OTHERS1.DF` and updates both locations when building.
 
 In this guide, we will unpack these English subtitles:
 
@@ -174,8 +178,8 @@ To unpack/pack other languages, follow the same procedure or section 3.5.
 Unpack the two files to `work\EG01` and `work\EG02`:
 
 ```cmd
-python tools\ico_jim.py unpack "work\all_df\OTHERS1.DF\files\text\data_EG01.jim" "work\EG01"
-python tools\ico_jim.py unpack "work\all_df\OTHERS1.DF\files\text\data_EG02.jim" "work\EG02"
+python tools\ico_jim.py unpack "work\data\files\data_EG01.jim" "work\EG01"
+python tools\ico_jim.py unpack "work\data\files\data_EG02.jim" "work\EG02"
 ```
 
 ___
@@ -187,12 +191,12 @@ python tools\ico_jim.py pack "work\EG01" "work\data_EG01.jim"
 python tools\ico_jim.py pack "work\EG02" "work\data_EG02.jim"
 ```
 
-## 3.5. ico_jim.py — Optional: unpack all `.jim` languages in `all_df`
+## 3.5. ico_jim.py — Optional: unpack all `.jim` languages from `data.df`
 
-Unpack everything from `work\all_df\OTHERS1.DF\files\text` to `work\all_jim`:
+Unpack all `.jim` files from `work\data\files` to `work\all_jim`:
 
 ```cmd
-python tools\ico_jim.py unpack-dir "work\all_df\OTHERS1.DF\files\text" "work\all_jim"
+python tools\ico_jim.py unpack-dir "work\data\files" "work\all_jim"
 ```
 
 Pack `.jim` files from all folders in `work\all_jim` into `work\all_jim_packed` :

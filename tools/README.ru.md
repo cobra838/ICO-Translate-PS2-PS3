@@ -42,8 +42,8 @@ python tools\ico_nested_df.py unpack-dir "work\data\files" "work\all_df"
 3. Распаковать `data_EG01` и `data_EG02` в `work\EG01` и в `work\EG02`:
 
 ```cmd
-python tools\ico_jim.py unpack "work\all_df\OTHERS1.DF\files\text\data_EG01.jim" "work\EG01"
-python tools\ico_jim.py unpack "work\all_df\OTHERS1.DF\files\text\data_EG02.jim" "work\EG02"
+python tools\ico_jim.py unpack "work\data\files\data_EG01.jim" "work\EG01"
+python tools\ico_jim.py unpack "work\data\files\data_EG02.jim" "work\EG02"
 ```
 
 4. Конвертировать `.tm2` в `.png`:
@@ -77,17 +77,22 @@ copy /Y "work\menu_common_new\text\title.tm2" "work\all_df\COMMON.DF\files\text\
 python tools\ico_menu_sync.py copy "work\menu_new" "work\all_df"
 ```
 
-4. Скопировать созданные TM2 с заменой: в EG01 — только 35 разрешенных номеров, в EG02 — все, кроме 38 неиспользуемых. Копируются только файлы, имеющиеся в `work\text_rus_tm2`; остальные исходные текстуры сохраняются. Затем собрать `.jim` и обновить обе копии:
+4. Скопировать созданные TM2 с заменой: в EG01 — только 35 разрешенных номеров, в EG02 — все, кроме 38 неиспользуемых. Копируются только файлы, имеющиеся в `work\text_rus_tm2`; остальные исходные текстуры сохраняются. Затем собрать `.jim` и обновить файлы в `work\data\files`:
 
 ```cmd
 python -c "from pathlib import Path; import shutil; allowed=set('000 001 002 004 005 006 007 008 010 011 012 013 019 025 026 027 034 035 036 037 038 043 088 093 096 097 098 099 100 104 105 106 109 110 111'.split()); [shutil.copy2(p, Path(r'work\EG01\files') / p.name) for p in Path(r'work\text_rus_tm2').glob('*.tm2') if p.stem in allowed]"
 python -c "from pathlib import Path; import shutil; unused=set('003 014 015 017 018 022 023 024 028 030 033 039 040 041 042 044 051 073 075 078 080 082 084 085 087 089 090 092 094 095 101 102 103 107 108 113 114 115'.split()); [shutil.copy2(p, Path(r'work\EG02\files') / p.name) for p in Path(r'work\text_rus_tm2').glob('*.tm2') if p.stem not in unused]"
 python tools\ico_jim.py pack "work\EG01" "work\data_EG01.jim"
 python tools\ico_jim.py pack "work\EG02" "work\data_EG02.jim"
-copy /Y "work\data_EG01.jim" "work\all_df\OTHERS1.DF\files\text\"
-copy /Y "work\data_EG02.jim" "work\all_df\OTHERS1.DF\files\text\"
 copy /Y "work\data_EG01.jim" "work\data\files\"
 copy /Y "work\data_EG02.jim" "work\data\files\"
+```
+
+Команды ниже также обновляют дубликаты в `OTHERS1.DF`, для показа перевода эта дополнительная замена не обязательна:
+
+```cmd
+copy /Y "work\data_EG01.jim" "work\all_df\OTHERS1.DF\files\text\"
+copy /Y "work\data_EG02.jim" "work\all_df\OTHERS1.DF\files\text\"
 ```
 
 5. Собрать все `.DF` и скопировать их в `work\data\files` с заменой:
@@ -161,8 +166,12 @@ python tools\ico_nested_df.py pack "work\OTHERS1" "work\OTHERS1_new.DF"
 
 ## 3. ico_jim.py — Субтитры `.jim`
 
-Файлы текстур субтитров содержаться в  
-`work\all_df\OTHERS1.DF\files\text`
+Игра читает `.jim` верхнего уровня `data.df`. После распаковки они находятся в  
+`work\data\files`
+
+В  
+`work\all_df\OTHERS1.DF\files\text`  
+лежат побайтово одинаковые исходные копии, которые загрузчик субтитров не использует.
 
 В этой инструкции мы будем распаковывать вот эти английские субтитры:
 
@@ -174,8 +183,8 @@ python tools\ico_nested_df.py pack "work\OTHERS1" "work\OTHERS1_new.DF"
 Распаковать два файла в `work\EG01` и в `work\EG02`:
 
 ```cmd
-python tools\ico_jim.py unpack "work\all_df\OTHERS1.DF\files\text\data_EG01.jim" "work\EG01"
-python tools\ico_jim.py unpack "work\all_df\OTHERS1.DF\files\text\data_EG02.jim" "work\EG02"
+python tools\ico_jim.py unpack "work\data\files\data_EG01.jim" "work\EG01"
+python tools\ico_jim.py unpack "work\data\files\data_EG02.jim" "work\EG02"
 ```
 
 ___
@@ -187,12 +196,12 @@ python tools\ico_jim.py pack "work\EG01" "work\data_EG01.jim"
 python tools\ico_jim.py pack "work\EG02" "work\data_EG02.jim"
 ```
 
-## 3.5. ico_jim.py — Опционально: распаковать все языки `.jim` в `all_df`
+## 3.5. ico_jim.py — Опционально: распаковать все языки `.jim` из `data.df`
 
-Распаковать все из `work\all_df\OTHERS1.DF\files\text` в `work\all_jim`:
+Распаковать все `.jim` из `work\data\files` в `work\all_jim`:
 
 ```cmd
-python tools\ico_jim.py unpack-dir "work\all_df\OTHERS1.DF\files\text" "work\all_jim"
+python tools\ico_jim.py unpack-dir "work\data\files" "work\all_jim"
 ```
 
 Собрать `.jim` из всех папок `work\all_jim` в `work\all_jim_packed` :
