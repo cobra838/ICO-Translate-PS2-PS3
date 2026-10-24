@@ -2,11 +2,13 @@
 
 Manifest: key=value settings before the first [filename.png] block.
 Defaults are shown in parentheses. Dimensions and effects use canvas pixels;
-changing the canvas size does not scale them. Colors use #RRGGBBAA
+changing the canvas size scales only parameters listed in auto_scale. Colors use #RRGGBBAA
 (AA: 00 = transparent, FF = opaque). Booleans accept true or false.
 
 canvas_width (512): Whole text canvas width before splitting; positive and even.
 canvas_height (48): Whole text canvas height; positive and divisible by 3.
+scale_width, scale_height (unset): Reference canvas size for auto_scale; both must be positive when scaling is enabled.
+auto_scale (empty): Comma-separated parameter names to scale: font_size, min_font_size, margin_x, margin_y, letter_spacing, line_spacing, outline_width, glow_radius. Unlisted values are used unchanged. X spacing uses canvas_width/scale_width; Y spacing uses canvas_height/scale_height. Font sizes, outline and glow use the smaller ratio. Integer parameters are rounded to the nearest pixel. CLI --font-size overrides the resulting size.
 debug_bounds (false): Paint the outermost valid canvas pixels opaque red (x=0, x=width-1, y=0, y=height-1). The game displays these pixels too: text may occupy them, and the border overwrites it. The clipping boundary is just OUTSIDE this 1-pixel border. No pixels are added and the image size stays unchanged. Included in the output PNG for out-game testing; does not affect text placement.
 
 font (Arial): Installed font name or .ttf/.otf/.ttc path relative to the text file. A family name selects the closest bold/italic match, preferring ordinary styles over variants such as Narrow when bold/italic matches are equal. To request a variant, use its full installed name, e.g. font = Arial Narrow. An exact family + style name takes priority over the bold/italic preference. extra_style stores additional style words internally; it is not a manifest option. A font file path bypasses system font selection.
@@ -42,7 +44,7 @@ Text after [filename.png] on the same line is an ignored comment.
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, fields, replace
 import math
 import os
 from pathlib import Path
@@ -59,6 +61,9 @@ except ImportError as exc:
 class Settings:
     canvas_width: int = 512
     canvas_height: int = 48
+    scale_width: int = 0
+    scale_height: int = 0
+    auto_scale: str = ""
     debug_bounds: bool = False
     font: str = "Arial"
     font_size: float = 18.0
@@ -82,6 +87,38 @@ class Settings:
     overflow: str = "error"
     min_font_size: float = 1.0
 
+
+
+SCALE_STYLE_KEYS = {
+    "font_size", "min_font_size", "margin_x", "margin_y", "letter_spacing",
+    "line_spacing", "outline_width", "glow_radius",
+}
+
+
+def scale_parameters(settings: Settings, extra_keys=()) -> tuple[set[str], float, float]:
+    if not settings.auto_scale.strip():
+        return set(), 1.0, 1.0
+    names = [name.strip() for name in settings.auto_scale.split(",")]
+    unknown = set(names) - SCALE_STYLE_KEYS - set(extra_keys)
+    if unknown:
+        raise ValueError(f"unknown auto_scale parameter(s): {', '.join(repr(n) for n in sorted(unknown))}")
+    if settings.scale_width <= 0 or settings.scale_height <= 0:
+        raise ValueError("auto_scale requires positive scale_width and scale_height")
+    if settings.canvas_width <= 0 or settings.canvas_height <= 0:
+        raise ValueError("canvas dimensions must be positive")
+    return set(names), settings.canvas_width / settings.scale_width, settings.canvas_height / settings.scale_height
+
+
+def scale_style(settings: Settings, names: set[str], sx: float, sy: float) -> Settings:
+    values = {}
+    for key in names & SCALE_STYLE_KEYS:
+        factor = sx if key in ("margin_x", "letter_spacing") else sy if key in ("margin_y", "line_spacing") else min(sx, sy)
+        original = getattr(settings, key)
+        value = original * factor
+        if not math.isfinite(value):
+            raise ValueError(f"{key} must be finite")
+        values[key] = round(value) if isinstance(original, int) else value
+    return replace(settings, **values)
 
 def rgba(value: str) -> tuple[int, int, int, int]:
     if not re.fullmatch(r"#[0-9a-fA-F]{8}", value):
@@ -182,7 +219,8 @@ def read_text(path: Path, *, extensions: tuple[str, ...] = ("png",),
         while lines and not lines[-1].strip():
             lines.pop()
         result.append((name, "\n".join(lines)))
-    return settings, result
+    names, sx, sy = scale_parameters(settings)
+    return scale_style(settings, names, sx, sy), result
 
 
 def installed_font_paths() -> list[Path]:

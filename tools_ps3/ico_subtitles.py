@@ -2,7 +2,7 @@
 
 Settings: same font, color, alignment, margins and effects as tools/ico_subtitles.py.
 canvas_width/canvas_height set the complete texture size (powers of two).
-The canvas is not split. Font size and effects are in pixels, with no auto-scaling.
+The canvas is not split. scale_width, scale_height and auto_scale work as in tools/ico_subtitles.py; reference sizes describe this unsplit canvas.
 Blocks accept [000.png] or [000.dds], optionally followed by a comment.
 The output extension is selected by the command, not the block header.
 Font paths are relative to the TXT file.

@@ -3,6 +3,8 @@
 Global settings before the first [block]:
 texture (required): Output name, e.g. menu_PAL_01.tm2 or menu_PAL_01.png. Only a name; no source image or TM2 is opened.
 canvas_width (512), canvas_height (256): Output dimensions in pixels.
+scale_width, scale_height (unset): Reference canvas size; both must be positive when auto_scale is enabled.
+auto_scale (empty): Global comma-separated list: rect, points, repeat_step, font_size, min_font_size, margin_x, margin_y, letter_spacing, line_spacing, outline_width, glow_radius, stroke_width. Applies once after block overrides. Unlisted parameters stay unchanged. X coordinates/spacing use canvas_width/scale_width; Y uses canvas_height/scale_height. Font sizes, effects and stroke_width use the smaller ratio. Integer values are rounded; rect uses rounded edges to keep adjoining blocks aligned. debug_bounds stays 1 output pixel wide.
 colors (16): Indexed PNG palette size, 16 or 256. Quantization applies to the newly rendered sheet.
 alpha (128): Output PNG alpha for fully opaque pixels, integer 0..255. 128 keeps PS2 alpha; 255 uses ordinary PNG alpha. Applies to the whole sheet, including shapes, outline and glow. Color AA still specifies opacity 0..255.
 
@@ -24,7 +26,7 @@ Before text =, blank lines and whole-line # or ; comments are ignored.
 Style settings may be global or per block; a block overrides only its own keys:
 font (Arial): System name or font file path relative to the TXT.
 font_size (15): Pixel size, including fractions such as 13.5.
-font_scale_x (100): Horizontal scale in percent; no automatic canvas scaling.
+font_scale_x (100): Horizontal scale in percent; unaffected by auto_scale.
 bold, italic (false): Request the face or synthesize the missing style.
 color (#FFFFFFFF): Text or rectangle fill RGBA, in #RRGGBBAA format.
 align (center): left/center/right within rect.
@@ -55,11 +57,12 @@ import sys
 
 from ico_subtitles import (
     Settings, Image, ImageDraw, ImageFont, aligned, output_name, resolve_font,
-    rgba, text_layer,
+    rgba, text_layer, scale_parameters, scale_style,
 )
 
 STYLE_KEYS = {field.name for field in fields(Settings)} - {
     "canvas_width", "canvas_height", "background", "alpha",
+    "scale_width", "scale_height", "auto_scale",
 }
 SHEET_KEYS = {"texture", "canvas_width", "canvas_height", "colors", "alpha"}
 
@@ -189,6 +192,8 @@ def read_text(path: Path) -> Menu:
                 if len(parts) != 4:
                     raise ValueError("rect requires X, Y, W, H")
                 current["rect"] = parts
+            elif key in ("scale_width", "scale_height", "auto_scale") and current is None:
+                setattr(defaults, key, value_for(key, value, defaults))
             elif key in STYLE_KEYS:
                 settings = defaults if current is None else current["settings"]
                 setattr(settings, key, value_for(key, value, settings))
@@ -216,6 +221,9 @@ def read_text(path: Path) -> Menu:
     if not raw_blocks:
         raise ValueError("no [block] sections found")
     validate_style(defaults)
+    names, sx, sy = scale_parameters(
+        replace(defaults, canvas_width=width, canvas_height=height),
+        {"rect", "points", "repeat_step", "stroke_width"})
     blocks = []
     for raw in raw_blocks:
         name = raw["name"]
@@ -231,6 +239,19 @@ def read_text(path: Path) -> Menu:
             raise ValueError(f"[{name}]: points and stroke_width require shape = polyline")
         if not raw["shape"] and raw["assigned"] & {"repeat", "repeat_step"}:
             raise ValueError(f"[{name}]: repeat and repeat_step require a shape")
+        raw["settings"] = scale_style(raw["settings"], names, sx, sy)
+        if "rect" in names:
+            x, y, w, h = raw["rect"]
+            # Scale edges together so adjacent rectangles stay adjacent after rounding.
+            left, top = round(x * sx), round(y * sy)
+            raw["rect"] = (left, top, round((x + w) * sx) - left, round((y + h) * sy) - top)
+        if "points" in names:
+            raw["points"] = tuple((x * sx, y * sy) for x, y in raw["points"])
+        if "repeat_step" in names:
+            dx, dy = raw["repeat_step"]
+            raw["repeat_step"] = (round(dx * sx), round(dy * sy))
+        if "stroke_width" in names:
+            raw["stroke_width"] *= min(sx, sy)
         if raw["repeat"] > 1 and raw["repeat_step"] == (0, 0):
             raise ValueError(f"[{name}]: repeated shapes need a nonzero repeat_step")
         x, y, w, h = raw["rect"]
