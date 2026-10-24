@@ -4,11 +4,12 @@ Commands: unpack, pack, unpack-dir, pack-dir, unpack-all.
 The -dir commands process one folder; unpack-all preserves the entire folder tree.
 DDS uses RGBA16_FLOAT (DX10), with every mipmap inside the same file.
 Unpack --png exports only the base level for viewing, with alpha clamped to 1.
-RGB = source byte / 255; alpha = source byte / 128, including values above 1.
+RGB = source byte / 255; A8 alpha = source byte / 128, including values above 1.
+D8 RGB textures are opaque; DDS marks them with standard OPAQUE alpha mode.
 Packing rounds back to bytes; no gamma conversion, premultiplication or clipping.
 Pack also accepts RGBA32_FLOAT DDS and legacy float FourCC 113/116.
 
-Supports the swizzled A8R8G8B8 layout used by ICO PS3 subtitles and menu textures.
+Supports A8R8G8B8 (0x85), swizzled D8R8G8B8 (0x9E), and linear D8R8G8B8 (0xBE).
 Headers are rebuilt from pixels, dimensions and level count; no source template,
 JSON, or private DDS metadata. Other CTXR layouts are rejected explicitly.
 """
@@ -31,9 +32,18 @@ HEADER_SIZE = 128
 DX10 = int.from_bytes(b"DX10", "little")
 
 
-def dimensions(width: int, height: int, count: int) -> list[tuple[int, int]]:
-    if any(n < 1 or n > 32768 or n & (n - 1) for n in (width, height)):
-        raise ValueError("width and height must be powers of two, up to 32768")
+class Texture(list):
+    """Pixel levels with their in-memory CTXR format; no private file metadata."""
+    def __init__(self, levels=(), ctxr_format: int = 0x85):
+        super().__init__(levels)
+        self.ctxr_format = ctxr_format
+
+
+def dimensions(width: int, height: int, count: int, *, linear: bool = False) -> list[tuple[int, int]]:
+    if any(n < 1 or n > 32768 for n in (width, height)):
+        raise ValueError("width and height must be between 1 and 32768")
+    if not linear and any(n & (n - 1) for n in (width, height)):
+        raise ValueError("swizzled texture dimensions must be powers of two")
     if not 1 <= count <= max(width, height).bit_length():
         raise ValueError(f"invalid level count {count} for {width}x{height}")
     return [(max(1, width >> i), max(1, height >> i)) for i in range(count)]
@@ -53,18 +63,34 @@ def morton_indices(width: int, height: int) -> np.ndarray:
     return (axes[1][:, None] | axes[0][None, :]).reshape(-1)
 
 
-def ctxr_header(width: int, height: int, count: int, rgba: np.ndarray) -> bytes:
-    levels = dimensions(width, height, count)
+def color_bounds(images: list[np.ndarray]) -> np.ndarray:
+    """RGBA extrema over the entire mip chain, including the smallest levels."""
+    minima = [image.reshape(-1, 4).min(axis=0) for image in images]
+    maxima = [image.reshape(-1, 4).max(axis=0) for image in images]
+    return np.stack((np.min(minima, axis=0), np.max(maxima, axis=0)))
+
+
+def ctxr_header(width: int, height: int, count: int, rgba: np.ndarray,
+                ctxr_format: int = 0x85) -> bytes:
+    if ctxr_format not in (0x85, 0x9E, 0xBE):
+        raise ValueError(f"unsupported CTXR format 0x{ctxr_format:02X}")
+    linear = ctxr_format == 0xBE
+    if linear and count != 1:
+        raise ValueError("linear D8R8G8B8 currently supports one level only")
+    levels = dimensions(width, height, count, linear=linear)
     payload_size = sum(w * h * 4 for w, h in levels)
     padded_size = (payload_size + 127) & ~127
     if padded_size > 0xFFFFFFFF:
         raise ValueError("texture exceeds CTXR size field")
     header = bytearray(HEADER_SIZE)
     struct.pack_into(">6I", header, 0, VERSION, padded_size, 1, 0, HEADER_SIZE, payload_size)
-    # Bounds are component-wise RGBA extrema of the base level, not all mipmaps.
+    # Caller supplies RGBA extrema over all mipmap levels.
     header[24:28] = rgba.min(axis=0).tobytes()
     header[28:32] = rgba.max(axis=0).tobytes()
-    struct.pack_into(">4BI3H", header, 36, 0x85, count, 2, 0, 0xAAE4, width, height, 1)
+    remap = 0xAAE4 if ctxr_format == 0x85 else 0xA9E4
+    struct.pack_into(">4BI3H", header, 36, ctxr_format, count, 2, 0, remap, width, height, 1)
+    if linear:
+        struct.pack_into(">I", header, 52, width * 4)
     return bytes(header)
 
 
@@ -76,10 +102,14 @@ def decode_ctxr(data: bytes) -> list[np.ndarray]:
         raise ValueError(f"unsupported CTXR version 0x{version:08X}")
     if textures != 1 or texture_id != 0 or offset != HEADER_SIZE:
         raise ValueError("unsupported CTXR texture table")
-    if data[36] != 0x85:
-        raise ValueError(f"unsupported CTXR format 0x{data[36]:02X}; expected swizzled A8R8G8B8 (0x85)")
+    ctxr_format = data[36]
+    if ctxr_format not in (0x85, 0x9E, 0xBE):
+        raise ValueError(f"unsupported CTXR format 0x{ctxr_format:02X}; expected 0x85, 0x9E or 0xBE")
+    linear = ctxr_format == 0xBE
+    if linear and data[37] != 1:
+        raise ValueError("linear D8R8G8B8 currently supports one level only")
     width, height = struct.unpack_from(">HH", data, 44)
-    sizes = dimensions(width, height, data[37])
+    sizes = dimensions(width, height, data[37], linear=linear)
     expected_size = sum(w * h * 4 for w, h in sizes)
     if size != expected_size or padded_size != (size + 127) & ~127:
         raise ValueError("CTXR image size or alignment does not match its dimensions")
@@ -87,14 +117,17 @@ def decode_ctxr(data: bytes) -> list[np.ndarray]:
         raise ValueError("CTXR file size does not match its header")
     if any(data[HEADER_SIZE + size:]):
         raise ValueError("nonzero CTXR trailing padding")
-    images = []
+    images = Texture(ctxr_format=ctxr_format)
     cursor = offset
     for w, h in sizes:
         argb = np.frombuffer(data, dtype=np.uint8, count=w * h * 4, offset=cursor).reshape(-1, 4)
-        rgba = argb[morton_indices(w, h)][:, [1, 2, 3, 0]]
+        if ctxr_format != 0x85 and not np.all(argb[:, 0] == 255):
+            raise ValueError("D8R8G8B8 padding byte must be 255 for lossless DDS conversion")
+        ordered = argb if linear else argb[morton_indices(w, h)]
+        rgba = ordered[:, [1, 2, 3, 0]]
         images.append(rgba.reshape(h, w, 4))
         cursor += w * h * 4
-    expected = ctxr_header(width, height, len(images), images[0].reshape(-1, 4))
+    expected = ctxr_header(width, height, len(images), color_bounds(images), ctxr_format)
     if data[:HEADER_SIZE] != expected:
         first = next(i for i, (a, b) in enumerate(zip(data, expected)) if a != b)
         raise ValueError(f"unsupported CTXR header value at 0x{first:02X}: "
@@ -104,16 +137,23 @@ def decode_ctxr(data: bytes) -> list[np.ndarray]:
 
 def encode_ctxr(images: list[np.ndarray]) -> bytes:
     height, width, _ = images[0].shape
-    levels = dimensions(width, height, len(images))
-    header = ctxr_header(width, height, len(images), images[0].reshape(-1, 4))
+    ctxr_format = getattr(images, "ctxr_format", 0x85)
+    linear = ctxr_format == 0xBE
+    levels = dimensions(width, height, len(images), linear=linear)
+    header = ctxr_header(width, height, len(images), color_bounds(images), ctxr_format)
     chunks = [header]
     for image, (w, h) in zip(images, levels):
         if image.shape != (h, w, 4) or image.dtype != np.uint8:
             raise ValueError("invalid mipmap dimensions or pixel type")
         argb = image.reshape(-1, 4)[:, [3, 0, 1, 2]]
-        swizzled = np.empty_like(argb)
-        swizzled[morton_indices(w, h)] = argb
-        chunks.append(swizzled.tobytes())
+        if ctxr_format != 0x85 and not np.all(argb[:, 0] == 255):
+            raise ValueError("D8R8G8B8 output must be opaque")
+        if linear:
+            chunks.append(argb.tobytes())
+        else:
+            swizzled = np.empty_like(argb)
+            swizzled[morton_indices(w, h)] = argb
+            chunks.append(swizzled.tobytes())
     size = sum(len(chunk) for chunk in chunks)
     chunks.append(bytes((-size) % 128))
     return b"".join(chunks)
@@ -127,15 +167,16 @@ def encode_dds(images: list[np.ndarray]) -> bytes:
         fields[1] |= 0x20000
     fields[18:21] = [32, 4, DX10]
     fields[26] = 0x1000 | (0x400008 if len(images) > 1 else 0)
-    # DXGI RGBA16_FLOAT, Texture2D, no cube, one image, straight alpha.
-    chunks = [b"DDS " + struct.pack("<31I", *fields) + struct.pack("<5I", 10, 3, 0, 1, 1)]
-    scale = np.array([255, 255, 255, 128], dtype=np.float32)
+    opaque = getattr(images, "ctxr_format", 0x85) in (0x9E, 0xBE)
+    # DXGI RGBA16_FLOAT, Texture2D, no cube, one image, straight or opaque alpha.
+    chunks = [b"DDS " + struct.pack("<31I", *fields) + struct.pack("<5I", 10, 3, 0, 1, 3 if opaque else 1)]
+    scale = np.array([255, 255, 255, 255 if opaque else 128], dtype=np.float32)
     for image in images:
         chunks.append((image.astype(np.float32) / scale).astype("<f2").tobytes())
     return b"".join(chunks)
 
 
-def decode_dds(data: bytes) -> list[np.ndarray]:
+def decode_dds(data: bytes, *, ctxr_format: int | None = None) -> list[np.ndarray]:
     if len(data) < 128 or data[:4] != b"DDS ":
         raise ValueError("not a DDS file")
     fields = struct.unpack_from("<31I", data, 4)
@@ -144,6 +185,7 @@ def decode_dds(data: bytes) -> list[np.ndarray]:
     if fields[5] not in (0, 1) or fields[27] != 0:
         raise ValueError("only single 2D DDS textures are supported, not volumes or cubemaps")
     cursor = 128
+    alpha_mode = 0
     fourcc = fields[20]
     if fourcc == DX10:
         if len(data) < 148:
@@ -151,8 +193,8 @@ def decode_dds(data: bytes) -> list[np.ndarray]:
         fmt, dimension, flags, array_size, alpha_mode = struct.unpack_from("<5I", data, 128)
         if dimension != 3 or flags != 0 or array_size != 1:
             raise ValueError("only one 2D DDS texture is supported")
-        if alpha_mode not in (0, 1):
-            raise ValueError("DDS must use straight alpha; premultiplied/opaque/custom alpha is not supported")
+        if alpha_mode not in (0, 1, 3):
+            raise ValueError("DDS must use straight or opaque alpha; premultiplied/custom alpha is not supported")
         if fmt not in (10, 2):
             raise ValueError(f"DDS must be RGBA16_FLOAT or RGBA32_FLOAT; got DXGI format {fmt}")
         dtype = np.dtype("<f2" if fmt == 10 else "<f4")
@@ -162,19 +204,26 @@ def decode_dds(data: bytes) -> list[np.ndarray]:
     else:
         raise ValueError("DDS must be RGBA16_FLOAT or RGBA32_FLOAT (not BC/DXT or 8-bit RGBA)")
     height, width = fields[2:4]
-    levels = dimensions(width, height, fields[6] or 1)
+    if ctxr_format is None:
+        ctxr_format = (0xBE if width & (width - 1) or height & (height - 1) else 0x9E) if alpha_mode == 3 else 0x85
+    if ctxr_format not in (0x85, 0x9E, 0xBE):
+        raise ValueError(f"unsupported output CTXR format 0x{ctxr_format:02X}")
+    opaque = ctxr_format in (0x9E, 0xBE)
+    levels = dimensions(width, height, fields[6] or 1, linear=ctxr_format == 0xBE)
     if fields[1] & 8 and fields[4] != width * 4 * dtype.itemsize:
         raise ValueError("DDS with padded rows is not supported")
     expected_size = sum(w * h * 4 * dtype.itemsize for w, h in levels)
     if len(data) != cursor + expected_size:
         raise ValueError("DDS size does not match the declared mipmap chain")
-    scale = np.array([255, 255, 255, 128], dtype=np.float32)
-    images = []
+    scale = np.array([255, 255, 255, 255 if opaque else 128], dtype=np.float32)
+    images = Texture(ctxr_format=ctxr_format)
     for level, (w, h) in enumerate(levels):
         values = np.frombuffer(data, dtype=dtype, count=w * h * 4, offset=cursor).reshape(h, w, 4)
         values = values.astype(np.float32)
         if not np.isfinite(values).all():
             raise ValueError(f"DDS level {level} contains NaN or infinity")
+        if opaque and not np.all(values[:, :, 3] == 1):
+            raise ValueError(f"DDS level {level}: opaque RGB textures require alpha 1")
         if (values < 0).any() or (values[:, :, :3] > 1).any() or (values[:, :, 3] > 255 / 128).any():
             raise ValueError(f"DDS level {level}: RGB must be 0..1 and alpha 0..1.9921875; values will not be clipped")
         images.append(np.rint(values * scale).astype(np.uint8))
@@ -194,7 +243,7 @@ def encode_png_preview(image: np.ndarray) -> bytes:
 
 
 def convert(source: Path, output: Path, unpack: bool, overwrite: bool = False,
-            png: bool = False) -> None:
+            png: bool = False, ctxr_format: int | None = None) -> None:
     if png and not unpack:
         raise ValueError("PNG is a viewing format only; pack requires DDS Float")
     if source.resolve() == output.resolve():
@@ -202,7 +251,7 @@ def convert(source: Path, output: Path, unpack: bool, overwrite: bool = False,
     if output.exists() and not overwrite:
         raise FileExistsError(f"output already exists: {output}; use --overwrite")
     data = source.read_bytes()
-    images = decode_ctxr(data) if unpack else decode_dds(data)
+    images = decode_ctxr(data) if unpack else decode_dds(data, ctxr_format=ctxr_format)
     if png:
         result = encode_png_preview(images[0])
     else:
@@ -226,18 +275,23 @@ def main() -> int:
         command.add_argument("--overwrite", action="store_true", help="overwrite existing output files")
         if name.startswith("unpack"):
             command.add_argument("--png", action="store_true", help="export base-level PNG preview instead of DDS; alpha above 1 is clipped")
+        else:
+            command.add_argument("--ctxr-format", choices=("85", "9e", "be"), type=str.lower,
+                                 help="override output format: 85 ARGB swizzled, 9e opaque RGB swizzled, be opaque RGB linear")
     args = parser.parse_args()
+    selected_format = getattr(args, "ctxr_format", None)
+    selected_format = int(selected_format, 16) if selected_format is not None else None
     png = getattr(args, "png", False)
     if png:
         try:
             from PIL import Image
         except ImportError:
             parser.error("PNG previews require Pillow: python -m pip install Pillow")
-        print("PNG preview: base level only; alpha 128 -> 255, values above 128 are clipped. Use DDS for lossless packing.", flush=True)
+        print("PNG preview: base level only; A8 alpha 128 -> 255, values above 128 are clipped; D8 RGB stays opaque. Use DDS for lossless packing.", flush=True)
     unpack = args.command.startswith("unpack")
     try:
         if args.command in ("unpack", "pack"):
-            convert(args.source, args.output, unpack, args.overwrite, png)
+            convert(args.source, args.output, unpack, args.overwrite, png, selected_format)
             return 0
         if not args.source.is_dir():
             raise NotADirectoryError(args.source)
@@ -258,7 +312,7 @@ def main() -> int:
         failures = 0
         for source, target in zip(files, targets):
             try:
-                convert(source, target, unpack, args.overwrite, png)
+                convert(source, target, unpack, args.overwrite, png, selected_format)
             except (OSError, ValueError) as exc:
                 failures += 1
                 print(f"ERROR: {source}: {exc}", file=sys.stderr, flush=True)
