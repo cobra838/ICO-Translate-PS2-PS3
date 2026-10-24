@@ -10,7 +10,8 @@ Font paths are relative to the TXT file.
 DDS: RGBA16_FLOAT with a full BOX-filtered mipmap chain by default.
 --mipmaps N selects a level count including the base; 1 disables mipmaps.
 --png writes only the base-level RGBA PNG for viewing instead of DDS.
-Colors use #RRGGBBAA: FF is opaque, corresponding to CTXR alpha 128.
+Colors use #RRGGBBAA: FF is opaque.
+alpha (128): Alpha scale used for generated CTXR data, integer 0..255. Fully opaque pixels use this value; DDS stores it divided by 128. PNG remains a viewing preview: CTXR alpha 128 becomes 255, higher values clip.
 --overwrite replaces output files; --force allows text clipping.
 """
 from __future__ import annotations
@@ -28,7 +29,7 @@ import ico_ctxr
 import numpy as np
 
 
-def levels_from_canvas(canvas: Image.Image, count: int) -> list[np.ndarray]:
+def levels_from_canvas(canvas: Image.Image, count: int, alpha_scale: int = 128) -> list[np.ndarray]:
     dimensions = ico_ctxr.dimensions(canvas.width, canvas.height, count)
     levels = []
     current = canvas
@@ -36,9 +37,9 @@ def levels_from_canvas(canvas: Image.Image, count: int) -> list[np.ndarray]:
         if current.size != (width, height):
             current = current.resize((width, height), Image.Resampling.BOX)
         rgba = np.array(current, dtype=np.uint8)
-        # Renderer uses normal PNG alpha; the CTXR codec expects bytes in 0..128.
+        # Convert renderer opacity to the alpha scale selected in TXT.
         alpha = rgba[:, :, 3].astype(np.uint16)
-        rgba[:, :, 3] = ((alpha * 128 + 127) // 255).astype(np.uint8)
+        rgba[:, :, 3] = ((alpha * alpha_scale + 127) // 255).astype(np.uint8)
         levels.append(rgba)
     return levels
 
@@ -96,7 +97,7 @@ def main() -> int:
         for name, (_, text) in zip(names, blocks):
             try:
                 canvas, size = render_canvas(text, settings, font, force=args.force, filename=name)
-                images = levels_from_canvas(canvas, count)
+                images = levels_from_canvas(canvas, count, settings.alpha)
                 data = ico_ctxr.encode_png_preview(images[0]) if args.png else ico_ctxr.encode_dds(images)
             except (OSError, ValueError) as exc:
                 raise ValueError(f"{name}: {exc}") from exc
