@@ -4,11 +4,19 @@ work_build*
 text_*/
 
 menu_png*/
-work/menu_new/
-work/menu_common_new/
+menu_new/
+menu_common_new/
 
-work/data/
-work/all_df/
-work/EG01/
-work/EG02/
-work/all_df_packed/
+data/
+all_df/
+EG01/
+EG02/
+all_df_packed/
+
+
+test*/
+
+
+all_df_jim/
+data_jim/
+tm2_png_*/

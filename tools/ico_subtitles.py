@@ -17,6 +17,7 @@ italic (false): Request an italic face; synthesize slant if the face lacks it.
 
 background (#00000000): Canvas background color.
 color (#FFFFFFFF): Text fill color.
+alpha (128): Output PNG alpha for fully opaque pixels, integer 0..255. 128 keeps PS2 alpha; 255 uses ordinary PNG alpha. Applies to the whole image, including background, outline and glow. Color AA still specifies opacity 0..255.
 
 align (center): Horizontal alignment: left, center, right.
 vertical_align (center): Align text with its outline: top, center, bottom. Glow does not affect placement.
@@ -64,6 +65,7 @@ class Settings:
     font_scale_x: float = 100.0
     bold: bool = False
     italic: bool = False
+    alpha: int = 128
     background: str = "#00000000"
     color: str = "#FFFFFFFF"
     align: str = "center"
@@ -99,6 +101,7 @@ def validate(settings: Settings, *, split_canvas: bool = True) -> None:
     if not math.isfinite(settings.font_scale_x) or settings.font_scale_x <= 0:
         raise ValueError("font_scale_x must be a finite positive percentage")
     limits = {
+        "alpha": (0, 255),
         "font_size": (1, max(width, height)), "min_font_size": (1, settings.font_size),
         "line_spacing": (0, height), "letter_spacing": (-width, width),
         "outline_width": (0, height), "glow_radius": (0, height),
@@ -365,18 +368,20 @@ def text_layer(text: str, font: ImageFont.FreeTypeFont, settings: Settings, bold
     return result, (pad, pad, pad + body_width, pad + body_height), ink_box
 
 
-def indexed_png(image: Image.Image) -> Image.Image:
-    """Use a full 256-entry palette and PS2-compatible transparency."""
-    alpha = image.getchannel("A")
-    alpha = alpha.point([255 if a == 255 else a // 2 * 2 for a in range(256)])
-    image.putalpha(alpha)
+def indexed_png(image: Image.Image, alpha_max: int = 128) -> Image.Image:
+    """Use a full 256-entry palette with the selected output alpha range."""
+    if alpha_max == 128:
+        alpha = image.getchannel("A")
+        alpha = alpha.point([255 if a == 255 else a // 2 * 2 for a in range(256)])
+        image.putalpha(alpha)
     if image.getcolors(256) is None:
         image = image.quantize(colors=255, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).convert("RGBA")
     colors = {(0, 0, 0, 0): 0}
     indices = bytearray()
     pixels = image.tobytes()
     for red, green, blue, alpha in zip(pixels[0::4], pixels[1::4], pixels[2::4], pixels[3::4]):
-        alpha = 255 if alpha == 255 else alpha // 2 * 2
+        if alpha_max == 128:
+            alpha = 255 if alpha == 255 else alpha // 2 * 2
         color = (red, green, blue, alpha) if alpha else (0, 0, 0, 0)
         if color not in colors:
             colors[color] = len(colors)
@@ -385,7 +390,9 @@ def indexed_png(image: Image.Image) -> Image.Image:
     palette.extend([(0, 0, 0, 0)] * (256 - len(palette)))
     result = Image.frombytes("P", image.size, bytes(indices))
     result.putpalette([channel for color in palette for channel in color[:3]])
-    result.info["transparency"] = bytes(color[3] for color in palette)
+    # Store final alpha bytes; the TIM2 packer copies them unchanged.
+    result.info["transparency"] = bytes(
+        (128 if color[3] == 255 else color[3] // 2) if alpha_max == 128 else color[3] * alpha_max // 255 for color in palette)
     return result
 
 
@@ -434,7 +441,7 @@ def render(text: str, settings: Settings, font_spec, *, force: bool = False, fil
     packed.paste(canvas.crop((0, 0, half_width, canvas_height)), (0, 0))
     packed.paste(canvas.crop((half_width, 0, canvas_width, canvas_height)),
                  (0, canvas_height))
-    return indexed_png(packed), size
+    return indexed_png(packed, settings.alpha), size
 
 
 def main() -> None:

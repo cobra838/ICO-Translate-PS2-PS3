@@ -1,7 +1,7 @@
 """Convert an 8-bit sRGB RGB/RGBA PNG to a single-image 32-bit TIM2.
 
 RGB bytes are unchanged; no gamma conversion or palette quantization is applied.
-Input is assumed to be sRGB. Alpha is mapped from 0..255 to the PS2 range 0..128.
+Input is assumed to be sRGB. Alpha bytes are copied unchanged from PNG.
 No mipmaps or User Space are added. Existing output files are never overwritten.
 """
 
@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import struct
-import sys
 
 try:
     from PIL import Image
@@ -32,9 +31,6 @@ def encode(source: Path) -> bytes:
                 or width & (width - 1) or height & (height - 1)):
             raise ValueError("TIM2 dimensions must be powers of two, up to 32768")
         pixels = bytearray(image.convert("RGBA").tobytes())
-    alpha = pixels[3::4]
-    rounded = sum(a != 255 and a % 2 != 0 for a in alpha)
-    pixels[3::4] = bytes((a + 1) // 2 for a in alpha)
     image_size = len(pixels)
     if image_size + 48 > 0xFFFFFFFF:
         raise ValueError("Image exceeds the TIM2 size field")
@@ -47,11 +43,6 @@ def encode(source: Path) -> bytes:
         48 + image_size, 0, image_size, 48, 0,
         0, 1, 0, 3, width, height, tex0, 0x260, 0, 0,
     )
-    if rounded:
-        print(
-            f"WARNING: {source}: PS2 alpha rounding affects {rounded} pixels by 1/255; RGB unchanged.",
-            file=sys.stderr, flush=True,
-        )
     return file_header + picture_header + pixels
 
 

@@ -1,6 +1,7 @@
 texture = font.tm2
 canvas_width = 256
 canvas_height = 256
+alpha = 128
 colors = 16
 
 font = Arial bold

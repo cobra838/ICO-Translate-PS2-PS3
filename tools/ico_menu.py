@@ -1,11 +1,10 @@
 """Generate a menu PNG from UTF-8 text on a new transparent canvas.
 
 Global settings before the first [block]:
-texture (required): Output name, e.g. menu_PAL_01.tm2 or menu_PAL_01.png.
-    Only a name; no source image or TM2 is opened.
+texture (required): Output name, e.g. menu_PAL_01.tm2 or menu_PAL_01.png. Only a name; no source image or TM2 is opened.
 canvas_width (512), canvas_height (256): Output dimensions in pixels.
-colors (16): Indexed PNG palette size, 16 or 256. Quantization applies to the
-    newly rendered sheet. Alpha uses even values or 255 for PS2.
+colors (16): Indexed PNG palette size, 16 or 256. Quantization applies to the newly rendered sheet.
+alpha (128): Output PNG alpha for fully opaque pixels, integer 0..255. 128 keeps PS2 alpha; 255 uses ordinary PNG alpha. Applies to the whole sheet, including shapes, outline and glow. Color AA still specifies opacity 0..255.
 
 Each [block] requires rect = X, Y, W, H.
 Text blocks use text = followed by their text.
@@ -30,18 +29,15 @@ bold, italic (false): Request the face or synthesize the missing style.
 color (#FFFFFFFF): Text or rectangle fill RGBA, in #RRGGBBAA format.
 align (center): left/center/right within rect.
 vertical_align (center): top/center/bottom within rect.
-margin_x, margin_y (0): Signed placement; with center, positive shifts right/down;
-    with left/right/top/bottom, an inset from that edge.
+margin_x, margin_y (0): Signed placement; with center, positive shifts right/down; with left/right/top/bottom, an inset from that edge.
 line_spacing (2): Nonnegative gap between outlined line boxes.
 letter_spacing (0): Extra spacing before horizontal scaling; may be negative.
 outline_width (1), outline_color (#000000FF): Outline radius/color.
-glow_radius (2), glow_color (#000000C0): Gaussian halo radius/color.
-    Glow does not affect alignment or fit; it is clipped to rect.
+glow_radius (2), glow_color (#000000C0): Gaussian halo radius/color. Glow does not affect alignment or fit; it is clipped to rect.
 wrap (false): Wrap at spaces within rect; explicit newlines are preserved.
 overflow (error): error or shrink; --force permits clipping to rect.
 min_font_size (1): Minimum size for shrink, including fractions.
-debug_bounds (false): Draw a red 1-pixel border on rect's outermost valid pixels,
-    inside rect; it overwrites those pixels and is included in the final palette.
+debug_bounds (false): Draw a red 1-pixel border on rect's outermost valid pixels, inside rect; it overwrites those pixels and is included in the final palette.
 
 Blocks are drawn in TXT order: rectangles replace pixels; text and polylines alpha-composite.
 Each block is clipped to its rect. No original textures or game tables are loaded.
@@ -63,9 +59,9 @@ from ico_subtitles import (
 )
 
 STYLE_KEYS = {field.name for field in fields(Settings)} - {
-    "canvas_width", "canvas_height", "background",
+    "canvas_width", "canvas_height", "background", "alpha",
 }
-SHEET_KEYS = {"texture", "canvas_width", "canvas_height", "colors"}
+SHEET_KEYS = {"texture", "canvas_width", "canvas_height", "colors", "alpha"}
 
 
 @dataclass
@@ -88,6 +84,7 @@ class Menu:
     height: int
     colors: int
     blocks: list[Block]
+    alpha: int = 128
 
 
 def value_for(key: str, value: str, settings: Settings):
@@ -126,7 +123,7 @@ def validate_style(s: Settings) -> None:
 
 def read_text(path: Path) -> Menu:
     defaults = Settings(font_size=15.0, margin_x=0, margin_y=0)
-    sheet = {"texture": "", "canvas_width": 512, "canvas_height": 256, "colors": 16}
+    sheet = {"texture": "", "canvas_width": 512, "canvas_height": 256, "colors": 16, "alpha": 128}
     assigned = set()
     names = set()
     raw_blocks = []
@@ -214,6 +211,8 @@ def read_text(path: Path) -> Menu:
         raise ValueError("canvas_width and canvas_height must be positive")
     if sheet["colors"] not in (16, 256):
         raise ValueError("colors must be 16 or 256")
+    if not 0 <= sheet["alpha"] <= 255:
+        raise ValueError("alpha must be between 0 and 255")
     if not raw_blocks:
         raise ValueError("no [block] sections found")
     validate_style(defaults)
@@ -257,7 +256,7 @@ def read_text(path: Path) -> Menu:
                             raw["shape"], raw["points"], raw["stroke_width"],
                             raw["repeat"], raw["repeat_step"]))
     return Menu(Path(sheet["texture"]).with_suffix(".png").name,
-                width, height, sheet["colors"], blocks)
+                width, height, sheet["colors"], blocks, sheet["alpha"])
 
 
 def render_block(block: Block, font_spec, force: bool) -> tuple[Image.Image, float]:
@@ -306,10 +305,13 @@ def render_block(block: Block, font_spec, force: bool) -> tuple[Image.Image, flo
     return tile, size
 
 
-def indexed_png(image: Image.Image, count: int, fixed_colors=()) -> Image.Image:
+def indexed_png(image: Image.Image, count: int, fixed_colors=(), alpha_max: int = 128) -> Image.Image:
+    def normalize_alpha(a):
+        return (255 if a == 255 else a // 2 * 2) if alpha_max == 128 else a
+
     def normalize(im):
         pixels = bytearray(im.tobytes())
-        pixels[3::4] = bytes(255 if a == 255 else a // 2 * 2 for a in pixels[3::4])
+        pixels[3::4] = bytes(normalize_alpha(a) for a in pixels[3::4])
         for i in range(0, len(pixels), 4):
             if pixels[i + 3] == 0:
                 pixels[i:i + 3] = b"\0\0\0"
@@ -324,7 +326,7 @@ def indexed_png(image: Image.Image, count: int, fixed_colors=()) -> Image.Image:
     if len(colors | {(0, 0, 0, 0)}) > count:
         candidates = [(0, 0, 0, 0)]
         for r, g, b, a in fixed_colors:
-            a = 255 if a == 255 else a // 2 * 2
+            a = normalize_alpha(a)
             pixel = (r, g, b, a) if a else (0, 0, 0, 0)
             if pixel in colors and pixel not in candidates:
                 candidates.append(pixel)
@@ -359,7 +361,7 @@ def indexed_png(image: Image.Image, count: int, fixed_colors=()) -> Image.Image:
                            if pixel[:3] == rgb]
                 alpha = round(sum(a * n for a, n in samples) /
                               sum(n for _, n in samples))
-                alpha = 255 if alpha == 255 else alpha // 2 * 2
+                alpha = normalize_alpha(alpha)
                 candidate = (*rgb, alpha) if alpha else (0, 0, 0, 0)
             if candidate not in candidates:
                 candidates.append(candidate)
@@ -390,7 +392,10 @@ def indexed_png(image: Image.Image, count: int, fixed_colors=()) -> Image.Image:
     entries = list(palette) + [(0, 0, 0, 0)] * (count - len(palette))
     result = Image.frombytes("P", image.size, bytes(indices))
     result.putpalette([c for entry in entries for c in entry[:3]])
-    result.info["transparency"] = bytes(entry[3] for entry in entries)
+    # Store final alpha bytes; the TIM2 packer copies them unchanged.
+    result.info["transparency"] = bytes(
+        (128 if entry[3] == 255 else entry[3] // 2) if alpha_max == 128
+        else entry[3] * alpha_max // 255 for entry in entries)
     return result
 
 
@@ -421,7 +426,7 @@ def render_menu(menu: Menu, base: Path, force: bool = False) -> Image.Image:
         else:
             canvas.alpha_composite(tile, block.rect[:2])
             print(f"[{block.name}]: rect={block.rect}, font_size={size:g}")
-    return indexed_png(canvas, menu.colors, fixed_colors)
+    return indexed_png(canvas, menu.colors, fixed_colors, menu.alpha)
 
 
 def main() -> None:

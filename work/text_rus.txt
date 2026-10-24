@@ -1,5 +1,6 @@
 canvas_width = 512
 canvas_height = 48
+alpha = 128
 debug_bounds = false
 
 font = font/BalsamiqSans-Bold.ttf

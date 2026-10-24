@@ -240,7 +240,9 @@ python tools\ico_tm2.py unpack-all "work\menu_common" "work\menu_common_png"
 
 Edit the PNGs while preserving the palette and transparency. If mipmaps are present, `name_mip1.png`, `name_mip2.png`, etc. will appear alongside them.  
 User Space is saved in `name.user.bin`.  
-When repacking, the script automatically picks up these adjacent files.
+When repacking, the script automatically picks up these adjacent files.  
+Alpha is copied unchanged to PNG and back, including values above 128.  
+When exact rebuilding needs additional TIM2 settings (such as version 3 or an RGB24 palette), they are saved in `name.json` and read automatically.
 
 ___
 

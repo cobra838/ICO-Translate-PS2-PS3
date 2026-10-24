@@ -2,6 +2,7 @@
 ;Archive https://web.archive.org/web/20261020182141/https://glitterberri.com/ico/unused-dialogue-and-retranslation/
 canvas_width = 512
 canvas_height = 48
+alpha = 128
 debug_bounds = true
 
 font = font/BalsamiqSans-Bold.ttf

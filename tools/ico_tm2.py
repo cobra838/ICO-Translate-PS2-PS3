@@ -1,6 +1,7 @@
 ﻿"""Unpack and pack indexed TIM2 textures as PNG, mipmap PNGs, and .user.bin.
 RGB/RGBA PNGs are packed through srgb_to_tm2 as single-level 32-bit TIM2.
-Also unpack single-level 32-bit RGBA TIM2 textures to RGBA PNG.
+Nonstandard headers and multiple pictures use a neighboring JSON.
+Alpha bytes are stored unchanged in PNG and copied unchanged back to TIM2.
 
 By default, each mipmap is a separate name_mipN.png file. Optional JSON mode
 regenerates mipmaps and need not reproduce the original bytes.
@@ -13,7 +14,9 @@ import json
 import re
 import struct
 import sys
-from io import BytesIO
+from contextlib import redirect_stdout
+from io import StringIO
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 try:
@@ -39,8 +42,8 @@ FILTERS = {
 def level_dimensions(width: int, height: int, count: int, bpp: int) -> list[tuple[int, int, int]]:
     if count not in (1, 2, 3, 4):
         raise ValueError("TIM2 mipmap level count must be 1-4")
-    if bpp not in (4, 8):
-        raise ValueError("only indexed 4-bit and 8-bit TIM2 are supported")
+    if bpp not in (4, 8, 32):
+        raise ValueError("TIM2 pixel depth must be 4, 8 or 32 bits")
     if (width < 1 or height < 1 or width > 32768 or height > 32768
             or width & (width - 1) or height & (height - 1)):
         raise ValueError("width and height must be powers of two")
@@ -78,7 +81,7 @@ def make_header(width: int, height: int, count: int, bpp: int) -> bytes:
     return FILE_HEADER + picture + mipmap
 
 
-def png_palette(image: Image.Image, bpp: int) -> tuple[bytes, list[tuple[int, int, int, int]]]:
+def png_palette(image: Image.Image, bpp: int, clut_type: int = 3) -> tuple[bytes, list[tuple[int, int, int, int]]]:
     colors = 1 << bpp
     values = image.getpalette()
     if values is None or len(values) < colors * 3:
@@ -92,14 +95,18 @@ def png_palette(image: Image.Image, bpp: int) -> tuple[bytes, list[tuple[int, in
         alpha[:min(colors, len(transparency))] = transparency[:colors]
     elif transparency is not None:
         raise ValueError("unsupported PNG transparency")
-    if any(value != 255 and value % 2 for value in alpha):
-        raise ValueError("PNG alpha must be even (0..254) or 255 for TIM2")
     entries = [(values[3*i], values[3*i+1], values[3*i+2], alpha[i])
                for i in range(colors)]
-    clut = bytearray(colors * 4)
+    channels = 3 if clut_type & 0x3F == 2 else 4
+    if channels == 3 and any(a != 255 for a in alpha):
+        raise ValueError("RGB24 palettes cannot store transparency")
+    clut = bytearray(colors * channels)
     for i, (red, green, blue, a) in enumerate(entries):
-        pos = 4 * palette_position(i, bpp)
-        clut[pos:pos+4] = bytes((red, green, blue, 128 if a == 255 else a // 2))
+        pos = channels * (i if clut_type & 0x80 else palette_position(i, bpp))
+        entry = bytes((red, green, blue))
+        if channels == 4:
+            entry += bytes((a,))
+        clut[pos:pos+channels] = entry
     return bytes(clut), entries
 
 
@@ -123,6 +130,11 @@ def pack_pixels(image: Image.Image, bpp: int) -> bytes:
 def generate_mipmaps(base: Image.Image, count: int, bpp: int, method: str) -> list[Image.Image]:
     if method not in FILTERS:
         raise ValueError(f"unknown resize filter {method!r}")
+    if bpp == 32:
+        levels = [base]
+        for _ in range(1, count):
+            levels.append(levels[-1].resize((levels[-1].width // 2, levels[-1].height // 2), FILTERS[method]))
+        return levels
     _, entries = png_palette(base, bpp)
     levels = [base]
     current = base.convert("RGBA")
@@ -220,94 +232,12 @@ def palette_position(index: int, bpp: int) -> int:
     return (index & 0xE7) | ((index & 8) << 1) | ((index & 16) >> 1)
 
 
-def decode_rgba32(data: bytes) -> tuple[list[Image.Image], int, bytes]:
-    """Decode a single-level, linear RGBA32 picture after file-header validation."""
-    total_size, clut_size, image_size, header_size, colors = struct.unpack_from(
-        "<IIIHH", data, 16
-    )
-    width, height = struct.unpack_from("<HH", data, 36)
-    if data[33] != 1:
-        raise ValueError("32-bit TIM2 unpack currently supports one level only")
-    if data[32] != 0 or clut_size or colors or data[34]:
-        raise ValueError("unsupported 32-bit TIM2 picture or palette layout")
-    if not width or not height or image_size != width * height * 4:
-        raise ValueError("invalid 32-bit TIM2 dimensions or image size")
-    if (header_size < 48 or total_size != header_size + image_size
-            or len(data) != 16 + total_size):
-        raise ValueError("invalid 32-bit TIM2 header or file size")
-    user_space = data[64:16 + header_size]
-    if user_space and (len(user_space) != 64 or not user_space.startswith(b"ICO\0")):
-        raise ValueError("User Space must be exactly 64 bytes beginning with ICO\\0")
-    pixels = bytearray(data[16 + header_size:])
-    if any(alpha > 128 for alpha in pixels[3::4]):
-        raise ValueError(
-            "TIM2 has alpha above 128; standard PNG alpha conversion cannot reproduce it byte-for-byte"
-        )
-    pixels[3::4] = bytes(255 if alpha == 128 else alpha * 2 for alpha in pixels[3::4])
-    image = Image.frombytes("RGBA", (width, height), bytes(pixels))
-    return [image], 32, user_space
-
-
 def decode_tm2(data: bytes) -> tuple[list[Image.Image], int, bytes]:
-    if len(data) < 64 or data[:4] != b"TIM2":
-        raise ValueError("not a TIM2 file")
-    if data[:16] != FILE_HEADER:
-        raise ValueError("only one-picture TIM2 version 4 files are supported")
-    image_type = data[35]
-    if image_type == 3:
-        return decode_rgba32(data)
-    if image_type not in (4, 5):
-        raise ValueError(f"unsupported TIM2 image type {image_type}")
-    bpp = 4 if image_type == 4 else 8
-    width, height = struct.unpack_from("<HH", data, 36)
-    count = data[33]
-    if count not in (1, 2, 3, 4):
-        raise ValueError(f"unsupported mipmap level count {count}")
-    plain_header = tim2_header(width, height, bpp, count)
-    header_size = struct.unpack_from("<H", data, 28)[0]
-    user_size = header_size - (len(plain_header) - 16)
-    if user_size < 0:
-        raise ValueError(f"invalid TIM2 header size {header_size}")
-    user_space = data[len(plain_header):len(plain_header) + user_size]
-    expected_header = tim2_header(width, height, bpp, count, user_space)
-    levels = level_dimensions(width, height, count, bpp)
-    image_size = sum(size for _, _, size in levels)
-    clut_size = (1 << bpp) * 4
-    if (data[:len(expected_header)] != expected_header or
-            len(data) != len(expected_header) + image_size + clut_size):
-        raise ValueError(
-            "unsupported TIM2 header, palette layout, padding, or image size"
-        )
-    clut = data[len(expected_header) + image_size:]
-    if any(alpha > 128 for alpha in clut[3::4]):
-        raise ValueError(
-            "TIM2 palette has alpha above 128; standard PNG alpha conversion "
-            "cannot reproduce it byte-for-byte"
-        )
-    entries = [
-        clut[4 * palette_position(i, bpp):4 * palette_position(i, bpp) + 4]
-        for i in range(1 << bpp)
-    ]
-    palette = bytes(channel for entry in entries for channel in entry[:3])
-    transparency = bytes(
-        255 if entry[3] == 128 else entry[3] * 2 for entry in entries
-    )
-    images = []
-    offset = len(expected_header)
-    for w, h, size in levels:
-        pixels = data[offset:offset + size]
-        offset += size
-        if bpp == 4:
-            indices = bytearray(w * h)
-            indices[0::2] = bytes(value & 15 for value in pixels)
-            indices[1::2] = bytes(value >> 4 for value in pixels)
-        else:
-            indices = pixels
-        image = Image.frombytes("P", (w, h), bytes(indices))
-        image.putpalette(palette)
-        image.info["transparency"] = transparency
-        images.append(image)
-    return images, bpp, user_space
+    """Compatibility API for pictures that can be repacked without TIM2 JSON."""
+    document, pictures = decode_document(data)
+    if needs_json(document, pictures):
+        raise ValueError("TIM2 requires metadata; use unpack or decode_document")
+    return pictures[0]
 
 
 def unpack_bytes(data: bytes) -> tuple[Image.Image, int]:
@@ -384,8 +314,287 @@ def asset_paths(png: Path, count: int, user_space: bytes, mode: str) -> list[Pat
     return result
 
 
+TIM2_JSON = "ico-tim2-png-v2"
+PICTURE_HEADER = struct.Struct("<IIIHHBBBBHHQQII")
+
+
+def picture_path(base: Path, index: int) -> Path:
+    return base if index == 0 else base.with_name(f"{base.stem}_pic{index}.png")
+
+
+def mip_header_size(count: int) -> int:
+    return 0 if count == 1 else (16 + 4 * count + 15) & ~15
+
+
+def decode_document(data: bytes) -> tuple[dict, list]:
+    """Parse and validate every picture once, independently of JSON output."""
+    if len(data) < 64 or data[:4] != b"TIM2":
+        raise ValueError("not a TIM2 file")
+    version, alignment, declared = struct.unpack_from("<BBH", data, 4)
+    if version not in (3, 4) or alignment != 0 or any(data[8:16]) or not declared:
+        raise ValueError("expected TIM2 v3/v4 with 16-byte alignment")
+    document = {"format": TIM2_JSON, "version": version, "pictures": []}
+    pictures = []
+    offset = 16
+    while offset < len(data):
+        if offset + 48 > len(data):
+            raise ValueError(f"truncated picture header at {offset}")
+        (total, clut_size, image_size, header_size, colors, pict_format, count,
+         clut_type, image_type, width, height, tex0, tex1, regs, texclut) = PICTURE_HEADER.unpack_from(data, offset)
+        if image_type not in (3, 4, 5) or pict_format != 0:
+            raise ValueError(f"unsupported picture/image type {pict_format}/{image_type}")
+        bpp = {3: 32, 4: 4, 5: 8}[image_type]
+        levels = level_dimensions(width, height, count, bpp)
+        mip_size = mip_header_size(count)
+        if (header_size < 48 + mip_size or total != header_size + image_size + clut_size or offset + total > len(data) or image_size != sum(size for _, _, size in levels)):
+            raise ValueError(f"invalid picture sizes at {offset}")
+        miptbp1 = miptbp2 = 0
+        if count > 1:
+            miptbp1, miptbp2 = struct.unpack_from("<QQ", data, offset + 48)
+            if struct.unpack_from(f"<{count}I", data, offset + 64) != tuple(size for _, _, size in levels):
+                raise ValueError("mipmap sizes do not match dimensions")
+            if any(data[offset + 64 + count * 4:offset + 48 + mip_size]):
+                raise ValueError("nonzero mipmap header padding")
+        user_space = data[offset + 48 + mip_size:offset + header_size]
+        if user_space and (len(user_space) != 64 or not user_space.startswith(b"ICO\0")):
+            raise ValueError("User Space must be exactly 64 bytes beginning with ICO\\0")
+        image_data = data[offset + header_size:offset + header_size + image_size]
+        clut = data[offset + header_size + image_size:offset + total]
+        palette = transparency = None
+        if bpp == 32:
+            if clut_size or colors or clut_type:
+                raise ValueError("RGBA32 cannot have a palette")
+        else:
+            if clut_type not in (2, 3, 0x82, 0x83):
+                raise ValueError(f"unsupported palette type 0x{clut_type:02X}")
+            channels = 3 if clut_type & 0x3F == 2 else 4
+            if colors != 1 << bpp or clut_size != colors * channels:
+                raise ValueError("unexpected palette entry count or size")
+            entries = []
+            for i in range(colors):
+                pos = channels * (i if clut_type & 0x80 else palette_position(i, bpp))
+                entries.append(clut[pos:pos + channels])
+            palette = bytes(c for entry in entries for c in entry[:3])
+            if channels == 4:
+                transparency = bytes(entry[3] for entry in entries)
+        images = []
+        cursor = 0
+        for w, h, size in levels:
+            pixels = image_data[cursor:cursor + size]
+            cursor += size
+            if bpp == 32:
+                image = Image.frombytes("RGBA", (w, h), bytes(pixels))
+            else:
+                if bpp == 4:
+                    indices = bytearray(w * h)
+                    indices[0::2] = bytes(p & 15 for p in pixels)
+                    indices[1::2] = bytes(p >> 4 for p in pixels)
+                    pixels = bytes(indices)
+                image = Image.frombytes("P", (w, h), pixels)
+                image.putpalette(palette)
+                if transparency is not None:
+                    image.info["transparency"] = transparency
+            images.append(image)
+        document["pictures"].append({
+            "width": width, "height": height, "image_type": image_type,
+            "clut_type": clut_type,
+            "gs_tex0": f"0x{tex0:016X}", "gs_tex1": f"0x{tex1:016X}",
+            "gs_regs": f"0x{regs:08X}", "gs_texclut": f"0x{texclut:08X}",
+            "gs_miptbp1": f"0x{miptbp1:016X}", "gs_miptbp2": f"0x{miptbp2:016X}",
+            "mipmaps": {"mode": "files", "levels": count},
+        })
+        pictures.append((images, bpp, user_space))
+        offset += total
+    if declared != len(pictures):
+        document["declared_pictures"] = declared
+    return document, pictures
+
+
+def needs_json(document: dict, pictures: list) -> bool:
+    """Check whether the PNG-only packer can reconstruct all parsed settings."""
+    if document["version"] != 4 or len(pictures) != 1 or "declared_pictures" in document:
+        return True
+    settings = document["pictures"][0]
+    images, bpp, user_space = pictures[0]
+    width, height = images[0].size
+    tex0 = ((width.bit_length() - 1) << 26) | ((height.bit_length() - 1) << 30)
+    if bpp == 32:
+        if len(images) != 1 or user_space:
+            return True
+        tex0 |= 1 << 34
+    else:
+        if settings["clut_type"] != 3:
+            return True
+        tex0 |= (0x14 if bpp == 4 else 0x13) << 20
+    return (
+        read_register(settings, "gs_tex0", 64) != tex0
+        or read_register(settings, "gs_tex1", 64) != 0x260 + 4 * (len(images) - 1)
+        or read_register(settings, "gs_regs", 32) != 0
+        or read_register(settings, "gs_texclut", 32) != 0
+        or read_register(settings, "gs_miptbp1", 64) != 0
+        or read_register(settings, "gs_miptbp2", 64) != 0
+    )
+
+
+def unpack_layout(data: bytes) -> tuple[dict | None, list]:
+    document, pictures = decode_document(data)
+    return (document if needs_json(document, pictures) else None), pictures
+
+
+def read_register(settings: dict, key: str, bits: int) -> int:
+    value = settings[key]
+    value = int(value, 0) if isinstance(value, str) else value
+    if type(value) is not int or not 0 <= value < 1 << bits:
+        raise ValueError(f"{key} must be an unsigned {bits}-bit integer")
+    return value
+
+
+def pack_picture(images: list[Image.Image], bpp: int, user_space: bytes, settings: dict) -> bytes:
+    width, height = images[0].size
+    levels = level_dimensions(width, height, len(images), bpp)
+    clut_type = settings["clut_type"]
+    if bpp == 32:
+        if clut_type != 0:
+            raise ValueError("RGBA32 requires clut_type=0")
+        clut = b""
+    else:
+        if clut_type not in (2, 3, 0x82, 0x83):
+            raise ValueError("unsupported JSON palette type")
+        clut, _ = png_palette(images[0], bpp, clut_type)
+    chunks = []
+    for i, (image, (w, h, size)) in enumerate(zip(images, levels)):
+        if image.size != (w, h):
+            raise ValueError(f"level {i} must be {w}x{h}, got {image.size}")
+        if bpp == 32:
+            if image.mode not in ("RGB", "RGBA"):
+                raise ValueError("RGBA32 picture requires RGB/RGBA PNG levels")
+            payload = image.convert("RGBA").tobytes()
+        else:
+            if image.mode != "P":
+                raise ValueError("indexed TIM2 picture requires indexed PNG levels")
+            if png_palette(image, bpp, clut_type)[0] != clut:
+                raise ValueError(f"level {i} has a different palette")
+            payload = pack_pixels(image, bpp)
+        if len(payload) != size:
+            raise ValueError(f"level {i} has the wrong pixel byte size")
+        chunks.append(payload)
+    tex0 = read_register(settings, "gs_tex0", 64)
+    tex1 = read_register(settings, "gs_tex1", 64)
+    miptbp = [read_register(settings, key, 64) for key in ("gs_miptbp1", "gs_miptbp2")]
+    image_type = {4: 4, 8: 5, 32: 3}[bpp]
+    if (width, height) != (settings["width"], settings["height"]):
+        tex0 = (tex0 & ~(0xFF << 26)) | ((width.bit_length() - 1) << 26) | ((height.bit_length() - 1) << 30)
+        if tex0 >> 14 & 63:
+            tbw = max(1, (width + 63) // 64)
+            if tbw > 63:
+                raise ValueError("resized texture exceeds GS TBW field")
+            tex0 = (tex0 & ~(63 << 14)) | (tbw << 14)
+        if any(miptbp):
+            raise ValueError("resizing requires updating the nonzero gs_miptbp1/2 VRAM addresses")
+    if image_type != settings["image_type"]:
+        tex0 = (tex0 & ~(63 << 20)) | ({3: 0, 4: 0x14, 5: 0x13}[image_type] << 20)
+    if len(images) != settings["mipmaps"]["levels"]:
+        tex1 = (tex1 & ~(7 << 2)) | ((len(images) - 1) << 2)
+    mip = b""
+    if len(images) > 1:
+        mip = struct.pack("<QQ", *miptbp)
+        mip += struct.pack(f"<{len(levels)}I", *(size for _, _, size in levels))
+        mip = mip.ljust(mip_header_size(len(images)), b"\0")
+    header_size = 48 + len(mip) + len(user_space)
+    image_size = sum(len(chunk) for chunk in chunks)
+    total = header_size + image_size + len(clut)
+    if total > 0xFFFFFFFF:
+        raise ValueError("picture exceeds TIM2 size field")
+    header = PICTURE_HEADER.pack(
+        total, len(clut), image_size, header_size, 0 if bpp == 32 else 1 << bpp,
+        0, len(images), clut_type, image_type, width, height, tex0, tex1,
+        read_register(settings, "gs_regs", 32), read_register(settings, "gs_texclut", 32))
+    return header + mip + user_space + b"".join(chunks) + clut
+
+
+def load_document(path: Path) -> dict | None:
+    sidecar = json_path(path)
+    if not sidecar.exists():
+        return None
+    document = json.loads(sidecar.read_text(encoding="utf-8"))
+    if isinstance(document, dict) and document.get("format") == TIM2_JSON:
+        if document.get("version") not in (3, 4):
+            raise ValueError("TIM2 JSON version must be 3 or 4")
+        if not isinstance(document.get("pictures"), list) or not document["pictures"]:
+            raise ValueError("TIM2 JSON must contain pictures")
+        return document
+    if isinstance(document, dict) and set(document) == {"levels", "filter"}:
+        return None  # Existing mipmap-generation JSON.
+    raise ValueError(f"unsupported TIM2/mipmap JSON: {sidecar}")
+
+
+def document_levels(base: Path, settings: dict, forced_bpp: int | None) -> tuple[list[Image.Image], int]:
+    def read(path: Path) -> Image.Image:
+        with Image.open(path) as image:
+            if image.format != "PNG" or image.mode not in ("P", "RGB", "RGBA"):
+                raise ValueError(f"indexed or RGB/RGBA PNG required: {path}")
+            image.load()
+            return image.copy()
+    image = read(base)
+    bpp = (forced_bpp or png_depth(base)) if image.mode == "P" else 32
+    if (settings["image_type"] in (4, 5)) != (image.mode == "P"):
+        raise ValueError(f"PNG color type disagrees with TIM2 JSON: {base}")
+    if bpp == 32 and forced_bpp is not None:
+        raise ValueError("palette bit depth cannot be selected for RGB/RGBA PNG")
+    mip = settings["mipmaps"]
+    found = {}
+    for path in base.parent.iterdir():
+        index = mip_index(path, base.stem)
+        if index is not None:
+            if index in found or not path.is_file():
+                raise ValueError(f"duplicate or invalid mipmap level {index}")
+            found[index] = path
+    if mip["mode"] == "json":
+        if found:
+            raise ValueError(f"JSON mipmap generation conflicts with mipmap PNGs: {base}")
+        level_dimensions(image.width, image.height, mip["levels"], bpp)
+        return generate_mipmaps(image, mip["levels"], bpp, mip["filter"]), bpp
+    if mip["mode"] != "files":
+        raise ValueError("JSON mipmaps.mode must be files or json")
+    if sorted(found) != list(range(1, len(found) + 1)):
+        raise ValueError(f"non-contiguous mipmap PNGs beside {base}")
+    return [image] + [read(found[i]) for i in sorted(found)], bpp
+
+
+def pack_document(base: Path, document: dict, forced_bpp: int | None) -> bytes:
+    chunks = []
+    for index, settings in enumerate(document["pictures"]):
+        path = picture_path(base, index)
+        images, bpp = document_levels(path, settings, forced_bpp)
+        chunks.append(pack_picture(images, bpp, read_user_space(path), settings))
+    count = document.get("declared_pictures", len(chunks))
+    if type(count) is not int or not 1 <= count <= 65535:
+        raise ValueError("invalid declared picture count")
+    return struct.pack("<4sBBH8s", b"TIM2", document["version"], 0, count, bytes(8)) + b"".join(chunks)
+
+
+def layout_paths(base: Path, document: dict | None, pictures: list, mode: str) -> list[Path]:
+    if document is None:
+        images, _, user_space = pictures[0]
+        return asset_paths(base, len(images), user_space, mode)
+    if mode not in ("files", "json"):
+        raise ValueError(f"unknown mipmap mode {mode!r}")
+    targets = [json_path(base)]
+    for i, (images, _, user_space) in enumerate(pictures):
+        png = picture_path(base, i)
+        targets.append(png)
+        if mode == "files":
+            targets.extend(png.with_name(f"{png.stem}_mip{j}.png") for j in range(1, len(images)))
+        if user_space:
+            targets.append(user_path(png))
+    return targets
+
+
 def pack_png(path: Path, forced_bpp: int | None = None,
              mode: str = "files") -> bytes:
+    document = load_document(path)
+    if document is not None:
+        return pack_document(path, document, forced_bpp)
     with path.open("rb") as source:
         header = source.read(26)
     if (len(header) == 26 and header[:8] == PNG_MAGIC
@@ -430,30 +639,34 @@ def pack_png(path: Path, forced_bpp: int | None = None,
 
 
 def unpack_file(source: Path, output: Path, mode: str = "files") -> None:
-    images, bpp, user_space = decode_tm2(source.read_bytes())
-    targets = asset_paths(output, len(images), user_space, mode)
-    for path in targets:
+    document, pictures = unpack_layout(source.read_bytes())
+    for path in layout_paths(output, document, pictures, mode):
         if path.exists():
             raise FileExistsError(f"output already exists: {path}")
     output.parent.mkdir(parents=True, exist_ok=True)
-    with output.open("xb") as target:
-        images[0].save(target, format="PNG", bits=bpp if images[0].mode == "P" else 8)
-    if len(images) > 1:
-        if mode == "files":
-            for index, image in enumerate(images[1:], 1):
-                with output.with_name(f"{output.stem}_mip{index}.png").open("xb") as target:
-                    image.save(target, format="PNG", bits=bpp if image.mode == "P" else 8)
-        elif mode == "json":
-            json_path(output).write_text(
-                json.dumps({"levels": len(images), "filter": "box"}, indent=2) + "\n",
-                encoding="utf-8",
-            )
-        else:
-            raise ValueError(f"unknown mipmap mode {mode!r}")
-    if user_space:
-        with user_path(output).open("xb") as target:
-            target.write(user_space)
-    print(f"Unpacked {len(images)} level(s) from {source} -> {output}")
+    for i, (images, bpp, user_space) in enumerate(pictures):
+        png = picture_path(output, i)
+        if document is not None:
+            document["pictures"][i]["mipmaps"]["mode"] = mode
+            if mode == "json":
+                document["pictures"][i]["mipmaps"]["filter"] = "box"
+        for j, image in enumerate(images if mode == "files" else images[:1]):
+            target = png if j == 0 else png.with_name(f"{png.stem}_mip{j}.png")
+            with target.open("xb") as stream:
+                image.save(stream, format="PNG", bits=bpp if image.mode == "P" else 8)
+        if user_space:
+            with user_path(png).open("xb") as stream:
+                stream.write(user_space)
+        if document is None and mode == "json" and len(images) > 1:
+            with json_path(output).open("x", encoding="utf-8") as stream:
+                stream.write(json.dumps({"levels": len(images), "filter": "box"}, indent=2) + "\n")
+    if document is not None:
+        with json_path(output).open("x", encoding="utf-8") as stream:
+            stream.write(json.dumps(document, indent=2) + "\n")
+        if "declared_pictures" in document:
+            print(f"WARNING: {source}: header declares {document['declared_pictures']} pictures, "
+                  f"file contains {len(pictures)}; preserved in JSON.", file=sys.stderr)
+    print(f"Unpacked {len(pictures)} picture(s) from {source} -> {output}")
 
 
 def pack_file(source: Path, output: Path, bpp: int | None,
@@ -471,8 +684,15 @@ def png_inputs(folder: Path) -> list[tuple[str, Path]]:
     pngs = [p for p in folder.iterdir()
             if p.is_file() and p.suffix.lower() == ".png"]
     names = {p.name.casefold() for p in pngs}
+    picture_files = set()
+    for path in pngs:
+        document = load_document(path)
+        if document is not None:
+            picture_files.update(picture_path(path, i).name.casefold() for i in range(1, len(document["pictures"])))
     flat = []
     for path in pngs:
+        if path.name.casefold() in picture_files:
+            continue
         match = re.fullmatch(r"(.+)_mip[1-9][0-9]*", path.stem,
                              flags=re.IGNORECASE)
         if match and f"{match.group(1)}.png".casefold() in names:
@@ -496,9 +716,8 @@ def unpack_dir(source: Path, output: Path, mode: str = "files") -> None:
         raise ValueError(f"no TM2 files in {source}")
     targets = set()
     for path in files:
-        images, _, user_space = decode_tm2(path.read_bytes())
-        for target in asset_paths(output / (path.stem + ".png"),
-                                  len(images), user_space, mode):
+        document, pictures = unpack_layout(path.read_bytes())
+        for target in layout_paths(output / (path.stem + ".png"), document, pictures, mode):
             name = target.name.casefold()
             if name in targets:
                 raise ValueError(f"output filename collision: {target.name}")
@@ -566,15 +785,11 @@ def verify_all(folders: list[Path]) -> bool:
     for path in files:
         try:
             original = path.read_bytes()
-            images, bpp, user_space = decode_tm2(original)
-            png_images = []
-            for image in images:
-                buffer = BytesIO()
-                image.save(buffer, format="PNG", bits=bpp)
-                with Image.open(BytesIO(buffer.getvalue())) as png:
-                    png.load()
-                    png_images.append(png.copy())
-            rebuilt = pack_levels(png_images, bpp, user_space)
+            with TemporaryDirectory(prefix="ico_tm2_verify_") as folder:
+                png = Path(folder) / "image.png"
+                with redirect_stdout(StringIO()):
+                    unpack_file(path, png)
+                rebuilt = pack_png(png)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             rejected += 1
             print(f"REJECTED {path}: {exc}")

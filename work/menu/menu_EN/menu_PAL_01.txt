@@ -1,6 +1,7 @@
 texture = menu_PAL_01.tm2
 canvas_width = 512
 canvas_height = 256
+alpha = 128
 colors = 16
 
 font = Arial
