@@ -88,7 +88,7 @@ def build(args: argparse.Namespace, work: Path) -> Path:
             if source.is_dir():
                 common_png[folder] = prepare_pngs(source, work / "common_png" / folder, args.force)
 
-    run_tool("ico_archive.py", "unpack", args.data, data)
+    run_tool("ico_archive_df.py", "unpack", args.data, data)
     run_tool("ico_nested_df.py", "unpack-dir", data / "files", all_df)
     for language in (f"{args.language}01", f"{args.language}02"):
         run_tool("ico_jim.py", "unpack", text / f"data_{language}.jim", work / language)
@@ -124,7 +124,7 @@ def build(args: argparse.Namespace, work: Path) -> Path:
         copy_existing(path, data / "files" / path.name)
 
     result = work / "data_new.df"
-    run_tool("ico_archive.py", "pack", data, result)
+    run_tool("ico_archive_df.py", "pack", data, result)
     if not result.is_file() or result.stat().st_size == 0:
         raise ValueError("The archive packer did not produce a nonempty result")
     return result
@@ -170,7 +170,7 @@ def main() -> int:
         if args.common_png is not None:
             if not any((args.common_png / folder).is_dir() for folder in ("Font", "text")):
                 raise NotADirectoryError(f"COMMON folder must contain Font and/or text: {args.common_png}")
-        for name in ("ico_archive.py", "ico_nested_df.py", "ico_jim.py", "ico_subtitles.py", "ico_menu.py", "ico_tm2.py", "ico_menu_sync.py"):
+        for name in ("ico_archive_df.py", "ico_nested_df.py", "ico_jim.py", "ico_subtitles.py", "ico_menu.py", "ico_tm2.py", "ico_menu_sync.py"):
             if not (ROOT / "tools" / name).is_file():
                 raise FileNotFoundError(f"Tool not found: {ROOT / 'tools' / name}")
         gzip = ROOT / "tools" / "gzip-1.15" / "gzip.exe"

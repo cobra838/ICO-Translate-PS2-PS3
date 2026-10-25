@@ -30,7 +30,7 @@ python tools\ico_menu.py "work\menu\menu_RU\scei.txt" "work\menu_png" --overwrit
 1. Распаковать `data.df` в `work\data`
 
 ```cmd
-python tools\ico_archive.py unpack "..\EXT\Dfdatas\data.df" "work\data"
+python tools\ico_archive_df.py unpack "..\EXT\Dfdatas\data.df" "work\data"
 ```
 
 2. Распаковать все `.DF` из `work\data\files`:
@@ -105,17 +105,17 @@ copy /Y "work\all_df_packed\*.DF" "work\data\files\"
 6. Собрать итоговый `data_new.df`:
 
 ```cmd
-python tools\ico_archive.py pack "work\data" "work\data_new.df"
+python tools\ico_archive_df.py pack "work\data" "work\data_new.df"
 ```
 
 # ICO (PAL): Подробная распаковка и сборка
 
-## 1. ico_archive.py — `data.df`
+## 1. ico_archive_df.py — `data.df`
 
 Распаковать `data.df` в `work\data`
 
 ```cmd
-python tools\ico_archive.py unpack "..\EXT\Dfdatas\data.df" "work\data"
+python tools\ico_archive_df.py unpack "..\EXT\Dfdatas\data.df" "work\data"
 ```
 
 В архиве PAL 193 записи, но 192 разных имени: две одинаковые записи `24_2.int` имеют одинаковое содержимое. На диске будет один `24_2.int`; при сборке он попадёт в обе записи.  
@@ -126,7 +126,7 @@ ___
 Собрать `data_new.df` из папки `work\data`:
 
 ```cmd
-python tools\ico_archive.py pack "work\data" "work\data_new.df"
+python tools\ico_archive_df.py pack "work\data" "work\data_new.df"
 ```
 
 ## 2. ico_nested_df.py — Вложенные `.DF`

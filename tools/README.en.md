@@ -30,7 +30,7 @@ For the COMMON startup menu with language selection, use the prepared full-color
 1. Unpack `data.df` to `work\data`
 
 ```cmd
-python tools\ico_archive.py unpack "..\EXT\Dfdatas\data.df" "work\data"
+python tools\ico_archive_df.py unpack "..\EXT\Dfdatas\data.df" "work\data"
 ```
 
 2. Unpack all `.DF` files from `work\data\files`:
@@ -105,17 +105,17 @@ copy /Y "work\all_df_packed\*.DF" "work\data\files\"
 6. Build the final `data_new.df`:
 
 ```cmd
-python tools\ico_archive.py pack "work\data" "work\data_new.df"
+python tools\ico_archive_df.py pack "work\data" "work\data_new.df"
 ```
 
 # ICO (PAL): Detailed unpacking and repacking
 
-## 1. ico_archive.py — `data.df`
+## 1. ico_archive_df.py — `data.df`
 
 Unpack `data.df` to `work\data`
 
 ```cmd
-python tools\ico_archive.py unpack "..\EXT\Dfdatas\data.df" "work\data"
+python tools\ico_archive_df.py unpack "..\EXT\Dfdatas\data.df" "work\data"
 ```
 
 The PAL archive has 193 entries but 192 distinct names: the two identical `24_2.int` entries have identical contents. There will be one `24_2.int` on disk; when repacking, it will be used for both entries.  
@@ -126,7 +126,7 @@ ___
 Build `data_new.df` from the `work\data` folder:
 
 ```cmd
-python tools\ico_archive.py pack "work\data" "work\data_new.df"
+python tools\ico_archive_df.py pack "work\data" "work\data_new.df"
 ```
 
 ## 2. ico_nested_df.py — Nested `.DF` files
