@@ -2,18 +2,15 @@
 
 Manifest: key=value settings before the first [filename.png] block.
 Defaults are shown in parentheses. Dimensions and effects use canvas pixels;
-changing the canvas size scales only parameters listed in auto_scale. Colors use #RRGGBBAA
 (AA: 00 = transparent, FF = opaque). Booleans accept true or false.
 
 canvas_width (512): Whole text canvas width before splitting; positive and even.
 canvas_height (48): Whole text canvas height; positive and divisible by 3.
-scale_width, scale_height (unset): Reference canvas size for auto_scale; both must be positive when scaling is enabled.
-auto_scale (empty): Comma-separated parameter names to scale: font_size, min_font_size, margin_x, margin_y, letter_spacing, line_spacing, outline_width, glow_radius. Unlisted values are used unchanged. X spacing uses canvas_width/scale_width; Y spacing uses canvas_height/scale_height. Font sizes, outline and glow use the smaller ratio. Integer parameters are rounded to the nearest pixel. CLI --font-size overrides the resulting size.
 debug_bounds (false): Paint the outermost valid canvas pixels opaque red (x=0, x=width-1, y=0, y=height-1). The game displays these pixels too: text may occupy them, and the border overwrites it. The clipping boundary is just OUTSIDE this 1-pixel border. No pixels are added and the image size stays unchanged. Included in the output PNG for out-game testing; does not affect text placement.
 
 font (Arial): Installed font name or .ttf/.otf/.ttc path relative to the text file. A family name selects the closest bold/italic match, preferring ordinary styles over variants such as Narrow when bold/italic matches are equal. To request a variant, use its full installed name, e.g. font = Arial Narrow. An exact family + style name takes priority over the bold/italic preference. extra_style stores additional style words internally; it is not a manifest option. A font file path bypasses system font selection.
 font_size (18): Font size in pixels, at least 1; fractional values such as 17.5 are supported.
-font_scale_x (100): Horizontal text scale in percent; height and effects unchanged.
+font_scale_x (100): Horizontal text scale in percent.
 bold (false): Request a bold face; synthesize bold if the selected face lacks it.
 italic (false): Request an italic face; synthesize slant if the face lacks it.
 
@@ -39,6 +36,11 @@ min_font_size (1): Smallest font size allowed by overflow=shrink; may be fractio
 
 Output PNG size: canvas_width/2 by canvas_height*8/3.
 Text after [filename.png] on the same line is an ignored comment.
+--export-txt OUTPUT writes scaled settings without rendering.
+--canvas-width/--canvas-height use the input canvas as reference
+--auto-scale: font_size, min_font_size, margin_x, margin_y, letter_spacing, line_spacing, outline_width, glow_radius.
+X/Y spacing uses the corresponding axis; fonts and effects use the smaller ratio. Integer values are rounded.
+--overwrite permits replacing the output TXT, never the source.
 """
 
 from __future__ import annotations
@@ -61,9 +63,6 @@ except ImportError as exc:
 class Settings:
     canvas_width: int = 512
     canvas_height: int = 48
-    scale_width: int = 0
-    scale_height: int = 0
-    auto_scale: str = ""
     debug_bounds: bool = False
     font: str = "Arial"
     font_size: float = 18.0
@@ -95,18 +94,18 @@ SCALE_STYLE_KEYS = {
 }
 
 
-def scale_parameters(settings: Settings, extra_keys=()) -> tuple[set[str], float, float]:
-    if not settings.auto_scale.strip():
+def scale_parameters(source_size, target_size, parameters: str | None, extra_keys=()) -> tuple[set[str], float, float]:
+    if target_size is None and parameters is None:
         return set(), 1.0, 1.0
-    names = [name.strip() for name in settings.auto_scale.split(",")]
-    unknown = set(names) - SCALE_STYLE_KEYS - set(extra_keys)
+    if target_size is None or any(v is None or v <= 0 for v in target_size) or not parameters or not parameters.strip():
+        raise ValueError("provide positive --canvas-width and --canvas-height, and --auto-scale")
+    names = {name.strip() for name in parameters.split(",")}
+    unknown = names - SCALE_STYLE_KEYS - set(extra_keys)
     if unknown:
-        raise ValueError(f"unknown auto_scale parameter(s): {', '.join(repr(n) for n in sorted(unknown))}")
-    if settings.scale_width <= 0 or settings.scale_height <= 0:
-        raise ValueError("auto_scale requires positive scale_width and scale_height")
-    if settings.canvas_width <= 0 or settings.canvas_height <= 0:
-        raise ValueError("canvas dimensions must be positive")
-    return set(names), settings.canvas_width / settings.scale_width, settings.canvas_height / settings.scale_height
+        raise ValueError(f"unknown --auto-scale parameter(s): {', '.join(repr(n) for n in sorted(unknown))}")
+    if any(v <= 0 for v in source_size):
+        raise ValueError("source canvas dimensions must be positive")
+    return names, target_size[0] / source_size[0], target_size[1] / source_size[1]
 
 
 def scale_style(settings: Settings, names: set[str], sx: float, sy: float) -> Settings:
@@ -174,14 +173,16 @@ def output_name(name: str) -> str:
 
 
 def read_text(path: Path, *, extensions: tuple[str, ...] = ("png",),
-              settings: Settings | None = None) -> tuple[Settings, list[tuple[str, str]]]:
+              settings: Settings | None = None, contents: str | None = None,
+              canvas_size=None, scale_keys: str | None = None, updates: list | None = None) -> tuple[Settings, list[tuple[str, str]]]:
     settings = Settings() if settings is None else settings
     suffixes = "|".join(re.escape(ext) for ext in extensions)
     known = {field.name for field in fields(Settings)}
     assigned: set[str] = set()
     names: set[str] = set()
     blocks: list[tuple[str, list[str]]] = []
-    for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+    contents = path.read_text(encoding="utf-8-sig") if contents is None else contents
+    for number, line in enumerate(contents.splitlines(), 1):
         header = re.fullmatch(r"\[([^\]\r\n]+\.(?:" + suffixes + r"))\].*", line.strip(), re.IGNORECASE)
         if header:
             name = output_name(header[1])
@@ -219,8 +220,15 @@ def read_text(path: Path, *, extensions: tuple[str, ...] = ("png",),
         while lines and not lines[-1].strip():
             lines.pop()
         result.append((name, "\n".join(lines)))
-    names, sx, sy = scale_parameters(settings)
-    return scale_style(settings, names, sx, sy), result
+    names, sx, sy = scale_parameters((settings.canvas_width, settings.canvas_height), canvas_size, scale_keys)
+    settings = scale_style(settings, names, sx, sy)
+    if canvas_size is not None:
+        settings.canvas_width, settings.canvas_height = canvas_size
+    if updates is not None:
+        if not names:
+            raise ValueError("--export-txt requires --canvas-width, --canvas-height and --auto-scale")
+        updates.append(dict(canvas_width=settings.canvas_width, canvas_height=settings.canvas_height, **{key: getattr(settings, key) for key in sorted(names)}))
+    return settings, result
 
 
 def installed_font_paths() -> list[Path]:
@@ -482,6 +490,90 @@ def render(text: str, settings: Settings, font_spec, *, force: bool = False, fil
     return indexed_png(packed, settings.alpha), size
 
 
+
+def add_export_arguments(parser, extra_keys=()) -> None:
+    allowed = SCALE_STYLE_KEYS | set(extra_keys)
+    available = ", ".join(sorted(allowed))
+    def parameter_list(value):
+        if not value.strip() or {name.strip() for name in value.split(",")} - allowed:
+            raise argparse.ArgumentTypeError(available)
+        return value
+    parser.add_argument("--export-txt", type=Path, help="write scaled settings to a new TXT instead of rendering")
+    parser.add_argument("--canvas-width", type=int, help="export target width; use with --canvas-height; input canvas is the reference")
+    parser.add_argument("--canvas-height", type=int, help="export target height; use with --canvas-width")
+    parser.add_argument("--auto-scale", nargs="?", const="", type=parameter_list, metavar="PARAMETERS", help="comma-separated parameters to scale during export (required)")
+
+
+def txt_sections(contents: str, menu: bool) -> list[tuple[dict[str, int], int]]:
+    """Locate settings without treating subtitle/menu text as assignments."""
+    lines = contents.splitlines(keepends=True)
+    sections = []
+    keys = {}
+    insert_at = None
+    in_text = False
+    header = r"\[[^\]\r\n]+\].*" if menu else r"\[[^\]\r\n]+\.(?:png|dds)\].*"
+    for i, line in enumerate(lines):
+        if re.fullmatch(header, line.strip(), re.IGNORECASE):
+            sections.append((keys, i if insert_at is None else insert_at))
+            keys, insert_at, in_text = {}, None, not menu
+        elif not in_text and line.strip() and not line.lstrip().startswith(("#", ";")):
+            key, sep, _ = line.partition("=")
+            if sep:
+                key = key.strip()
+                if menu and sections and key == "text":
+                    in_text, insert_at = True, i
+                else:
+                    keys[key] = i
+    sections.append((keys, len(lines) if insert_at is None else insert_at))
+    return sections
+
+
+def rewrite_txt(source: Path, target: Path, updates: list[dict], *, menu: bool = False, overwrite: bool = False) -> None:
+    """Write calculated values, preserving text, formatting and file-font references."""
+    if target.resolve() == source.resolve():
+        raise ValueError("output TXT must differ from the source TXT")
+    if target.exists() and not overwrite:
+        raise FileExistsError(f"output already exists: {target}; use --overwrite")
+    raw = source.read_bytes()
+    contents = raw.decode("utf-8-sig")
+    lines = contents.splitlines(keepends=True)
+    newline = "\r\n" if "\r\n" in contents else "\n"
+    inserts = {}
+    for section, (keys, insert_at) in enumerate(txt_sections(contents, menu)):
+        values = dict(updates[section]) if section < len(updates) else {}
+        if "font" in keys and source.parent.resolve() != target.parent.resolve():
+            font = Path(lines[keys["font"]].partition("=")[2].strip().strip("\"'")).expanduser()
+            if font.suffix.lower() in (".ttf", ".otf", ".ttc") and not font.is_absolute():
+                absolute = (source.parent / font).resolve()
+                try:
+                    values["font"] = Path(os.path.relpath(absolute, target.parent.resolve())).as_posix()
+                except ValueError:
+                    values["font"] = str(absolute)
+        for key, value in values.items():
+            if isinstance(value, tuple):
+                value = "; ".join(f"{x!r}, {y!r}" for x, y in value) if key == "points" else ", ".join(map(str, value))
+            elif isinstance(value, float):
+                value = str(int(value)) if value.is_integer() else repr(value)
+            if key in keys:
+                i = keys[key]
+                match = re.fullmatch(r"([ \t]*\w+[ \t]*=[ \t]*)(.*?)([ \t]*)(\r?\n)?", lines[i])
+                lines[i] = f"{match[1]}{value}{match[3]}{match[4] or ''}"
+            else:
+                inserts.setdefault(insert_at, []).append(f"{key} = {value}{newline}")
+    result = []
+    for i in range(len(lines) + 1):
+        if i in inserts:
+            if result and not result[-1].endswith(("\n", "\r")):
+                result.append(newline)
+            result.extend(inserts[i])
+        if i < len(lines):
+            result.append(lines[i])
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("wb" if overwrite else "xb") as stream:
+        stream.write((b"\xef\xbb\xbf" if raw.startswith(b"\xef\xbb\xbf") else b"") + "".join(result).encode("utf-8"))
+    print(f"Created {target} (scaled settings)")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", nargs="?", type=Path, default=Path("work/text.txt"))
@@ -491,18 +583,29 @@ def main() -> None:
     parser.add_argument("--list-fonts", action="store_true", help="list installed font names")
     parser.add_argument("--overwrite", action="store_true", help="replace existing output PNGs")
     parser.add_argument("--force", action="store_true", help="allow overflowing text; anything outside the canvas is clipped")
+    add_export_arguments(parser)
     args = parser.parse_args()
     try:
+        if args.export_txt:
+            if args.output is not None or args.font is not None or args.font_size is not None or args.list_fonts or args.force:
+                raise ValueError("--export-txt accepts scaling options and --overwrite; omit rendering options")
+        elif args.canvas_width is not None or args.canvas_height is not None or args.auto_scale is not None:
+            raise ValueError("scaling command-line options require --export-txt")
         if args.list_fonts:
             for family, style, path, index in sorted(system_fonts()):
                 print(f"{family} | {style} | {path} | face {index}")
             return
-        settings, blocks = read_text(args.source)
+        updates = [] if args.export_txt else None
+        canvas_size = (args.canvas_width, args.canvas_height) if args.export_txt else None
+        settings, blocks = read_text(args.source, canvas_size=canvas_size, scale_keys=args.auto_scale, updates=updates)
         if args.font is not None:
             settings.font = args.font
         if args.font_size is not None:
             settings.font_size = args.font_size
         validate(settings)
+        if args.export_txt:
+            rewrite_txt(args.source, args.export_txt, updates, overwrite=args.overwrite)
+            return
         print(f"Canvas: {settings.canvas_width}x{settings.canvas_height}; PNG: {settings.canvas_width // 2}x{settings.canvas_height * 8 // 3}")
         output = args.output or args.source.with_name(args.source.stem + "_png")
         if output.exists() and not output.is_dir():

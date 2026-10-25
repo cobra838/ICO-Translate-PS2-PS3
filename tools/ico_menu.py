@@ -3,8 +3,6 @@
 Global settings before the first [block]:
 texture (required): Output name, e.g. menu_PAL_01.tm2 or menu_PAL_01.png. Only a name; no source image or TM2 is opened.
 canvas_width (512), canvas_height (256): Output dimensions in pixels.
-scale_width, scale_height (unset): Reference canvas size; both must be positive when auto_scale is enabled.
-auto_scale (empty): Global comma-separated list: rect, points, repeat_step, font_size, min_font_size, margin_x, margin_y, letter_spacing, line_spacing, outline_width, glow_radius, stroke_width. Applies once after block overrides. Unlisted parameters stay unchanged. X coordinates/spacing use canvas_width/scale_width; Y uses canvas_height/scale_height. Font sizes, effects and stroke_width use the smaller ratio. Integer values are rounded; rect uses rounded edges to keep adjoining blocks aligned. debug_bounds stays 1 output pixel wide.
 colors (16): Indexed PNG palette size, 16 or 256. Quantization applies to the newly rendered sheet.
 alpha (128): Output PNG alpha for fully opaque pixels, integer 0..255. 128 keeps PS2 alpha; 255 uses ordinary PNG alpha. Applies to the whole sheet, including shapes, outline and glow. Color AA still specifies opacity 0..255.
 
@@ -26,7 +24,7 @@ Before text =, blank lines and whole-line # or ; comments are ignored.
 Style settings may be global or per block; a block overrides only its own keys:
 font (Arial): System name or font file path relative to the TXT.
 font_size (15): Pixel size, including fractions such as 13.5.
-font_scale_x (100): Horizontal scale in percent; unaffected by auto_scale.
+font_scale_x (100): Horizontal scale in percent.
 bold, italic (false): Request the face or synthesize the missing style.
 color (#FFFFFFFF): Text or rectangle fill RGBA, in #RRGGBBAA format.
 align (center): left/center/right within rect.
@@ -43,6 +41,11 @@ debug_bounds (false): Draw a red 1-pixel border on rect's outermost valid pixels
 
 Blocks are drawn in TXT order: rectangles replace pixels; text and polylines alpha-composite.
 Each block is clipped to its rect. No original textures or game tables are loaded.
+--export-txt OUTPUT writes scaled settings without rendering;
+--canvas-width/--canvas-height use the input canvas as reference.
+--auto-scale "rect, points, repeat_step, font_size, min_font_size, margin_x, margin_y, letter_spacing, line_spacing, outline_width, glow_radius, stroke_width"
+X/Y coordinates and spacing scale per axis. Fonts, effects and strokes use the smaller ratio. Integer values and rect edges are rounded.
+--overwrite permits replacing the output TXT, never the source.
 """
 
 from __future__ import annotations
@@ -57,12 +60,11 @@ import sys
 
 from ico_subtitles import (
     Settings, Image, ImageDraw, ImageFont, aligned, output_name, resolve_font,
-    rgba, text_layer, scale_parameters, scale_style,
+    rgba, text_layer, scale_parameters, scale_style, SCALE_STYLE_KEYS, add_export_arguments, rewrite_txt,
 )
 
 STYLE_KEYS = {field.name for field in fields(Settings)} - {
     "canvas_width", "canvas_height", "background", "alpha",
-    "scale_width", "scale_height", "auto_scale",
 }
 SHEET_KEYS = {"texture", "canvas_width", "canvas_height", "colors", "alpha"}
 
@@ -124,7 +126,7 @@ def validate_style(s: Settings) -> None:
         raise ValueError("font must not be empty")
 
 
-def read_text(path: Path) -> Menu:
+def read_text(path: Path, *, contents: str | None = None, canvas_size=None, scale_keys: str | None = None, updates: list | None = None) -> Menu:
     defaults = Settings(font_size=15.0, margin_x=0, margin_y=0)
     sheet = {"texture": "", "canvas_width": 512, "canvas_height": 256, "colors": 16, "alpha": 128}
     assigned = set()
@@ -132,7 +134,8 @@ def read_text(path: Path) -> Menu:
     raw_blocks = []
     current = None
     in_text = False
-    for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+    contents = path.read_text(encoding="utf-8-sig") if contents is None else contents
+    for number, line in enumerate(contents.splitlines(), 1):
         header = re.fullmatch(r"\[([^\]\r\n]+)\].*", line.strip())
         if header:
             name = header[1].strip()
@@ -192,8 +195,6 @@ def read_text(path: Path) -> Menu:
                 if len(parts) != 4:
                     raise ValueError("rect requires X, Y, W, H")
                 current["rect"] = parts
-            elif key in ("scale_width", "scale_height", "auto_scale") and current is None:
-                setattr(defaults, key, value_for(key, value, defaults))
             elif key in STYLE_KEYS:
                 settings = defaults if current is None else current["settings"]
                 setattr(settings, key, value_for(key, value, settings))
@@ -212,6 +213,9 @@ def read_text(path: Path) -> Menu:
         raise ValueError("texture must be an output filename ending in .tm2 or .png")
     output_name(name)
     width, height = sheet["canvas_width"], sheet["canvas_height"]
+    names, sx, sy = scale_parameters((width, height), canvas_size, scale_keys, {"rect", "points", "repeat_step", "stroke_width"})
+    if canvas_size is not None:
+        width, height = canvas_size
     if width < 1 or height < 1:
         raise ValueError("canvas_width and canvas_height must be positive")
     if sheet["colors"] not in (16, 256):
@@ -221,9 +225,11 @@ def read_text(path: Path) -> Menu:
     if not raw_blocks:
         raise ValueError("no [block] sections found")
     validate_style(defaults)
-    names, sx, sy = scale_parameters(
-        replace(defaults, canvas_width=width, canvas_height=height),
-        {"rect", "points", "repeat_step", "stroke_width"})
+    if updates is not None:
+        if not names:
+            raise ValueError("--export-txt requires --canvas-width, --canvas-height and --auto-scale")
+        scaled = scale_style(defaults, names, sx, sy)
+        updates.append(dict(canvas_width=width, canvas_height=height, **{key: getattr(scaled, key) for key in sorted(names & SCALE_STYLE_KEYS)}))
     blocks = []
     for raw in raw_blocks:
         name = raw["name"]
@@ -268,6 +274,12 @@ def read_text(path: Path) -> Menu:
                 validate_style(raw["settings"])
         except ValueError as exc:
             raise ValueError(f"[{name}]: {exc}") from exc
+        if updates is not None:
+            values = {key: getattr(raw["settings"], key) for key in names & SCALE_STYLE_KEYS & raw["assigned"]}
+            for key in names & {"rect", "points", "repeat_step", "stroke_width"}:
+                if key in raw["assigned"] or (key == "stroke_width" and raw["shape"] == "polyline"):
+                    values[key] = raw[key]
+            updates.append(values)
         lines = raw["lines"]
         while lines and not lines[0].strip():
             lines.pop(0)
@@ -456,9 +468,20 @@ def main() -> None:
     parser.add_argument("output", nargs="?", type=Path, help="output folder (default: <TXT stem>_png beside the TXT)")
     parser.add_argument("--overwrite", action="store_true", help="replace the output PNG")
     parser.add_argument("--force", action="store_true", help="allow text clipping to each rect")
+    add_export_arguments(parser, {"rect", "points", "repeat_step", "stroke_width"})
     args = parser.parse_args()
     try:
-        menu = read_text(args.source)
+        if args.export_txt:
+            if args.output is not None or args.force:
+                raise ValueError("--export-txt accepts scaling options and --overwrite; omit rendering options")
+        elif args.canvas_width is not None or args.canvas_height is not None or args.auto_scale is not None:
+            raise ValueError("scaling command-line options require --export-txt")
+        updates = [] if args.export_txt else None
+        canvas_size = (args.canvas_width, args.canvas_height) if args.export_txt else None
+        menu = read_text(args.source, canvas_size=canvas_size, scale_keys=args.auto_scale, updates=updates)
+        if args.export_txt:
+            rewrite_txt(args.source, args.export_txt, updates, menu=True, overwrite=args.overwrite)
+            return
         folder = args.output or args.source.with_name(args.source.stem + "_png")
         target = folder / menu.filename
         if target.exists() and (not args.overwrite or not target.is_file()):

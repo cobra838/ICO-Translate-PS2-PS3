@@ -2,7 +2,7 @@
 
 Settings: same font, color, alignment, margins and effects as tools/ico_subtitles.py.
 canvas_width/canvas_height set the complete texture size (powers of two).
-The canvas is not split. scale_width, scale_height and auto_scale work as in tools/ico_subtitles.py; reference sizes describe this unsplit canvas.
+The canvas is not split. scale_width, scale_height and auto_scale work as in tools/ico_subtitles.
 Blocks accept [000.png] or [000.dds], optionally followed by a comment.
 The output extension is selected by the command, not the block header.
 Font paths are relative to the TXT file.
@@ -13,6 +13,7 @@ DDS: RGBA16_FLOAT with a full BOX-filtered mipmap chain by default.
 Colors use #RRGGBBAA: FF is opaque.
 alpha (128): Alpha scale used for generated CTXR data, integer 0..255. Fully opaque pixels use this value; DDS stores it divided by 128. PNG remains a viewing preview: CTXR alpha 128 becomes 255, higher values clip.
 --overwrite replaces output files; --force allows text clipping.
+--export-txt OUTPUT, --canvas-width, --canvas-height and --auto-scale work as in the PS2 generator.
 """
 from __future__ import annotations
 
@@ -22,7 +23,7 @@ import sys
 
 # Reuse text layout and font selection without the PS2 texture packing step.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from ico_subtitles import Settings, read_text, validate, resolve_font, render_canvas, system_fonts
+from ico_subtitles import (Settings, read_text, validate, resolve_font, render_canvas, system_fonts, add_export_arguments, rewrite_txt)
 from PIL import Image
 
 import ico_ctxr
@@ -55,23 +56,35 @@ def main() -> int:
     parser.add_argument("--list-fonts", action="store_true", help="list installed fonts")
     parser.add_argument("--overwrite", action="store_true", help="replace existing output files")
     parser.add_argument("--force", action="store_true", help="allow text clipping outside the canvas")
+    add_export_arguments(parser)
     args = parser.parse_args()
     try:
+        if args.export_txt:
+            if args.output is not None or args.font is not None or args.font_size is not None or args.list_fonts or args.force or args.png or args.mipmaps is not None:
+                raise ValueError("--export-txt accepts scaling options and --overwrite; omit rendering options")
+        elif args.canvas_width is not None or args.canvas_height is not None or args.auto_scale is not None:
+            raise ValueError("scaling command-line options require --export-txt")
         if args.list_fonts:
             for family, style, path, index in sorted(system_fonts()):
                 print(f"{family} | {style} | {path} | face {index}")
             return 0
         if args.png and args.mipmaps is not None:
             raise ValueError("--mipmaps applies to DDS; --png writes only the base level")
+        updates = [] if args.export_txt else None
+        canvas_size = (args.canvas_width, args.canvas_height) if args.export_txt else None
         settings, blocks = read_text(
             args.source, extensions=("png", "dds"),
             settings=Settings(canvas_width=1024, canvas_height=128),
+            canvas_size=canvas_size, scale_keys=args.auto_scale, updates=updates,
         )
         if args.font is not None:
             settings.font = args.font
         if args.font_size is not None:
             settings.font_size = args.font_size
         validate(settings, split_canvas=False)
+        if args.export_txt:
+            rewrite_txt(args.source, args.export_txt, updates, overwrite=args.overwrite)
+            return 0
         width, height = settings.canvas_width, settings.canvas_height
         count = (1 if args.png else args.mipmaps if args.mipmaps is not None
                  else max(width, height).bit_length())
