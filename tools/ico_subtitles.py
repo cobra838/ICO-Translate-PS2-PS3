@@ -576,7 +576,7 @@ def rewrite_txt(source: Path, target: Path, updates: list[dict], *, menu: bool =
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", nargs="?", type=Path, default=Path("work/text.txt"))
+    parser.add_argument("source", nargs="?", type=Path)
     parser.add_argument("output", nargs="?", type=Path, help="output folder (default: <text filename>_png beside the text)")
     parser.add_argument("--font", help="override the font setting for this run")
     parser.add_argument("--font-size", type=float, help="override font_size for this run")
@@ -585,6 +585,8 @@ def main() -> None:
     parser.add_argument("--force", action="store_true", help="allow overflowing text; anything outside the canvas is clipped")
     add_export_arguments(parser)
     args = parser.parse_args()
+    if args.source is None and not args.list_fonts:
+        parser.error("the following arguments are required: source")
     try:
         if args.export_txt:
             if args.output is not None or args.font is not None or args.font_size is not None or args.list_fonts or args.force:

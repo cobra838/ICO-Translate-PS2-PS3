@@ -47,7 +47,7 @@ def levels_from_canvas(canvas: Image.Image, count: int, alpha_scale: int = 128) 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", nargs="?", type=Path, default=Path("work_ps3/text_rus.txt"))
+    parser.add_argument("source", nargs="?", type=Path)
     parser.add_argument("output", nargs="?", type=Path, help="output folder (default: <TXT stem>_dds or _png beside TXT)")
     parser.add_argument("--png", action="store_true", help="write base-level PNG previews instead of DDS")
     parser.add_argument("--mipmaps", type=int, help="DDS level count including the base (default: full chain to 1x1)")
@@ -58,6 +58,8 @@ def main() -> int:
     parser.add_argument("--force", action="store_true", help="allow text clipping outside the canvas")
     add_export_arguments(parser)
     args = parser.parse_args()
+    if args.source is None and not args.list_fonts:
+        parser.error("the following arguments are required: source")
     try:
         if args.export_txt:
             if args.output is not None or args.font is not None or args.font_size is not None or args.list_fonts or args.force or args.png or args.mipmaps is not None:
