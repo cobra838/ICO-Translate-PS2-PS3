@@ -12,6 +12,7 @@ DDS: RGBA16_FLOAT with a full BOX-filtered mipmap chain by default.
 --png writes only the base-level RGBA PNG for viewing instead of DDS.
 Colors use #RRGGBBAA: FF is opaque.
 alpha (128): Alpha scale used for generated CTXR data, integer 0..255. Fully opaque pixels use this value; DDS stores it divided by 128. PNG remains a viewing preview: CTXR alpha 128 becomes 255, higher values clip.
+--alpha N: Override alpha from TXT for this run; integer 0..255.
 --overwrite replaces output files; --force allows text clipping.
 --export-txt OUTPUT, --canvas-width, --canvas-height and --auto-scale work as in the PS2 generator.
 """
@@ -51,6 +52,7 @@ def main() -> int:
     parser.add_argument("output", nargs="?", type=Path, help="output folder (default: <TXT stem>_dds or _png beside TXT)")
     parser.add_argument("--png", action="store_true", help="write base-level PNG previews instead of DDS")
     parser.add_argument("--mipmaps", type=int, help="DDS level count including the base (default: full chain to 1x1)")
+    parser.add_argument("--alpha", type=int, metavar="0..255", help="override alpha from TXT")
     parser.add_argument("--font", help="override font name or file path")
     parser.add_argument("--font-size", type=float, help="override font_size")
     parser.add_argument("--list-fonts", action="store_true", help="list installed fonts")
@@ -62,7 +64,7 @@ def main() -> int:
         parser.error("the following arguments are required: source")
     try:
         if args.export_txt:
-            if args.output is not None or args.font is not None or args.font_size is not None or args.list_fonts or args.force or args.png or args.mipmaps is not None:
+            if args.output is not None or args.font is not None or args.font_size is not None or args.alpha is not None or args.list_fonts or args.force or args.png or args.mipmaps is not None:
                 raise ValueError("--export-txt accepts scaling options and --overwrite; omit rendering options")
         elif args.canvas_width is not None or args.canvas_height is not None or args.auto_scale is not None:
             raise ValueError("scaling command-line options require --export-txt")
@@ -83,6 +85,8 @@ def main() -> int:
             settings.font = args.font
         if args.font_size is not None:
             settings.font_size = args.font_size
+        if args.alpha is not None:
+            settings.alpha = args.alpha
         validate(settings, split_canvas=False)
         if args.export_txt:
             rewrite_txt(args.source, args.export_txt, updates, overwrite=args.overwrite)

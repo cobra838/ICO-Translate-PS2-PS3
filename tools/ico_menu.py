@@ -5,6 +5,7 @@ texture (required): Output name, e.g. menu_PAL_01.tm2 or menu_PAL_01.png. Only a
 canvas_width (512), canvas_height (256): Output dimensions in pixels.
 colors (16): Indexed PNG palette size, 16 or 256. Quantization applies to the newly rendered sheet.
 alpha (128): Output PNG alpha for fully opaque pixels, integer 0..255. 128 keeps PS2 alpha; 255 uses ordinary PNG alpha. Applies to the whole sheet, including shapes, outline and glow. Color AA still specifies opacity 0..255.
+--alpha N: Override alpha from TXT for this run; integer 0..255.
 
 Each [block] requires rect = X, Y, W, H.
 Text blocks use text = followed by their text.
@@ -466,19 +467,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("source", type=Path, help="UTF-8 menu TXT")
     parser.add_argument("output", nargs="?", type=Path, help="output folder (default: <TXT stem>_png beside the TXT)")
+    parser.add_argument("--alpha", type=int, metavar="0..255", help="override alpha from TXT")
     parser.add_argument("--overwrite", action="store_true", help="replace the output PNG")
     parser.add_argument("--force", action="store_true", help="allow text clipping to each rect")
     add_export_arguments(parser, {"rect", "points", "repeat_step", "stroke_width"})
     args = parser.parse_args()
     try:
         if args.export_txt:
-            if args.output is not None or args.force:
+            if args.output is not None or args.force or args.alpha is not None:
                 raise ValueError("--export-txt accepts scaling options and --overwrite; omit rendering options")
         elif args.canvas_width is not None or args.canvas_height is not None or args.auto_scale is not None:
             raise ValueError("scaling command-line options require --export-txt")
         updates = [] if args.export_txt else None
         canvas_size = (args.canvas_width, args.canvas_height) if args.export_txt else None
         menu = read_text(args.source, canvas_size=canvas_size, scale_keys=args.auto_scale, updates=updates)
+        if args.alpha is not None:
+            if not 0 <= args.alpha <= 255:
+                raise ValueError("alpha must be between 0 and 255")
+            menu.alpha = args.alpha
         if args.export_txt:
             rewrite_txt(args.source, args.export_txt, updates, menu=True, overwrite=args.overwrite)
             return

@@ -1,7 +1,7 @@
 ﻿"""Unpack and pack indexed TIM2 textures as PNG, mipmap PNGs, and .user.bin.
 RGB/RGBA PNGs are packed through srgb_to_tm2 as single-level 32-bit TIM2.
 Nonstandard headers and multiple pictures use a neighboring JSON.
-Alpha bytes are stored unchanged in PNG and copied unchanged back to TIM2.
+Alpha export: raw preserves bytes (default); png doubles 0-127, maps 128 to 255, and rejects values above 128.
 
 By default, each mipmap is a separate name_mipN.png file. Optional JSON mode
 regenerates mipmaps and need not reproduce the original bytes.
@@ -638,8 +638,23 @@ def pack_png(path: Path, forced_bpp: int | None = None,
     return pack_levels(images, bpp, read_user_space(path))
 
 
-def unpack_file(source: Path, output: Path, mode: str = "files") -> None:
+def unpack_file(source: Path, output: Path, mode: str = "files", alpha: str = "raw") -> None:
     document, pictures = unpack_layout(source.read_bytes())
+    if alpha not in ("raw", "png"):
+        raise ValueError(f"unknown alpha mode: {alpha}")
+    if alpha == "png":
+        for images, _, _ in pictures:
+            for image in images if mode == "files" else images[:1]:
+                values = image.getchannel("A").tobytes() if image.mode == "RGBA" else image.info.get("transparency")
+                if values is None:
+                    continue
+                if any(a > 128 for a in values):
+                    raise ValueError(f"--alpha png requires TIM2 alpha <= 128: {source}")
+                converted = bytes(255 if a == 128 else a * 2 for a in values)
+                if image.mode == "RGBA":
+                    image.putalpha(Image.frombytes("L", image.size, converted))
+                else:
+                    image.info["transparency"] = converted
     for path in layout_paths(output, document, pictures, mode):
         if path.exists():
             raise FileExistsError(f"output already exists: {path}")
@@ -707,7 +722,7 @@ def png_inputs(folder: Path) -> list[tuple[str, Path]]:
     return files
 
 
-def unpack_dir(source: Path, output: Path, mode: str = "files") -> None:
+def unpack_dir(source: Path, output: Path, mode: str = "files", alpha: str = "raw") -> None:
     if output.exists():
         raise FileExistsError(f"output folder already exists: {output}")
     files = sorted(p for p in source.iterdir()
@@ -724,10 +739,10 @@ def unpack_dir(source: Path, output: Path, mode: str = "files") -> None:
             targets.add(name)
     output.mkdir(parents=True)
     for path in files:
-        unpack_file(path, output / (path.stem + ".png"), mode)
+        unpack_file(path, output / (path.stem + ".png"), mode, alpha)
     print(f"Unpacked {len(files)} TM2 files -> {output}")
 
-def unpack_all(source: Path, output: Path, mode: str = "files") -> bool:
+def unpack_all(source: Path, output: Path, mode: str = "files", alpha: str = "raw") -> bool:
     """Unpack every TM2 below source, preserving its relative directory path."""
     if not source.is_dir():
         raise ValueError(f"source folder does not exist: {source}")
@@ -741,7 +756,7 @@ def unpack_all(source: Path, output: Path, mode: str = "files") -> bool:
     for path in files:
         target = output / path.relative_to(source).with_suffix(".png")
         try:
-            unpack_file(path, target, mode)
+            unpack_file(path, target, mode, alpha)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             rejected += 1
             print(f"REJECTED {path}: {exc}")
@@ -816,6 +831,8 @@ def main() -> None:
         command.add_argument("source", type=Path)
         command.add_argument("output", type=Path)
         command.add_argument("--mipmaps", choices=("files", "json"), default="files", help="separate mip PNG files (default), or regenerate from JSON")
+        if action in ("unpack", "unpack-dir", "unpack-all"):
+            command.add_argument("--alpha", choices=("raw", "png"), default="raw", help="raw: unchanged alpha (default); png: double 0-127, map 128 to 255, reject values above 128")
         if action in ("pack", "pack-dir", "verify"):
             command.add_argument("--bpp", type=int, choices=(4, 8), help="force 4/8-bit TIM2 if the editor changed PNG bit depth")
     args = parser.parse_args()
@@ -824,13 +841,13 @@ def main() -> None:
             if not verify_all(args.source):
                 parser.exit(1)
         elif args.action == "unpack":
-            unpack_file(args.source, args.output, args.mipmaps)
+            unpack_file(args.source, args.output, args.mipmaps, args.alpha)
         elif args.action == "pack":
             pack_file(args.source, args.output, args.bpp, args.mipmaps)
         elif args.action == "unpack-dir":
-            unpack_dir(args.source, args.output, args.mipmaps)
+            unpack_dir(args.source, args.output, args.mipmaps, args.alpha)
         elif args.action == "unpack-all":
-            if not unpack_all(args.source, args.output, args.mipmaps):
+            if not unpack_all(args.source, args.output, args.mipmaps, args.alpha):
                 parser.exit(1)
         elif args.action == "pack-dir":
             pack_dir(args.source, args.output, args.bpp, args.mipmaps)

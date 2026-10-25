@@ -17,6 +17,7 @@ italic (false): Request an italic face; synthesize slant if the face lacks it.
 background (#00000000): Canvas background color.
 color (#FFFFFFFF): Text fill color.
 alpha (128): Output PNG alpha for fully opaque pixels, integer 0..255. 128 keeps PS2 alpha; 255 uses ordinary PNG alpha. Applies to the whole image, including background, outline and glow. Color AA still specifies opacity 0..255.
+--alpha N: Override alpha from TXT for this run; integer 0..255.
 
 align (center): Horizontal alignment: left, center, right.
 vertical_align (center): Align text with its outline: top, center, bottom. Glow does not affect placement.
@@ -578,6 +579,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", nargs="?", type=Path)
     parser.add_argument("output", nargs="?", type=Path, help="output folder (default: <text filename>_png beside the text)")
+    parser.add_argument("--alpha", type=int, metavar="0..255", help="override alpha from TXT")
     parser.add_argument("--font", help="override the font setting for this run")
     parser.add_argument("--font-size", type=float, help="override font_size for this run")
     parser.add_argument("--list-fonts", action="store_true", help="list installed font names")
@@ -589,7 +591,7 @@ def main() -> None:
         parser.error("the following arguments are required: source")
     try:
         if args.export_txt:
-            if args.output is not None or args.font is not None or args.font_size is not None or args.list_fonts or args.force:
+            if args.output is not None or args.font is not None or args.font_size is not None or args.alpha is not None or args.list_fonts or args.force:
                 raise ValueError("--export-txt accepts scaling options and --overwrite; omit rendering options")
         elif args.canvas_width is not None or args.canvas_height is not None or args.auto_scale is not None:
             raise ValueError("scaling command-line options require --export-txt")
@@ -604,6 +606,8 @@ def main() -> None:
             settings.font = args.font
         if args.font_size is not None:
             settings.font_size = args.font_size
+        if args.alpha is not None:
+            settings.alpha = args.alpha
         validate(settings)
         if args.export_txt:
             rewrite_txt(args.source, args.export_txt, updates, overwrite=args.overwrite)
