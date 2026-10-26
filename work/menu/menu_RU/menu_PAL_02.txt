@@ -2,6 +2,7 @@ texture = menu_PAL_02.tm2
 canvas_width = 512
 canvas_height = 256
 alpha = 128
+color_mode = indexed
 colors = 16
 
 font = Arial

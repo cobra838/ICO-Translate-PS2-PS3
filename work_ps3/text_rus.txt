@@ -1,6 +1,7 @@
 canvas_width = 1024
 canvas_height = 128
 alpha = 128
+color_mode = rgba
 debug_bounds = false
 
 font = ../work/font/BalsamiqSans-Bold.ttf

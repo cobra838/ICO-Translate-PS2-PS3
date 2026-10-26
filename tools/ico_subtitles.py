@@ -14,6 +14,7 @@ font_scale_x (100): Horizontal text scale in percent.
 bold (false): Request a bold face; synthesize bold if the selected face lacks it.
 italic (false): Request an italic face; synthesize slant if the face lacks it.
 
+color_mode (indexed): indexed uses a 256-color palette; rgba saves pixels without a palette.
 background (#00000000): Canvas background color.
 color (#FFFFFFFF): Text fill color.
 alpha (128): Output PNG alpha for fully opaque pixels, integer 0..255. 128 keeps PS2 alpha; 255 uses ordinary PNG alpha. Applies to the whole image, including background, outline and glow. Color AA still specifies opacity 0..255.
@@ -71,6 +72,7 @@ class Settings:
     bold: bool = False
     italic: bool = False
     alpha: int = 128
+    color_mode: str = "indexed"
     background: str = "#00000000"
     color: str = "#FFFFFFFF"
     align: str = "center"
@@ -151,6 +153,7 @@ def validate(settings: Settings, *, split_canvas: bool = True) -> None:
         ("align", ("left", "center", "right")),
         ("vertical_align", ("top", "center", "bottom")),
         ("overflow", ("error", "shrink")),
+        ("color_mode", ("indexed", "rgba")),
     ):
         if getattr(settings, key) not in choices:
             raise ValueError(f"{key} must be one of {', '.join(choices)}")
@@ -342,7 +345,7 @@ def glyph_mask(text: str, font: ImageFont.FreeTypeFont, settings: Settings, synt
     image = image.crop(box) if box else Image.new("L", (1, max(1, math.ceil(font.size))))
     if settings.font_scale_x != 100:
         scaled_width = max(1, round(image.width * settings.font_scale_x / 100))
-        image = image.resize((scaled_width, image.height), Image.Resampling.LANCZOS)
+        image = image.resize((scaled_width, image.height), Image.Resampling.BILINEAR)
     return image
 
 
@@ -413,6 +416,15 @@ def text_layer(text: str, font: ImageFont.FreeTypeFont, settings: Settings, bold
     ink_box = (min(b[0] for b in ink_boxes), min(b[1] for b in ink_boxes),
                max(b[2] for b in ink_boxes), max(b[3] for b in ink_boxes)) if ink_boxes else None
     return result, (pad, pad, pad + body_width, pad + body_height), ink_box
+
+
+def rgba_png(image: Image.Image, alpha_max: int = 128) -> Image.Image:
+    image = image.copy()
+    image.putalpha(image.getchannel("A").point([
+        (128 if a == 255 else a // 2) if alpha_max == 128 else a * alpha_max // 255
+        for a in range(256)
+    ]))
+    return image
 
 
 def indexed_png(image: Image.Image, alpha_max: int = 128) -> Image.Image:
@@ -488,6 +500,8 @@ def render(text: str, settings: Settings, font_spec, *, force: bool = False, fil
     packed.paste(canvas.crop((0, 0, half_width, canvas_height)), (0, 0))
     packed.paste(canvas.crop((half_width, 0, canvas_width, canvas_height)),
                  (0, canvas_height))
+    if settings.color_mode == "rgba":
+        return rgba_png(packed, settings.alpha), size
     return indexed_png(packed, settings.alpha), size
 
 

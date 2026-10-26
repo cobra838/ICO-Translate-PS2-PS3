@@ -3,7 +3,8 @@
 Global settings before the first [block]:
 texture (required): Output name, e.g. menu_PAL_01.tm2 or menu_PAL_01.png. Only a name; no source image or TM2 is opened.
 canvas_width (512), canvas_height (256): Output dimensions in pixels.
-colors (16): Indexed PNG palette size, 16 or 256. Quantization applies to the newly rendered sheet.
+color_mode (indexed): indexed uses a palette; rgba saves pixels without a palette.
+colors (16): Palette size, 16 or 256; ignored when color_mode = rgba.
 alpha (128): Output PNG alpha for fully opaque pixels, integer 0..255. 128 keeps PS2 alpha; 255 uses ordinary PNG alpha. Applies to the whole sheet, including shapes, outline and glow. Color AA still specifies opacity 0..255.
 --alpha N: Override alpha from TXT for this run; integer 0..255.
 
@@ -61,13 +62,13 @@ import sys
 
 from ico_subtitles import (
     Settings, Image, ImageDraw, ImageFont, aligned, output_name, resolve_font,
-    rgba, text_layer, scale_parameters, scale_style, SCALE_STYLE_KEYS, add_export_arguments, rewrite_txt,
+    rgba, rgba_png, text_layer, scale_parameters, scale_style, SCALE_STYLE_KEYS, add_export_arguments, rewrite_txt,
 )
 
 STYLE_KEYS = {field.name for field in fields(Settings)} - {
-    "canvas_width", "canvas_height", "background", "alpha",
+    "canvas_width", "canvas_height", "background", "alpha", "color_mode",
 }
-SHEET_KEYS = {"texture", "canvas_width", "canvas_height", "colors", "alpha"}
+SHEET_KEYS = {"texture", "canvas_width", "canvas_height", "colors", "alpha", "color_mode"}
 
 
 @dataclass
@@ -88,9 +89,10 @@ class Menu:
     filename: str
     width: int
     height: int
-    colors: int
+    colors: int | None
     blocks: list[Block]
     alpha: int = 128
+    color_mode: str = "indexed"
 
 
 def value_for(key: str, value: str, settings: Settings):
@@ -129,7 +131,7 @@ def validate_style(s: Settings) -> None:
 
 def read_text(path: Path, *, contents: str | None = None, canvas_size=None, scale_keys: str | None = None, updates: list | None = None) -> Menu:
     defaults = Settings(font_size=15.0, margin_x=0, margin_y=0)
-    sheet = {"texture": "", "canvas_width": 512, "canvas_height": 256, "colors": 16, "alpha": 128}
+    sheet = {"texture": "", "canvas_width": 512, "canvas_height": 256, "colors": 16, "alpha": 128, "color_mode": "indexed"}
     assigned = set()
     names = set()
     raw_blocks = []
@@ -200,7 +202,7 @@ def read_text(path: Path, *, contents: str | None = None, canvas_size=None, scal
                 settings = defaults if current is None else current["settings"]
                 setattr(settings, key, value_for(key, value, settings))
             elif key in SHEET_KEYS and current is None:
-                if key == "texture":
+                if key in ("texture", "color_mode", "colors"):
                     sheet[key] = value.strip("\"'")
                 else:
                     sheet[key] = int(value)
@@ -219,8 +221,14 @@ def read_text(path: Path, *, contents: str | None = None, canvas_size=None, scal
         width, height = canvas_size
     if width < 1 or height < 1:
         raise ValueError("canvas_width and canvas_height must be positive")
-    if sheet["colors"] not in (16, 256):
-        raise ValueError("colors must be 16 or 256")
+    if sheet["color_mode"] not in ("indexed", "rgba"):
+        raise ValueError("color_mode must be indexed or rgba")
+    if sheet["color_mode"] == "indexed":
+        sheet["colors"] = int(sheet["colors"])
+        if sheet["colors"] not in (16, 256):
+            raise ValueError("colors must be 16 or 256")
+    else:
+        sheet["colors"] = None
     if not 0 <= sheet["alpha"] <= 255:
         raise ValueError("alpha must be between 0 and 255")
     if not raw_blocks:
@@ -290,7 +298,7 @@ def read_text(path: Path, *, contents: str | None = None, canvas_size=None, scal
                             raw["shape"], raw["points"], raw["stroke_width"],
                             raw["repeat"], raw["repeat_step"]))
     return Menu(Path(sheet["texture"]).with_suffix(".png").name,
-                width, height, sheet["colors"], blocks, sheet["alpha"])
+                width, height, sheet["colors"], blocks, sheet["alpha"], sheet["color_mode"])
 
 
 def render_block(block: Block, font_spec, force: bool) -> tuple[Image.Image, float]:
@@ -460,6 +468,8 @@ def render_menu(menu: Menu, base: Path, force: bool = False) -> Image.Image:
         else:
             canvas.alpha_composite(tile, block.rect[:2])
             print(f"[{block.name}]: rect={block.rect}, font_size={size:g}")
+    if menu.color_mode == "rgba":
+        return rgba_png(canvas, menu.alpha)
     return indexed_png(canvas, menu.colors, fixed_colors, menu.alpha)
 
 
@@ -495,8 +505,9 @@ def main() -> None:
         image = render_menu(menu, args.source.parent, args.force)
         folder.mkdir(parents=True, exist_ok=True)
         with target.open("wb" if args.overwrite else "xb") as stream:
-            image.save(stream, format="PNG", bits=4 if menu.colors == 16 else 8)
-        print(f"Created {target} ({menu.width}x{menu.height}, {menu.colors} colors)")
+            image.save(stream, format="PNG", **({"bits": 4 if menu.colors == 16 else 8} if image.mode == "P" else {}))
+        mode = "RGBA" if menu.color_mode == "rgba" else f"{menu.colors} colors"
+        print(f"Created {target} ({menu.width}x{menu.height}, {mode})")
     except (OSError, ValueError) as exc:
         parser.exit(1, f"Error: {exc}\n")
 

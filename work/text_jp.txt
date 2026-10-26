@@ -1,6 +1,7 @@
 canvas_width = 512
 canvas_height = 48
 alpha = 128
+color_mode = indexed
 
 font = ../font/BalsamiqSans-Bold.ttf
 font_size = 17
