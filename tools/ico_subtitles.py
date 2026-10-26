@@ -345,7 +345,11 @@ def glyph_mask(text: str, font: ImageFont.FreeTypeFont, settings: Settings, synt
     image = image.crop(box) if box else Image.new("L", (1, max(1, math.ceil(font.size))))
     if settings.font_scale_x != 100:
         scaled_width = max(1, round(image.width * settings.font_scale_x / 100))
-        image = image.resize((scaled_width, image.height), Image.Resampling.BILINEAR)
+        # Rasterize larger before changing proportions to avoid stretching antialiased edges.
+        large_font = font.font_variant(size=font.size * 4)
+        large_settings = replace(settings, font_scale_x=100, letter_spacing=settings.letter_spacing * 4)
+        large_mask = glyph_mask(text, large_font, large_settings, synthetic_bold, synthetic_italic)
+        image = large_mask.resize((scaled_width, image.height), Image.Resampling.BOX)
     return image
 
 
