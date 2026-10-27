@@ -1,6 +1,7 @@
 texture = menu_PAL_02.png
 canvas_width = 1024
 canvas_height = 512
+mipmaps = 11
 alpha = 255
 color_mode = rgba
 

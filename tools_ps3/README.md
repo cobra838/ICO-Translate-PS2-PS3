@@ -98,3 +98,18 @@ python tools_ps3\ico_subtitles.py "work_ps3\text_rus.txt" "work_ps3\text_rus_png
 - `--font-size`: override TXT settings.
 - `--list-fonts`: list installed fonts.
 - Other TXT settings work as in the PS2 subtitle generator.
+
+## Menu from TXT
+
+```cmd
+python tools_ps3\ico_menu.py "work_ps3\menu\menu_RU\menu_PAL_01.txt"
+python tools_ps3\ico_menu.py "work_ps3\menu\menu_RU\s3d_alert_uk.txt" --mipmaps 1
+python tools_ps3\ico_menu.py "work_ps3\menu\menu_RU\menu_PAL_01.txt" --png --overwrite
+python tools_ps3\ico_ctxr.py pack-dir "work_ps3\menu\menu_RU" "work_ps3\menu\ctxr_RU"
+```
+
+- Same TXT settings and rendering as `tools/ico_menu.py`; outputs go beside TXT, or into the optional output folder.
+- DDS uses RGBA16_FLOAT with a full BOX-filtered mipmap chain. `mipmaps = N` in TXT selects the level count, including the base; `--mipmaps N` overrides it. Without either, a full chain is generated.
+- Original menu_PAL_01/02/03 and scei use 11 levels; menu_PAL_04 uses 10; s3d_alert_uk uses 1.
+- `--png`: base PNG. `--alpha N`: override TXT alpha. PNG alpha 255 becomes DDS alpha 1.0 and CTXR alpha 128.
+- `--overwrite`: replace output. `--force`: allow text clipping.

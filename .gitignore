@@ -21,3 +21,5 @@ all_df_jim/
 data_jim/
 tm2_png_*/
 *.png
+*.ctxr
+*.dds
