@@ -1,8 +1,8 @@
 """Generate ICO PS3 subtitle DDS Float textures from UTF-8 TXT.
 
 Settings: same font, color, alignment, margins and effects as tools/ico_subtitles.py.
-canvas_width/canvas_height set the complete texture size (powers of two).
-The canvas is not split. scale_width, scale_height and auto_scale work as in tools/ico_subtitles.
+canvas_width/canvas_height set the complete texture size (any positive integers).
+The canvas is not split.
 Blocks accept [000.png] or [000.dds], optionally followed by a comment.
 The output extension is selected by the command, not the block header.
 Font paths are relative to the TXT file.
@@ -32,7 +32,9 @@ import numpy as np
 
 
 def levels_from_canvas(canvas: Image.Image, count: int, alpha_scale: int = 128) -> list[np.ndarray]:
-    dimensions = ico_ctxr.dimensions(canvas.width, canvas.height, count)
+    if not 1 <= count <= max(canvas.width, canvas.height).bit_length():
+        raise ValueError(f"invalid level count {count} for {canvas.width}x{canvas.height}")
+    dimensions = [(max(1, canvas.width >> i), max(1, canvas.height >> i)) for i in range(count)]
     levels = []
     current = canvas
     for width, height in dimensions:
@@ -87,14 +89,15 @@ def main() -> int:
             settings.font_size = args.font_size
         if args.alpha is not None:
             settings.alpha = args.alpha
-        validate(settings, split_canvas=False)
+        validate(settings)
         if args.export_txt:
             rewrite_txt(args.source, args.export_txt, updates, overwrite=args.overwrite)
             return 0
         width, height = settings.canvas_width, settings.canvas_height
         count = (1 if args.png else args.mipmaps if args.mipmaps is not None
                  else max(width, height).bit_length())
-        ico_ctxr.dimensions(width, height, count)
+        if not 1 <= count <= max(width, height).bit_length():
+            raise ValueError(f"invalid level count {count} for {width}x{height}")
         suffix = ".png" if args.png else ".dds"
         output = args.output or args.source.with_name(args.source.stem + ("_png" if args.png else "_dds"))
         if output.exists() and not output.is_dir():

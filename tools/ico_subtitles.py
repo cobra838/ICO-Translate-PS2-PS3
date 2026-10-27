@@ -4,8 +4,8 @@ Manifest: key=value settings before the first [filename.png] block.
 Defaults are shown in parentheses. Dimensions and effects use canvas pixels;
 (AA: 00 = transparent, FF = opaque). Booleans accept true or false.
 
-canvas_width (512): Whole text canvas width before splitting; positive and even.
-canvas_height (48): Whole text canvas height; positive and divisible by 3.
+canvas_width (512): Whole text canvas width before splitting; any positive integer.
+canvas_height (48): Whole text canvas height; any positive integer.
 debug_bounds (false): Paint the outermost valid canvas pixels opaque red (x=0, x=width-1, y=0, y=height-1). The game displays these pixels too: text may occupy them, and the border overwrites it. The clipping boundary is just OUTSIDE this 1-pixel border. No pixels are added and the image size stays unchanged. Included in the output PNG for out-game testing; does not affect text placement.
 
 font (Arial): Installed font name or .ttf/.otf/.ttc path relative to the text file. A family name selects the closest bold/italic match, preferring ordinary styles over variants such as Narrow when bold/italic matches are equal. To request a variant, use its full installed name, e.g. font = Arial Narrow. An exact family + style name takes priority over the bold/italic preference. extra_style stores additional style words internally; it is not a manifest option. A font file path bypasses system font selection.
@@ -36,7 +36,8 @@ wrap (false): Wrap at spaces to fit the width; explicit line breaks are retained
 overflow (error): error rejects visible text/outline outside the canvas after placement; shrink reduces font_size until it fits or reaches min_font_size.
 min_font_size (1): Smallest font size allowed by overflow=shrink; may be fractional. Shrink tries 1-pixel decrements and then this exact minimum.
 
-Output PNG size: canvas_width/2 by canvas_height*8/3.
+Output PNG size: ceil(canvas_width/2) by ceil(canvas_height*8/3).
+An odd canvas width leaves one transparent padding column in the lower half.
 Text after [filename.png] on the same line is an ignored comment.
 --export-txt OUTPUT writes scaled settings without rendering.
 --canvas-width/--canvas-height use the input canvas as reference
@@ -128,15 +129,10 @@ def rgba(value: str) -> tuple[int, int, int, int]:
     return tuple(int(value[i:i + 2], 16) for i in (1, 3, 5, 7))
 
 
-def validate(settings: Settings, *, split_canvas: bool = True) -> None:
+def validate(settings: Settings) -> None:
     width, height = settings.canvas_width, settings.canvas_height
     if width < 1 or height < 1:
         raise ValueError("canvas dimensions must be positive")
-    if split_canvas and (width < 2 or width % 2):
-        raise ValueError("canvas_width must be a positive even integer")
-    if split_canvas and (height < 3 or height % 3):
-        raise ValueError("canvas_height must be a positive multiple of 3 "
-                         "(for example 48, 96, 192, 384)")
     if not math.isfinite(settings.font_scale_x) or settings.font_scale_x <= 0:
         raise ValueError("font_scale_x must be a finite positive percentage")
     limits = {
@@ -499,8 +495,8 @@ def render_canvas(text: str, settings: Settings, font_spec, *, force: bool = Fal
 def render(text: str, settings: Settings, font_spec, *, force: bool = False, filename: str | None = None) -> tuple[Image.Image, float]:
     canvas, size = render_canvas(text, settings, font_spec, force=force, filename=filename)
     canvas_width, canvas_height = canvas.size
-    half_width = canvas_width // 2
-    packed = Image.new("RGBA", (half_width, canvas_height * 8 // 3))
+    half_width = (canvas_width + 1) // 2
+    packed = Image.new("RGBA", (half_width, (canvas_height * 8 + 2) // 3))
     packed.paste(canvas.crop((0, 0, half_width, canvas_height)), (0, 0))
     packed.paste(canvas.crop((half_width, 0, canvas_width, canvas_height)),
                  (0, canvas_height))
@@ -630,7 +626,7 @@ def main() -> None:
         if args.export_txt:
             rewrite_txt(args.source, args.export_txt, updates, overwrite=args.overwrite)
             return
-        print(f"Canvas: {settings.canvas_width}x{settings.canvas_height}; PNG: {settings.canvas_width // 2}x{settings.canvas_height * 8 // 3}")
+        print(f"Canvas: {settings.canvas_width}x{settings.canvas_height}; PNG: {(settings.canvas_width + 1) // 2}x{(settings.canvas_height * 8 + 2) // 3}")
         output = args.output or args.source.with_name(args.source.stem + "_png")
         if output.exists() and not output.is_dir():
             raise ValueError(f"output is not a folder: {output}")

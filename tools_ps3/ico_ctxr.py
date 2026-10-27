@@ -227,7 +227,7 @@ def decode_dds(data: bytes, *, ctxr_format: int | None = None) -> list[np.ndarra
     if ctxr_format not in (0x85, 0x9E, 0xBE):
         raise ValueError(f"unsupported output CTXR format 0x{ctxr_format:02X}")
     opaque = ctxr_format in (0x9E, 0xBE)
-    levels = dimensions(width, height, fields[6] or 1, linear=ctxr_format == 0xBE)
+    levels = dimensions(width, height, fields[6] or 1, linear=True)
     if fields[1] & 8 and fields[4] != width * 4 * dtype.itemsize:
         raise ValueError("DDS with padded rows is not supported")
     expected_size = sum(w * h * 4 * dtype.itemsize for w, h in levels)

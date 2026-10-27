@@ -1,6 +1,7 @@
 """Generate PS3 menu DDS from the TXT settings used by tools/ico_menu.py.
 
-DDS: RGBA16_FLOAT with BOX-filtered mipmaps, full chain by default.
+DDS: RGBA16_FLOAT with BOX-filtered mipmaps, full chain by default. Non-power-of-two splashscreens require mipmaps = 1 and an opaque canvas;
+they pack as linear D8R8G8B8 CTXR (0xBE).
 mipmaps: TXT level count including the base; omitted means a full chain.
 --mipmaps N: override mipmaps from TXT.
 --png: save the base PNG instead of DDS, beside TXT by default.
@@ -23,15 +24,19 @@ import ico_menu as menu_renderer
 
 
 def encode_menu_dds(canvas: Image.Image, count: int) -> bytes:
-    levels = []
     current = canvas.convert("RGBA")
-    for width, height in ico_ctxr.dimensions(current.width, current.height, count):
+    linear = bool(current.width & (current.width - 1) or current.height & (current.height - 1))
+    if linear and (count != 1 or current.getchannel("A").getextrema() != (255, 255)):
+        raise ValueError("non-power-of-two splashscreens require mipmaps = 1 and a fully opaque canvas")
+    levels = ico_ctxr.Texture(ctxr_format=0xBE if linear else 0x85)
+    for width, height in ico_ctxr.dimensions(current.width, current.height, count, linear=linear):
         if current.size != (width, height):
             current = current.resize((width, height), Image.Resampling.BOX)
         rgba = np.array(current, dtype=np.uint8)
-        # Rendered PNG opacity -> native CTXR alpha; RGB stays unchanged.
-        alpha = rgba[:, :, 3].astype(np.uint16)
-        rgba[:, :, 3] = ((alpha * 128 + 127) // 255).astype(np.uint8)
+        if not linear:
+            # Rendered PNG opacity -> native CTXR alpha; RGB stays unchanged.
+            alpha = rgba[:, :, 3].astype(np.uint16)
+            rgba[:, :, 3] = ((alpha * 128 + 127) // 255).astype(np.uint8)
         levels.append(rgba)
     return ico_ctxr.encode_dds(levels)
 
@@ -72,7 +77,10 @@ def main() -> int:
         if count is None:
             count = max(menu.width, menu.height).bit_length()
         if not args.png:
-            ico_ctxr.dimensions(menu.width, menu.height, count)
+            linear = bool(menu.width & (menu.width - 1) or menu.height & (menu.height - 1))
+            ico_ctxr.dimensions(menu.width, menu.height, count, linear=linear)
+            if linear and count != 1:
+                raise ValueError("non-power-of-two splashscreens require mipmaps = 1")
         folder = args.output or args.source.parent
         target = folder / Path(menu.filename).with_suffix(".png" if args.png else ".dds")
         if target.exists() and (not args.overwrite or not target.is_file()):

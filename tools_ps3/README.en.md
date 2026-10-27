@@ -86,7 +86,7 @@ python tools_ps3\ico_subtitles.py "work_ps3\text_rus.txt" "work_ps3\text_rus_png
 
 - Uses text rendering from `tools/ico_subtitles.py`.
 - `[000.png]` and `[000.dds]` both produce `000.dds` by default, or `000.png` with `--png`.
-- `canvas_width` and `canvas_height` are the complete texture dimensions; both must be powers of two. No splitting or automatic font scaling.
+- `canvas_width` and `canvas_height` are the complete texture dimensions; both accept any positive integers. No splitting or automatic font scaling. Transparent DDS with non-power-of-two dimensions can be generated; packing them into CTXR is not yet supported.
 - DDS includes a full mipmap chain generated with BOX filtering.  
 `--mipmaps N` sets the number of levels including the base.  
 `--mipmaps 1` keeps only the base.
