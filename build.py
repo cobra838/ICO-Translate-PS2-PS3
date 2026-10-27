@@ -79,12 +79,12 @@ def build(args: argparse.Namespace, work: Path) -> Path:
     data = work / "data"
     all_df = work / "all_df"
     text = all_df / "OTHERS1.DF" / "files" / "text"
-    menu_png = (prepare_pngs(args.menu_png, work / "menu_png", args.force)
-                if args.menu_png is not None else None)
+    menu_png = (prepare_pngs(args.menu, work / "menu_png", args.force)
+                if args.menu is not None else None)
     common_png = {}
-    if args.common_png is not None:
+    if args.menu_common is not None:
         for folder in ("Font", "text"):
-            source = args.common_png / folder
+            source = args.menu_common / folder
             if source.is_dir():
                 common_png[folder] = prepare_pngs(source, work / "common_png" / folder, args.force)
 
@@ -150,12 +150,12 @@ def main() -> int:
     parser.add_argument("--language", type=str.upper, choices=("EG", "FR", "GR", "IT", "SP"), default="EG", help="language to replace: EG English (default), FR French, GR German, IT Italian, SP Spanish")
     parser.add_argument("--output", type=Path, default=ROOT / "data_new.df", help="result path; overwrites existing file (default: data_new.df beside this script)")
     parser.add_argument("--force", action="store_true", help="allow text clipping in subtitle and menu TXT generation")
-    parser.add_argument("--menu-png", type=Path, help="menu folder with PNGs and/or menu TXTs; generated PNGs take precedence")
-    parser.add_argument("--common-png", type=Path, help="COMMON folder containing Font and/or text with PNGs and/or menu TXTs")
+    parser.add_argument("--menu", type=Path, help="menu folder with PNGs and/or menu TXTs; generated PNGs take precedence")
+    parser.add_argument("--menu-common", type=Path, help="COMMON folder containing Font and/or text with PNGs and/or menu TXTs")
     args = parser.parse_args()
     work = None
     try:
-        for key in ("data", "text", "output", "menu_png", "common_png"):
+        for key in ("data", "text", "output", "menu", "menu_common"):
             value = getattr(args, key)
             if value is not None:
                 setattr(args, key, value.expanduser().resolve())
@@ -164,12 +164,12 @@ def main() -> int:
                 raise FileNotFoundError(f"Input file not found: {path}")
         if args.output.is_dir():
             raise IsADirectoryError(f"Output must be a file: {args.output}")
-        for path in (args.menu_png, args.common_png):
+        for path in (args.menu, args.menu_common):
             if path is not None and not path.is_dir():
                 raise NotADirectoryError(f"PNG/TXT folder not found: {path}")
-        if args.common_png is not None:
-            if not any((args.common_png / folder).is_dir() for folder in ("Font", "text")):
-                raise NotADirectoryError(f"COMMON folder must contain Font and/or text: {args.common_png}")
+        if args.menu_common is not None:
+            if not any((args.menu_common / folder).is_dir() for folder in ("Font", "text")):
+                raise NotADirectoryError(f"COMMON folder must contain Font and/or text: {args.menu_common}")
         for name in ("ico_archive_df.py", "ico_nested_df.py", "ico_jim.py", "ico_subtitles.py", "ico_menu.py", "ico_tm2.py", "ico_menu_sync.py"):
             if not (ROOT / "tools" / name).is_file():
                 raise FileNotFoundError(f"Tool not found: {ROOT / 'tools' / name}")
