@@ -1,0 +1,165 @@
+texture = scei.png
+canvas_width = 1024
+canvas_height = 512
+alpha = 255
+color_mode = rgba
+
+font = Arial
+font_size = 30
+font_scale_x = 100
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 0
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+wrap = false
+overflow = error
+min_font_size = 1
+debug_bounds = false
+
+[publisher_background]
+rect = 0, 0, 1024, 60
+shape = rectangle
+color = #010101FE
+
+[publisher_background_edge]
+rect = 0, 60, 1024, 2
+shape = rectangle
+color = #0000000E
+
+[display_50hz_frame]
+rect = 0, 330, 512, 170
+shape = polyline
+color = #FFFFFFFC
+points = 29,27; 298,27; 339,4; 339,27; 481,27; 487.22,27.48; 493,28.88; 497.98,31.1; 501.78,34; 504.18,37.38; 505,41; 505,152; 504.18,155.62; 501.78,159; 497.98,161.9; 493,164.12; 487.22,165.52; 481,166; 29,166; 22.78,165.52; 17,164.12; 12.02,161.9; 8.22,159; 5.82,155.62; 5,152; 5,41; 5.82,37.38; 8.22,34; 12.02,31.1; 17,28.88; 22.78,27.48; 29,27
+stroke_width = 3
+
+[display_60hz_frame]
+rect = 512, 330, 512, 170
+shape = polyline
+color = #FFFFFFFC
+points = 483,27; 214,27; 173,4; 173,27; 31,27; 24.78,27.48; 19,28.88; 14.02,31.1; 10.22,34; 7.82,37.38; 7,41; 7,152; 7.82,155.62; 10.22,159; 14.02,161.9; 19,164.12; 24.78,165.52; 31,166; 483,166; 489.22,165.52; 495,164.12; 499.98,161.9; 503.78,159; 506.18,155.62; 507,152; 507,41; 506.18,37.38; 503.78,34; 499.98,31.1; 495,28.88; 489.22,27.48; 483,27
+stroke_width = 3
+
+[publisher]
+rect = 0, 0, 1024, 58
+font_size = 22.7
+font_scale_x = 234.01
+bold = true
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 2
+line_spacing = 14
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+font = Arial bold
+text =
+Sony Computer Entertainment Europe
+представляет
+
+[no_card]
+rect = 0, 60, 768, 60
+font_size = 31.6
+font_scale_x = 142.67
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 31
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+font = Arial bold
+text =
+Карта памяти (PS2) не вставлена
+
+[no_space_start]
+rect = 0, 120, 768, 150
+font_size = 29.6
+font_scale_x = 152.6
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 2
+line_spacing = 2
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+font = Arial bold
+text =
+На карте памяти (PS2)
+недостаточно свободного места.
+Для сохранения игры
+требуется не менее 360 КБ.
+Начать игру?
+
+[display_50hz]
+rect = 0, 330, 512, 170
+font_size = 29.7
+font_scale_x = 150.57
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 54
+line_spacing = 2
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+font = Arial bold
+text =
+Режим 50 Гц.
+Подходит для всех
+телевизоров PAL.
+
+[display_60hz]
+rect = 512, 330, 512, 170
+font_size = 29.7
+font_scale_x = 151.19
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 40
+line_spacing = 2
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+font = Arial bold
+text =
+Режим 60 Гц.
+Требуется телевизор
+с поддержкой
+сигнала NTSC

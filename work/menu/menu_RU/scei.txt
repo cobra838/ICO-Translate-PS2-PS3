@@ -53,39 +53,46 @@ debug_bounds = false
 
 [publisher]
 rect = 0, 0, 512, 29
-font_size = 13
-font_scale_x = 200
+font_size = 11.85
+font_scale_x = 223.81
+bold = true
+vertical_align = top
+margin_x = -1
+margin_y = 1
+line_spacing = 7
 text =
 Sony Computer Entertainment Europe
 представляет
 
 [no_card]
 rect = 0, 30, 384, 30
-font_size = 13.88
-letter_spacing = -0.06
+font_size = 14.9
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 0
 margin_y = 16
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 154.5
 text =
 Карта памяти (PS2) не вставлена
 
 [no_space_start]
 rect = 0, 60, 384, 75
-font_size = 13.34
+font_size = 13.65
 letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 1
-margin_y = 1
+margin_x = 0
+margin_y = 0
 line_spacing = 2
 outline_width = 0
 glow_radius = 0
+font_scale_x = 160.86
 text =
 На карте памяти (PS2)
 недостаточно свободного места.
@@ -95,6 +102,12 @@ text =
 
 [display_50hz]
 rect = 0, 165, 256, 85
+font_size = 14.65
+font_scale_x = 154.69
+vertical_align = top
+margin_x = 1
+margin_y = 27
+line_spacing = 1
 text =
 Режим 50 Гц.
 Подходит для всех
@@ -103,9 +116,12 @@ text =
 [display_60hz]
 rect = 256, 165, 256, 85
 align = center
-vertical_align = center
-margin_x = 0
-margin_y = 8
+vertical_align = top
+margin_x = 1
+margin_y = 20
+font_size = 14.9
+font_scale_x = 155.12
+line_spacing = 1
 text =
 Режим 60 Гц.
 Требуется телевизор

@@ -476,7 +476,7 @@ def render_menu(menu: Menu, base: Path, force: bool = False) -> Image.Image:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("source", type=Path, help="UTF-8 menu TXT")
-    parser.add_argument("output", nargs="?", type=Path, help="output folder (default: <TXT stem>_png beside the TXT)")
+    parser.add_argument("output", nargs="?", type=Path, help="output folder (default: beside the TXT)")
     parser.add_argument("--alpha", type=int, metavar="0..255", help="override alpha from TXT")
     parser.add_argument("--overwrite", action="store_true", help="replace the output PNG")
     parser.add_argument("--force", action="store_true", help="allow text clipping to each rect")
@@ -498,7 +498,7 @@ def main() -> None:
         if args.export_txt:
             rewrite_txt(args.source, args.export_txt, updates, menu=True, overwrite=args.overwrite)
             return
-        folder = args.output or args.source.with_name(args.source.stem + "_png")
+        folder = args.output or args.source.parent
         target = folder / menu.filename
         if target.exists() and (not args.overwrite or not target.is_file()):
             raise ValueError(f"output already exists: {target}; use --overwrite")

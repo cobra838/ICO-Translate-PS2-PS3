@@ -58,61 +58,65 @@ debug_bounds = false
 
 [select_slot]
 rect = 0, 120, 384, 30
-font_size = 13
-letter_spacing = 0.15
+font_size = 15.35
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
-vertical_align = bottom
+vertical_align = top
 margin_x = 0
-margin_y = 4
-line_spacing = 1
+margin_y = 16
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 135.6
 text =
 Выберите слот карты памяти.
 
 [select_save]
 rect = 0, 150, 384, 15
-font_size = 12.52
+font_size = 15.1
 letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = -1
-margin_y = 2
-line_spacing = 2
+margin_y = 1
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 140.72
 text =
 Выберите файл для сохранения.
 
 [select_load]
 rect = 0, 165, 384, 15
-font_size = 12.65
-letter_spacing = -0.05
+font_size = 15.35
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 0
-margin_y = 2
-line_spacing = 2
+margin_y = 1
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 141.6
 text =
 Выберите файл для загрузки.
 
 [need_360_save]
 rect = 0, 180, 384, 45
-font_size = 15
+font_size = 13
 letter_spacing = 0
 color = #FFFFFFFF
 align = center
-vertical_align = center
-margin_x = 0
-margin_y = 0
+vertical_align = top
+margin_x = 1
+margin_y = 2
 line_spacing = 1
 outline_width = 0
 glow_radius = 0
+font_scale_x = 156.17
 text =
 Для сохранения игры
 требуется не менее 360 КБ.
@@ -120,686 +124,774 @@ text =
 
 [slot_1]
 rect = 0, 225, 300, 15
-font_size = 12
+font_size = 11.65
 color = #000000FF
 align = center
 vertical_align = top
-margin_x = 0
-margin_y = 3
+margin_x = -1
+margin_y = 2
 outline_width = 0
 glow_radius = 0
+font_scale_x = 147.54
+line_spacing = 0
 text =
 Карта памяти: слот 1
 
 [slot_2]
 rect = 0, 240, 300, 15
-font_size = 12
+font_size = 13.4
 color = #000000FF
 align = center
 vertical_align = top
-margin_x = 0
-margin_y = 3
+margin_x = 1
+margin_y = 2
 outline_width = 0
 glow_radius = 0
+font_scale_x = 135.56
+line_spacing = 0
 text =
 Карта памяти: слот 2
 
 [digit_1_id62]
 rect = 390, 0, 20, 15
-font_size = 18.1
+font_size = 18.05
 letter_spacing = 0
 color = #000000FF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = -1
 margin_y = 1
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 157.14
+bold = true
 text =
 1
 
 [digit_2_id63]
 rect = 410, 0, 20, 15
-font_size = 18.1
+font_size = 17.8
 letter_spacing = 0
 color = #000000FF
 align = center
 vertical_align = top
 margin_x = 0
 margin_y = 1
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 180
 text =
 2
 
 [digit_3_id64]
 rect = 430, 0, 20, 15
-font_size = 18.1
+font_size = 19.4
 letter_spacing = 0
 color = #000000FF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = 1
 margin_y = 1
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 180
+bold = true
 text =
 3
 
 [digit_4_id65]
 rect = 450, 0, 20, 15
-font_size = 18.1
+font_size = 17.55
 letter_spacing = 0
 color = #000000FF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = 1
 margin_y = 1
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 190
+bold = true
 text =
 4
 
 [digit_5_id66]
 rect = 470, 0, 20, 15
-font_size = 18.1
+font_size = 19.15
 letter_spacing = 0
 color = #000000FF
 align = center
 vertical_align = top
 margin_x = 0
 margin_y = 1
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 180
 text =
 5
 
 [digit_6_id67]
 rect = 490, 0, 20, 15
-font_size = 18.1
+font_size = 19.15
 letter_spacing = 0
 color = #000000FF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = 1
 margin_y = 1
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 190
 text =
 6
 
 [digit_7_id68]
 rect = 390, 15, 20, 15
-font_size = 18.1
+font_size = 17.8
 letter_spacing = 0
 color = #000000FF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = 1
 margin_y = 1
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 180
+bold = true
 text =
 7
 
 [digit_8_id69]
 rect = 410, 15, 20, 15
-font_size = 18.1
+font_size = 19.15
 letter_spacing = 0
 color = #000000FF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = 1
 margin_y = 1
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 190
+bold = true
 text =
 8
 
 [digit_9_id70]
 rect = 430, 15, 20, 15
-font_size = 18.1
+font_size = 19.4
 letter_spacing = 0
 color = #000000FF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = 1
 margin_y = 1
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 190
+bold = true
 text =
 9
 
 [digit_10_id71]
 rect = 450, 15, 33, 15
-font_size = 18.1
+font_size = 18.65
 letter_spacing = 0
 color = #000000FF
 align = center
 vertical_align = top
 margin_x = 0
 margin_y = 1
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+bold = true
 text =
 10
 
 [digit_10]
 rect = 483, 15, 29, 15
-font_size = 15
-letter_spacing = 0.44
+font_size = 18.05
+letter_spacing = 0
 color = #979797FF
 align = center
 vertical_align = top
-margin_x = 3
-margin_y = 3
-line_spacing = 2
+margin_x = 0
+margin_y = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 147.37
+bold = true
 text =
 10
 
 [digit_1]
 rect = 390, 30, 20, 15
-font_size = 16.73
-letter_spacing = 0.44
+font_size = 18.3
+letter_spacing = 0
 color = #979797FF
 align = center
 vertical_align = top
-margin_x = 0
-margin_y = 3
-line_spacing = 2
+margin_x = -2
+margin_y = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 142.86
+bold = true
 text =
 1
 
 [digit_2]
 rect = 410, 30, 20, 15
-font_size = 16.73
-letter_spacing = 0.44
+font_size = 18.3
+letter_spacing = 0
 color = #979797FF
 align = center
 vertical_align = top
 margin_x = 0
-margin_y = 3
-line_spacing = 2
+margin_y = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 160
+bold = true
 text =
 2
 
 [digit_3]
 rect = 430, 30, 20, 15
-font_size = 16.73
-letter_spacing = 0.44
+font_size = 17.8
+letter_spacing = 0
 color = #979797FF
 align = center
 vertical_align = top
-margin_x = 0
-margin_y = 3
-line_spacing = 2
+margin_x = 1
+margin_y = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 170
+bold = true
 text =
 3
 
 [digit_4]
 rect = 450, 30, 20, 15
-font_size = 16.73
-letter_spacing = 0.44
+font_size = 17.55
+letter_spacing = 0
 color = #979797FF
 align = center
 vertical_align = top
 margin_x = 0
-margin_y = 3
-line_spacing = 2
+margin_y = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 180
+bold = true
 text =
 4
 
 [digit_5]
 rect = 470, 30, 20, 15
-font_size = 16.73
-letter_spacing = 0.44
+font_size = 18.3
+letter_spacing = 0
 color = #979797FF
 align = center
 vertical_align = top
 margin_x = 1
-margin_y = 3
-line_spacing = 2
+margin_y = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 170
+bold = true
 text =
 5
 
 [digit_6]
 rect = 490, 30, 20, 15
-font_size = 16.73
-letter_spacing = 0.44
+font_size = 17.8
+letter_spacing = 0
 color = #979797FF
 align = center
 vertical_align = top
-margin_x = 0
-margin_y = 3
-line_spacing = 2
+margin_x = 1
+margin_y = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 170
+bold = true
 text =
 6
 
 [digit_7]
 rect = 390, 45, 20, 15
-font_size = 16.73
-letter_spacing = 0.44
+font_size = 17.8
+letter_spacing = 0
 color = #979797FF
 align = center
 vertical_align = top
-margin_x = 0
-margin_y = 3
-line_spacing = 2
+margin_x = 1
+margin_y = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 170
+bold = true
 text =
 7
 
 [digit_8]
 rect = 410, 45, 20, 15
-font_size = 16.73
-letter_spacing = 0.44
+font_size = 18.3
+letter_spacing = 0
 color = #979797FF
 align = center
 vertical_align = top
-margin_x = 0
-margin_y = 3
-line_spacing = 2
+margin_x = 1
+margin_y = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 170
+bold = true
 text =
 8
 
 [digit_9]
 rect = 430, 45, 20, 15
-font_size = 16.73
-letter_spacing = 0.44
+font_size = 17.55
+letter_spacing = 0
 color = #979797FF
 align = center
 vertical_align = top
-margin_x = 0
-margin_y = 3
-line_spacing = 2
+margin_x = 1
+margin_y = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 170
+bold = true
 text =
 9
 
 [digit_1_id76]
 rect = 450, 45, 20, 15
-font_size = 17.72
-letter_spacing = -0.205
+font_size = 18.3
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = -2
 margin_y = 2
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 166.67
 text =
 1
 
 [digit_2_id77]
 rect = 470, 45, 20, 15
-font_size = 17.72
-letter_spacing = -0.205
+font_size = 18.3
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 0
 margin_y = 2
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 160
+bold = true
 text =
 2
 
 [digit_3_id78]
 rect = 490, 45, 20, 15
-font_size = 17.72
-letter_spacing = -0.205
+font_size = 18.3
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = 1
 margin_y = 2
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 170
+bold = true
 text =
 3
 
 [digit_4_id79]
 rect = 390, 60, 20, 15
-font_size = 17.72
-letter_spacing = -0.205
+font_size = 18.3
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 0
 margin_y = 2
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 180
 text =
 4
 
 [digit_5_id80]
 rect = 410, 60, 20, 15
-font_size = 17.72
-letter_spacing = -0.205
+font_size = 18.3
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = 1
 margin_y = 2
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 170
+bold = true
 text =
 5
 
 [digit_6_id81]
 rect = 430, 60, 20, 15
-font_size = 17.72
-letter_spacing = -0.205
+font_size = 17.55
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = 1
 margin_y = 2
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 170
+bold = true
 text =
 6
 
 [digit_7_id82]
 rect = 450, 60, 20, 15
-font_size = 17.72
-letter_spacing = -0.205
+font_size = 18.3
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = 1
 margin_y = 2
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 170
+bold = true
 text =
 7
 
 [digit_8_id83]
 rect = 390, 75, 20, 15
-font_size = 17.72
-letter_spacing = -0.205
+font_size = 18.3
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = 1
 margin_y = 2
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 170
+bold = true
 text =
 8
 
 [digit_9_id84]
 rect = 410, 75, 20, 15
-font_size = 17.72
-letter_spacing = -0.205
+font_size = 18.3
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 1
 margin_y = 2
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 170
+bold = true
 text =
 9
 
 [digit_0]
 rect = 430, 75, 20, 15
-font_size = 17.72
-letter_spacing = -0.205
+font_size = 17.55
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = 1
 margin_y = 2
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 170
+bold = true
 text =
 0
 
 [colon]
 rect = 450, 75, 20, 15
-font_size = 17.66
-letter_spacing = -0.62
+font_size = 21.7
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
-margin_y = 4
-line_spacing = 2
+margin_x = 1
+margin_y = 3
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 125
+bold = true
 text =
 :
 
 [val_b]
 rect = 470, 70, 40, 20
-font_size = 17.65
-letter_spacing = -0.34
+font_size = 19.15
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 1
-margin_y = 4
-line_spacing = 2
+margin_y = 3
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 208.33
+bold = true
 text =
 B
 
 [digit_0_id303]
 rect = 390, 90, 40, 20
-font_size = 18.35
-letter_spacing = 0.22
+font_size = 21.25
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
-margin_y = 4
-line_spacing = 2
+margin_x = 1
+margin_y = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 190.91
+bold = true
 text =
 0
 
 [digit_1_id304]
 rect = 430, 90, 40, 20
-font_size = 18.35
-letter_spacing = 0.22
+font_size = 19.15
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 3
-margin_y = 4
-line_spacing = 2
+margin_x = 0
+margin_y = 3
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 171.43
+bold = true
 text =
 1
 
 [digit_2_id305]
 rect = 470, 90, 40, 20
-font_size = 18.35
-letter_spacing = 0.22
+font_size = 19.4
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 0
-margin_y = 4
-line_spacing = 2
+margin_y = 3
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 190
+bold = true
 text =
 2
 
 [digit_3_id306]
 rect = 390, 110, 40, 20
-font_size = 18.35
-letter_spacing = 0.22
+font_size = 20
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
-margin_y = 4
-line_spacing = 2
+margin_x = 1
+margin_y = 3
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 172.73
+bold = true
 text =
 3
 
 [digit_4_id307]
 rect = 430, 110, 40, 20
-font_size = 18.35
-letter_spacing = 0.22
+font_size = 18.3
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = 1
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 190
+bold = true
 text =
 4
 
 [val_a]
 rect = 470, 110, 40, 20
-font_size = 18.36
+font_size = 20.9
 letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
-margin_y = 4
-line_spacing = 2
+margin_x = 1
+margin_y = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 156.25
+bold = true
 text =
 A
 
 [light]
 rect = 390, 130, 100, 20
-font_size = 13.81
-letter_spacing = -0.23
+font_size = 16.25
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = -1
+margin_x = 0
 margin_y = 3
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 148.57
 text =
 Светлее
 
 [dark]
 rect = 390, 150, 100, 20
-font_size = 13.97
-letter_spacing = -0.25
+font_size = 17.45
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = -1
-margin_y = 4
-line_spacing = 2
+margin_x = 0
+margin_y = 3
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 145.71
 text =
 Темнее
 
 [yes]
 rect = 390, 170, 60, 20
-font_size = 13.97
+font_size = 16.45
 color = #FFFFFFFF
 outline_width = 0
+font_scale_x = 127.59
+bold = false
+vertical_align = top
+margin_x = 1
+margin_y = 3
+line_spacing = 0
 text =
 Да
 
 [no]
 rect = 450, 170, 60, 20
-font_size = 13.97
+font_size = 17.2
 color = #FFFFFFFF
 outline_width = 0
+font_scale_x = 145
+vertical_align = top
+margin_y = 3
+line_spacing = 0
 text =
 Нет
 
 [ok]
 rect = 390, 190, 100, 20
-font_size = 15.57
-letter_spacing = -0.44
+font_size = 16.7
+letter_spacing = 0
 color = #FFFFFFFF
-align = left
+align = center
 vertical_align = top
-margin_x = 6
+margin_x = -25
 margin_y = 3
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 140
 text =
 ОК
 
 [loc_main_gate]
 rect = 300, 225, 210, 15
-font_size = 14.82
+font_size = 16.2
 letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 1
-margin_y = 1
-line_spacing = 2
+margin_x = 2
+margin_y = 0
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 154.17
 text =
 Главные ворота
 
 [loc_stone_pillar]
 rect = 300, 240, 210, 15
-font_size = 14.46
-letter_spacing = -0.06
+font_size = 16.45
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 1
+margin_x = 2
 margin_y = 0
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
 text =
@@ -810,6 +902,12 @@ rect = 490, 130, 20, 20
 color = #FFFFFFFF
 outline_width = 0
 glow_radius = 0
+font_size = 15.75
+font_scale_x = 120
+bold = false
+vertical_align = top
+margin_y = 3
+line_spacing = 0
 text =
 (
 
@@ -818,6 +916,12 @@ rect = 490, 150, 20, 20
 color = #FFFFFFFF
 outline_width = 0
 glow_radius = 0
+font_size = 15.5
+font_scale_x = 120
+bold = false
+vertical_align = top
+margin_y = 3
+line_spacing = 0
 text =
 )
 
@@ -878,9 +982,15 @@ color = #FFFFFFFF
 debug_bounds = false
 
 [clear_brackets]
-font_size = 12
+font_size = 10.75
 rect = 410, 210, 20, 15
 color = #000000FF
 outline_width = 0
 glow_radius = 0
+font_scale_x = 115.38
+bold = true
+vertical_align = top
+margin_x = 1
+margin_y = 2
+line_spacing = 0
 text = [  ]

@@ -26,68 +26,72 @@ debug_bounds = false
 
 [accessing]
 rect = 0, 0, 256, 15
-font_size = 12.6
-letter_spacing = 0.03
-color = #FFFFFFFF
-align = center
-vertical_align = top
-margin_x = 1
-margin_y = 2
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
-text =
-Доступ к карте
-
-[saving]
-rect = 0, 15, 256, 15
-font_size = 12.57
-letter_spacing = 0.25
-color = #FFFFFFFF
-align = center
-vertical_align = top
-margin_x = 0
-margin_y = 2
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
-text =
-Сохранение
-
-[loading]
-rect = 0, 30, 256, 15
-font_size = 12.59
-letter_spacing = -0.06
-color = #FFFFFFFF
-align = center
-vertical_align = top
-margin_x = -1
-margin_y = 2
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
-text =
-Загрузка
-
-[formatting]
-rect = 0, 45, 256, 15
-font_size = 12.45
-letter_spacing = -0.05
+font_size = 13.45
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 0
 margin_y = 1
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 150.82
+text =
+Доступ к карте
+
+[saving]
+rect = 0, 15, 256, 15
+font_size = 13.8
+letter_spacing = 0
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 0
+outline_width = 0
+glow_radius = 0
+font_scale_x = 145.24
+text =
+Сохранение
+
+[loading]
+rect = 0, 30, 256, 15
+font_size = 13.45
+letter_spacing = 0
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 1
+line_spacing = 0
+outline_width = 0
+glow_radius = 0
+font_scale_x = 160
+text =
+Загрузка
+
+[formatting]
+rect = 0, 45, 256, 15
+font_size = 13.05
+letter_spacing = 0
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 0
+outline_width = 0
+glow_radius = 0
+font_scale_x = 157.38
 text =
 Форматирование
 
 [loc_west_idol_stairs]
 rect = 0, 60, 256, 15
 font_size = 13
-letter_spacing = 0.06
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
@@ -101,31 +105,33 @@ text =
 
 [file_saved]
 rect = 0, 75, 256, 15
-font_size = 12.1
+font_size = 14.85
 letter_spacing = 0
 color = #000000FF
 align = center
 vertical_align = top
 margin_x = 1
-margin_y = 2
-line_spacing = 2
+margin_y = 1
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 156.52
 text =
 Файл сохранен.
 
 [not_formatted]
 rect = 0, 90, 256, 45
-font_size = 12.1
+font_size = 14.15
 letter_spacing = 0
 color = #000000FF
 align = center
 vertical_align = top
 margin_x = 1
-margin_y = 2
-line_spacing = 4
+margin_y = 1
+line_spacing = 2
 outline_width = 0
 glow_radius = 0
+font_scale_x = 159.42
 text =
 Карта памяти (PS2)
 не отформатирована.
@@ -133,22 +139,56 @@ text =
 
 [resume_game]
 rect = 0, 135, 256, 20
-font_size = 13.69
+font_size = 15.35
 letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
-margin_y = 5
-line_spacing = 2
+margin_x = 1
+margin_y = 4
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 153
 text =
 Вернуться в игру
 
 [end_game]
 rect = 0, 155, 256, 20
-font_size = 13.57
+font_size = 15.35
+letter_spacing = 0
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 0
+outline_width = 0
+glow_radius = 0
+font_scale_x = 154.29
+text =
+Завершить игру
+
+[game_will_end]
+rect = 0, 175, 256, 30
+font_size = 14.4
+letter_spacing = 0
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 1
+line_spacing = 2
+outline_width = 0
+glow_radius = 0
+font_scale_x = 160.43
+text =
+Игра будет завершена.
+Продолжить?
+
+[game_will_end_id423]
+rect = 0, 205, 256, 35
+font_size = 14.4
 letter_spacing = 0
 color = #FFFFFFFF
 align = center
@@ -158,37 +198,7 @@ margin_y = 4
 line_spacing = 2
 outline_width = 0
 glow_radius = 0
-text =
-Завершить игру
-
-[game_will_end]
-rect = 0, 175, 256, 30
-font_size = 12.1
-letter_spacing = 0
-color = #000000FF
-align = center
-vertical_align = top
-margin_x = 1
-margin_y = 2
-line_spacing = 4
-outline_width = 0
-glow_radius = 0
-text =
-Игра будет завершена.
-Продолжить?
-
-[game_will_end_id423]
-rect = 0, 205, 256, 35
-font_size = 13.5
-letter_spacing = -0.06
-color = #FFFFFFFF
-align = center
-vertical_align = top
-margin_x = 0
-margin_y = 5
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
+font_scale_x = 160.43
 text =
 Игра будет завершена.
 Продолжить?

@@ -26,485 +26,524 @@ debug_bounds = false
 
 [vibration]
 rect = 0, 0, 128, 20
-font_size = 13.5
-letter_spacing = 0.12
+font_size = 13.6
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 1
-margin_y = 3
-line_spacing = 2
+margin_y = 4
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 161.82
 text =
 Vibration
 
 [activate]
 rect = 256, 160, 128, 20
-font_size = 13.17
-letter_spacing = 0.09
+font_size = 13.6
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 1
-margin_y = 4
-line_spacing = 2
+margin_y = 3
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 162
 text =
 Activate
 
 [deactivate]
 rect = 384, 160, 128, 20
-font_size = 13.39
-letter_spacing = 0.08
+font_size = 13.6
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
-margin_y = 4
-line_spacing = 2
+margin_x = 1
+margin_y = 3
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 162.12
 text =
 Deactivate
 
 [continue]
 rect = 384, 140, 128, 20
-font_size = 13.5
-letter_spacing = -0.14
+font_size = 16.2
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 0
 margin_y = 3
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 138.46
 text =
 Continue
 
 [new_game]
 rect = 340, 0, 172, 20
-font_size = 13.47
-letter_spacing = 0.11
+font_size = 15.35
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 3
-margin_y = 5
-line_spacing = 2
+margin_x = 4
+margin_y = 4
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 152.7
 text =
 New Game
 
 [back]
 rect = 384, 80, 128, 20
-font_size = 13.77
-letter_spacing = -0.06
+font_size = 13.5
+letter_spacing = 0
 color = #FFFFFFFF
-align = left
+align = center
 vertical_align = top
-margin_x = 6
+margin_x = -32
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 166.67
 text =
 Back
 
 [back_id201]
 rect = 0, 20, 128, 20
-font_size = 13.7
-letter_spacing = -0.42
+font_size = 13.5
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = -1
+margin_x = 0
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 166.67
 text =
 Back
 
 [save_q]
 rect = 300, 180, 212, 25
-font_size = 17.9
+font_size = 18.9
 letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = -2
-margin_y = 5
-line_spacing = 2
+margin_y = 4
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 149.09
 text =
 Save?
 
 [options]
 rect = 384, 120, 128, 20
-font_size = 13.64
-letter_spacing = -0.2
+font_size = 13.3
+letter_spacing = 0
 color = #FFFFFFFF
-align = left
+align = center
 vertical_align = top
-margin_x = 6
-margin_y = 3
-line_spacing = 2
+margin_x = -18
+margin_y = 4
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 177.27
 text =
 Options
 
 [pause_back]
 rect = 128, 20, 128, 20
-font_size = 13.56
+font_size = 13.5
 letter_spacing = 0
 color = #FFFFFFFF
-align = left
+align = center
 vertical_align = top
-margin_x = 6
+margin_x = -32
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 166.67
 text =
 Back
 
 [end_game]
 rect = 128, 0, 212, 20
-font_size = 13.56
-letter_spacing = -0.05
+font_size = 13
+letter_spacing = 0
 color = #FFFFFFFF
-align = left
+align = center
 vertical_align = top
-margin_x = 6
+margin_x = -45
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 177.05
 text =
 End Game
 
 [options_id299]
 rect = 384, 225, 128, 20
-font_size = 13.43
-letter_spacing = -0.11
+font_size = 15.15
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 0
-margin_y = 4
-line_spacing = 2
+margin_y = 3
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 156
 text =
 Options
 
 [film_effect]
 rect = 0, 100, 192, 20
-font_size = 14.09
-letter_spacing = -0.15
+font_size = 15.4
+letter_spacing = 0
 color = #FFFFFFFF
-align = right
+align = center
 vertical_align = top
-margin_x = 8
-margin_y = 3
-line_spacing = 2
+margin_x = 35
+margin_y = 4
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 152.86
 text =
 Film Effect
 
 [sound]
 rect = 426, 40, 86, 20
-font_size = 13.69
-letter_spacing = -0.35
+font_size = 14.6
+letter_spacing = 0
 color = #FFFFFFFF
-align = right
+align = center
 vertical_align = top
-margin_x = 6
-margin_y = 5
-line_spacing = 2
+margin_x = 4
+margin_y = 4
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 154.76
 text =
 Sound
 
 [stereo]
 rect = 128, 160, 128, 20
-font_size = 13.33
-letter_spacing = -0.69
+font_size = 13
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 0
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 173.68
 text =
 Stereo
 
 [mono]
 rect = 340, 20, 86, 20
-font_size = 13.9
-letter_spacing = -0.31
+font_size = 13.25
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 1
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 175
 text =
 Mono
 
 [vibration_id313]
 rect = 384, 100, 128, 20
-font_size = 13.5
-letter_spacing = 0.06
+font_size = 14.1
+letter_spacing = 0
 color = #FFFFFFFF
-align = right
+align = center
 vertical_align = top
-margin_x = 6
+margin_x = 13
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 161.82
 text =
 Vibration
 
 [hold_type]
 rect = 192, 100, 192, 20
-font_size = 14.25
-letter_spacing = -0.06
+font_size = 14.65
+letter_spacing = 0
 color = #FFFFFFFF
-align = right
+align = center
 vertical_align = top
-margin_x = 7
+margin_x = 39
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 153.03
 text =
 Hold Type
 
 [button_config]
 rect = 0, 120, 256, 20
-font_size = 13.49
-letter_spacing = -0.53
+font_size = 12.55
+letter_spacing = 0
 color = #FFFFFFFF
-align = right
+align = center
 vertical_align = top
-margin_x = 6
+margin_x = 18
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 175.42
 text =
 Button Configuration
 
 [brightness]
 rect = 256, 120, 128, 20
-font_size = 13.63
-letter_spacing = -0.12
+font_size = 13.3
+letter_spacing = 0
 color = #FFFFFFFF
-align = right
+align = center
 vertical_align = top
-margin_x = 7
-margin_y = 3
-line_spacing = 2
+margin_x = 4
+margin_y = 4
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 175.41
 text =
 Brightness
 
 [players]
 rect = 0, 140, 128, 20
-font_size = 14.39
-letter_spacing = -0.02
+font_size = 15.4
+letter_spacing = 0
 color = #FFFFFFFF
-align = right
+align = center
 vertical_align = top
-margin_x = 7
+margin_x = 20
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 156.25
 text =
 Players
 
 [button_config_id335]
 rect = 0, 225, 256, 20
-font_size = 13.84
-letter_spacing = -0.25
+font_size = 15.4
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = 1
 margin_y = 3
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 158.02
 text =
 Button Configuration
 
 [jump]
 rect = 128, 140, 128, 20
-font_size = 13.5
-letter_spacing = 0.05
+font_size = 15.9
+letter_spacing = 0
 color = #FFFFFFFF
-align = right
+align = center
 vertical_align = top
-margin_x = 7
-margin_y = 5
-line_spacing = 2
+margin_x = 29
+margin_y = 3
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 143.59
 text =
 Jump
 
 [attack]
 rect = 256, 140, 128, 20
-font_size = 13.9
-letter_spacing = -0.08
+font_size = 14.35
+letter_spacing = 0
 color = #FFFFFFFF
-align = right
+align = center
 vertical_align = top
-margin_x = 7
+margin_x = 25
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 164.1
 text =
 Attack
 
 [action]
 rect = 426, 20, 86, 20
-font_size = 13.56
-letter_spacing = -0.12
+font_size = 12.5
+letter_spacing = 0
 color = #FFFFFFFF
-align = right
+align = center
 vertical_align = top
-margin_x = 6
-margin_y = 3
-line_spacing = 2
+margin_x = 5
+margin_y = 4
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 170.27
 text =
 Action
 
 [release]
 rect = 0, 160, 128, 20
-font_size = 13.23
+font_size = 14
 letter_spacing = 0
 color = #FFFFFFFF
-align = right
+align = center
 vertical_align = top
-margin_x = 6
+margin_x = 16
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 162.75
 text =
 Release
 
 [hold_hand_call]
 rect = 0, 60, 300, 20
-font_size = 13.7
-letter_spacing = -0.01
+font_size = 15.1
+letter_spacing = 0
 color = #FFFFFFFF
-align = right
+align = center
 vertical_align = top
-margin_x = 6
-margin_y = 4
-line_spacing = 2
+margin_x = 63
+margin_y = 3
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 157.84
 text =
 Hold hand / Call
 
 [zoom]
 rect = 340, 40, 86, 20
-font_size = 13.68
-letter_spacing = -0.25
+font_size = 14
+letter_spacing = 0
 color = #FFFFFFFF
-align = right
+align = center
 vertical_align = top
-margin_x = 5
+margin_x = 8
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 161.11
 text =
 Zoom
 
 [default]
 rect = 300, 60, 210, 20
-font_size = 13.84
-letter_spacing = 0.17
+font_size = 13
+letter_spacing = 0
 color = #FFFFFFFF
-align = left
+align = center
 vertical_align = top
-margin_x = 6
-margin_y = 3
-line_spacing = 2
+margin_x = -62
+margin_y = 4
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 180
 text =
 Default
 
 [brightness_id394]
 rect = 256, 225, 128, 20
-font_size = 13.36
-letter_spacing = -0.4
+font_size = 16.25
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
-margin_y = 4
-line_spacing = 2
+margin_x = 1
+margin_y = 3
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 142.67
 text =
 Brightness
 
 [adjust_hint]
 rect = 0, 80, 384, 20
-font_size = 13.43
-letter_spacing = 0.31
+font_size = 13.3
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 1
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 175.14
 text =
 Adjust with directional buttons
 
 [continue_q]
 rect = 0, 180, 300, 25
-font_size = 17.48
+font_size = 18.9
 letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = -1
+margin_x = 0
 margin_y = 4
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 151.61
 text =
 Continue ?
 
 [copyright]
 rect = 0, 205, 512, 20
+font_size = 11.85
+font_scale_x = 198.37
+bold = true
+vertical_align = top
+margin_x = -1
+margin_y = 5
+line_spacing = 0
 text =
 ©  2002  Sony Computer Entertainment Inc.

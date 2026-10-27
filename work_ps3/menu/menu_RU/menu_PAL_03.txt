@@ -1,0 +1,698 @@
+texture = menu_PAL_03.png
+canvas_width = 1024
+canvas_height = 512
+alpha = 255
+color_mode = rgba
+
+font = Arial
+font_size = 30
+font_scale_x = 100
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 0
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+wrap = false
+overflow = error
+min_font_size = 1
+debug_bounds = false
+
+[activate]
+rect = 512, 320, 256, 40
+font = Arial
+font_size = 26.34
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -2
+margin_y = 8
+line_spacing = 4
+letter_spacing = 0.18
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Включить
+
+[deactivate]
+rect = 768, 320, 256, 40
+font = Arial
+font_size = 26.78
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 8
+line_spacing = 4
+letter_spacing = 0.16
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Выключить
+
+[continue]
+rect = 768, 280, 256, 40
+font = Arial
+font_size = 27
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 6
+line_spacing = 4
+letter_spacing = -0.28
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Продолжить
+
+[new_game]
+rect = 680, 0, 344, 40
+font = Arial
+font_size = 26.94
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 6
+margin_y = 10
+line_spacing = 4
+letter_spacing = 0.22
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Новая игра
+
+[back]
+rect = 768, 160, 256, 40
+font = Arial
+font_size = 27.54
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = left
+vertical_align = top
+margin_x = 12
+margin_y = 7
+line_spacing = 4
+letter_spacing = -0.12
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Назад
+
+[back_id201]
+rect = 0, 40, 256, 40
+font = Arial
+font_size = 27.4
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -2
+margin_y = 7
+line_spacing = 4
+letter_spacing = -0.84
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Назад
+
+[save_q]
+rect = 600, 360, 424, 50
+font = Arial
+font_size = 35.8
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -2
+margin_y = 10
+line_spacing = 4
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Сохранить?
+
+[options]
+rect = 768, 240, 256, 40
+font = Arial
+font_size = 27.28
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = left
+vertical_align = top
+margin_x = 12
+margin_y = 6
+line_spacing = 4
+letter_spacing = -0.4
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Настройки
+
+[pause_back]
+rect = 256, 40, 256, 40
+font = Arial
+font_size = 27.12
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = left
+vertical_align = top
+margin_x = 12
+margin_y = 7
+line_spacing = 4
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Назад
+
+[end_game]
+rect = 256, 0, 424, 40
+font = Arial
+font_size = 27.12
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = left
+vertical_align = top
+margin_x = 12
+margin_y = 7
+line_spacing = 4
+letter_spacing = -0.1
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+В главное меню
+
+[options_id299]
+rect = 768, 450, 256, 40
+font = Arial
+font_size = 26.86
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 8
+line_spacing = 4
+letter_spacing = -0.22
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Настройки
+
+[film_effect]
+rect = 0, 200, 384, 40
+font = Arial
+font_size = 28.18
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 16
+margin_y = 6
+line_spacing = 4
+letter_spacing = -0.3
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Эффект пленки
+
+[stereo]
+rect = 256, 320, 256, 40
+font = Arial
+font_size = 26.66
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -2
+margin_y = 7
+line_spacing = 4
+letter_spacing = -1.38
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+ВКЛ.
+
+[mono]
+rect = 680, 40, 172, 40
+font = Arial
+font_size = 27.8
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 7
+line_spacing = 4
+letter_spacing = -0.62
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+ВЫКЛ.
+
+[hold_type]
+rect = 384, 200, 384, 40
+font = Arial
+font_size = 28.5
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 2
+margin_y = 7
+line_spacing = 4
+letter_spacing = -0.12
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Как держать Йорду
+
+[button_config]
+rect = 0, 240, 512, 40
+font = Arial
+font_size = 26.98
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 12
+margin_y = 6
+line_spacing = 4
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Настройки управления
+
+[brightness]
+rect = 512, 240, 256, 40
+font = Arial
+font_size = 27.26
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 14
+margin_y = 6
+line_spacing = 4
+letter_spacing = -0.24
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Яркость
+
+[players]
+rect = 0, 280, 256, 40
+font = Arial
+font_size = 28.78
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 14
+margin_y = 7
+line_spacing = 4
+letter_spacing = -0.04
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Игроки
+
+[button_config_id335]
+rect = 0, 450, 512, 40
+font = Arial
+font_size = 27.68
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 4
+letter_spacing = -0.5
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Настройки управления
+
+[jump]
+rect = 256, 280, 256, 40
+font = Arial
+font_size = 27
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 14
+margin_y = 10
+line_spacing = 4
+letter_spacing = 0.1
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Прыжок
+
+[attack]
+rect = 512, 280, 256, 40
+font = Arial
+font_size = 27.8
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 14
+margin_y = 7
+line_spacing = 4
+letter_spacing = -0.16
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Атака
+
+[action]
+rect = 852, 40, 172, 40
+font = Arial
+font_size = 24
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 12
+margin_y = 6
+line_spacing = 4
+letter_spacing = -0.24
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Действие
+
+[release]
+rect = 0, 320, 256, 40
+font = Arial
+font_size = 26.46
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 12
+margin_y = 7
+line_spacing = 4
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Отпустить
+
+[hold_hand_call]
+rect = 0, 120, 600, 40
+font = Arial
+font_size = 27.4
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 12
+margin_y = 8
+line_spacing = 4
+letter_spacing = -0.02
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Взять за руку / Позвать
+
+[zoom]
+rect = 680, 80, 172, 40
+font = Arial
+font_size = 27.36
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = right
+vertical_align = top
+margin_x = 10
+margin_y = 7
+line_spacing = 4
+letter_spacing = -0.5
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Зум
+
+[default]
+rect = 600, 120, 420, 40
+font = Arial
+font_size = 27.68
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = left
+vertical_align = top
+margin_x = 12
+margin_y = 6
+line_spacing = 4
+letter_spacing = 0.34
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+По умолчанию
+
+[brightness_id394]
+rect = 512, 450, 256, 40
+font = Arial
+font_size = 26.72
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 8
+line_spacing = 4
+letter_spacing = -0.8
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Яркость
+
+[adjust_hint]
+rect = 0, 160, 768, 40
+font = Arial
+font_size = 26.86
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 7
+line_spacing = 4
+letter_spacing = 0.62
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Настройте кнопками направления
+
+[continue_q]
+rect = 0, 360, 600, 50
+font = Arial
+font_size = 34.96
+font_scale_x = 150
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -2
+margin_y = 6
+line_spacing = 4
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Продолжить?
+
+[copyright]
+rect = 0, 410, 1024, 40
+font = Arial
+font_size = 26.5
+font_scale_x = 151.61
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 10
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 1.5
+glow_color = #000000C0
+text =
+ICO © 2002 - 2011 Sony Computer Entertainment Inc.
+
+[minimum]
+rect = 0, 80, 256, 40
+font = Arial
+font_size = 31.7
+font_scale_x = 148.82
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -20
+margin_y = 7
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Минимум
+
+[maximum]
+rect = 256, 80, 256, 40
+font = Arial
+font_size = 31.7
+font_scale_x = 148.53
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -14
+margin_y = 7
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Максимум

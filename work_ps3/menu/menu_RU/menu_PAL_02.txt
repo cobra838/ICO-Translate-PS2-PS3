@@ -1,0 +1,429 @@
+texture = menu_PAL_02.png
+canvas_width = 1024
+canvas_height = 512
+alpha = 255
+color_mode = rgba
+
+font = Arial
+font_size = 30
+font_scale_x = 100
+bold = false
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 0
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+wrap = false
+overflow = error
+min_font_size = 1
+debug_bounds = false
+
+[load_failed]
+rect = 0, 210, 680, 30
+font_size = 24.2
+font_scale_x = 150
+italic = false
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 4
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Ошибка загрузки данных
+
+[overwrite]
+rect = 0, 240, 680, 90
+font_size = 24.2
+font_scale_x = 150
+italic = false
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 2
+line_spacing = 8
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Данные в этом файле
+будут перезаписаны.
+Продолжить?
+
+[save_failed]
+rect = 0, 330, 640, 30
+font_size = 24.2
+font_scale_x = 150
+italic = false
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 2
+margin_y = 4
+line_spacing = 4
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Ошибка сохранения.
+
+[do_not_remove]
+rect = 0, 360, 680, 90
+font_size = 24.2
+font_scale_x = 150
+italic = false
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 8
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Не выключайте консоль,
+пока мигает индикатор
+доступа к жесткому диску.
+
+[no_save_data]
+rect = 0, 450, 680, 30
+font_size = 24.2
+font_scale_x = 150
+italic = false
+color = #000000FF
+align = center
+vertical_align = top
+margin_x = -2
+margin_y = 4
+line_spacing = 4
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Нет сохраненных данных.
+
+[loc_old_bridge]
+rect = 680, 0, 344, 30
+font_size = 30.7
+font_scale_x = 155.56
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 1
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Старый мост
+
+[loc_trolley_b]
+rect = 680, 30, 344, 30
+font_size = 29.7
+font_scale_x = 156.76
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -5
+margin_y = 1
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Вагонетка 1
+
+[loc_trolley_a]
+rect = 680, 60, 344, 30
+font_size = 29.7
+font_scale_x = 157.39
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -2
+margin_y = 1
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Вагонетка 2
+
+[loc_crane]
+rect = 680, 90, 344, 30
+font_size = 28
+font_scale_x = 155.88
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Подъемный кран
+
+[loc_graveyard]
+rect = 680, 120, 344, 30
+font_size = 29.7
+font_scale_x = 159.42
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -1
+margin_y = 1
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Кладбище
+
+[loc_east_arena]
+rect = 680, 150, 344, 30
+font_size = 28
+font_scale_x = 153.76
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Восточная арена
+
+[loc_east_reflector]
+rect = 680, 180, 344, 30
+font_size = 30
+font_scale_x = 139.41
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 1
+margin_y = 1
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Вост. отражатель
+
+[loc_waterfall]
+rect = 680, 210, 344, 30
+font_size = 29.8
+font_scale_x = 158.97
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -2
+margin_y = 1
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Водопад
+
+[loc_gondola]
+rect = 680, 240, 344, 30
+font_size = 30.8
+font_scale_x = 157.02
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Гондола
+
+[loc_water_tower]
+rect = 680, 270, 344, 30
+font_size = 29.32
+font_scale_x = 154.8
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Водохранилище
+
+[loc_sandy_beach]
+rect = 680, 300, 344, 30
+font_size = 30
+font_scale_x = 155.92
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Песчаный пляж
+
+[loc_windmill]
+rect = 640, 330, 384, 30
+font_size = 26.8
+font_scale_x = 153.18
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 1
+line_spacing = 0
+letter_spacing = 0
+outline_width = 0
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+Ветряная мельница
+
+[r1]
+rect = 680, 480, 80, 30
+font_size = 30.8
+font_scale_x = 153.12
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -4
+margin_y = 4
+line_spacing = 0
+letter_spacing = 0
+outline_width = 1
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+R1
+
+[r2]
+rect = 760, 480, 80, 30
+font_size = 30.8
+font_scale_x = 155.56
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 0
+letter_spacing = 0
+outline_width = 1
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+R2
+
+[l1]
+rect = 840, 480, 80, 30
+font_size = 29.8
+font_scale_x = 150
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = -4
+margin_y = 4
+line_spacing = 0
+letter_spacing = 0
+outline_width = 1
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+L1
+
+[l2]
+rect = 920, 480, 80, 30
+font_size = 29.8
+font_scale_x = 153.12
+italic = false
+color = #FFFFFFFF
+align = center
+vertical_align = top
+margin_x = 0
+margin_y = 4
+line_spacing = 0
+letter_spacing = 0
+outline_width = 1
+outline_color = #000000FF
+glow_radius = 0
+glow_color = #000000C0
+text =
+L2

@@ -179,44 +179,46 @@ text =
 
 [loc_old_bridge]
 rect = 340, 0, 172, 15
-font_size = 15.24
-letter_spacing = -0.43
+font_size = 16
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 0
+margin_x = 1
 margin_y = 0
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 151.32
 text =
 Старый мост
 
 [loc_trolley_b]
 rect = 340, 15, 172, 15
-font_size = 15.04
-letter_spacing = -0.12
+font_size = 15.75
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = 2
+margin_x = 0
 margin_y = 0
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 152.54
 text =
 Вагонетка 1
 
 [loc_trolley_a]
 rect = 340, 30, 172, 15
-font_size = 14.98
-letter_spacing = -0.14
+font_size = 16
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 2
 margin_y = 0
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
 text =
@@ -231,84 +233,90 @@ align = center
 vertical_align = top
 margin_x = -1
 margin_y = 0
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 146.67
 text =
 Подъемный кран
 
 [loc_graveyard]
 rect = 340, 60, 172, 15
-font_size = 14.95
-letter_spacing = 0.02
+font_size = 16
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 0
 margin_y = 0
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 154.79
 text =
 Кладбище
 
 [loc_east_arena]
 rect = 340, 75, 172, 15
-font_size = 13
-letter_spacing = 0.25
+font_size = 14
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = -1
+margin_x = 0
 margin_y = 0
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 152.56
 text =
 Восточная арена
 
 [loc_east_reflector]
 rect = 340, 90, 172, 15
-font_size = 13
-letter_spacing = -0.16
+font_size = 15
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
-margin_x = -1
+margin_x = 0
 margin_y = 0
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 136.28
 text =
 Вост. отражатель
 
 [loc_waterfall]
 rect = 340, 105, 172, 15
-font_size = 14.6
-letter_spacing = -0.07
+font_size = 16.45
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 1
 margin_y = 0
-line_spacing = 2
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 153.23
 text =
 Водопад
 
 [loc_gondola]
 rect = 340, 120, 172, 15
-font_size = 14.89
-letter_spacing = -0.09
+font_size = 16.7
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 0
-margin_y = 1
-line_spacing = 2
+margin_y = 0
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 148.39
 text =
 Гондола
 
@@ -319,8 +327,8 @@ color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 0
-margin_y = 1
-line_spacing = 2
+margin_y = 0
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
 text =
@@ -328,50 +336,75 @@ text =
 
 [loc_sandy_beach]
 rect = 340, 150, 172, 15
-font_size = 14.75
-letter_spacing = 0.06
+font_size = 15
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 0
-margin_y = 1
-line_spacing = 2
+margin_y = 0
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 152.63
 text =
 Песчаный пляж
 
 [loc_windmill]
 rect = 320, 165, 192, 15
 font_size = 13.40
-letter_spacing = 0.13
+letter_spacing = 0
 color = #FFFFFFFF
 align = center
 vertical_align = top
 margin_x = 4
-margin_y = 1
-line_spacing = 2
+margin_y = 0
+line_spacing = 0
 outline_width = 0
 glow_radius = 0
+font_scale_x = 149.18
 text =
 Ветряная мельница
 
 [r1]
 rect = 340, 240, 40, 15
+font_size = 13
+font_scale_x = 207.69
+vertical_align = top
+margin_x = -1
+margin_y = 3
+line_spacing = 0
 text =
 R1
 
 [r2]
 rect = 380, 240, 40, 15
+font_size = 13
+font_scale_x = 200
+vertical_align = top
+margin_y = 3
+line_spacing = 0
 text =
 R2
 
 [l1]
 rect = 420, 240, 40, 15
+font_size = 13.75
+font_scale_x = 176.92
+vertical_align = top
+margin_x = -3
+margin_y = 3
+line_spacing = 0
 text =
 L1
 
 [l2]
 rect = 460, 240, 40, 15
+font_size = 14
+font_scale_x = 173.33
+vertical_align = top
+margin_x = -2
+margin_y = 3
+line_spacing = 0
 text =
 L2

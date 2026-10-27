@@ -506,5 +506,12 @@ text =
 
 [copyright]
 rect = 0, 205, 512, 20
+font_size = 11.85
+font_scale_x = 198.37
+bold = true
+vertical_align = top
+margin_x = -1
+margin_y = 5
+line_spacing = 0
 text =
 ©  2002  Sony Computer Entertainment Inc.
