@@ -12,12 +12,15 @@ bold = false
 italic = false
 color = #FFFFFFFF
 align = center
-vertical_align = center
+vertical_align = top
 margin_x = 0
 margin_y = 0
-line_spacing = 2
+line_spacing = 0
+letter_spacing = 0
 outline_width = 0
-glow_radius = 0
+outline_color = #000000FF
+glow_radius = 1.5
+glow_color = #000000C0
 wrap = false
 overflow = error
 min_font_size = 1
@@ -29,13 +32,8 @@ rect = 0, 0, 128, 20
 font_size = 13.5
 letter_spacing = 0.12
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 1
 margin_y = 3
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Вибрация
 
@@ -44,13 +42,8 @@ rect = 256, 160, 128, 20
 font_size = 13.17
 letter_spacing = 0.09
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 1
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Включить
 
@@ -59,13 +52,8 @@ rect = 384, 160, 128, 20
 font_size = 13.39
 letter_spacing = 0.08
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Выключить
 
@@ -74,13 +62,8 @@ rect = 384, 140, 128, 20
 font_size = 13.5
 letter_spacing = -0.14
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 3
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Продолжить
 
@@ -89,13 +72,8 @@ rect = 340, 0, 172, 20
 font_size = 13.47
 letter_spacing = 0.11
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 3
 margin_y = 5
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Новая игра
 
@@ -105,12 +83,8 @@ font_size = 13.77
 letter_spacing = -0.06
 color = #FFFFFFFF
 align = left
-vertical_align = top
 margin_x = 6
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Назад
 
@@ -119,13 +93,8 @@ rect = 0, 20, 128, 20
 font_size = 13.7
 letter_spacing = -0.42
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -1
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Назад
 
@@ -134,13 +103,8 @@ rect = 300, 180, 212, 25
 font_size = 17.9
 letter_spacing = 0
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -2
 margin_y = 5
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Сохранить?
 
@@ -150,12 +114,8 @@ font_size = 13.64
 letter_spacing = -0.2
 color = #FFFFFFFF
 align = left
-vertical_align = top
 margin_x = 6
 margin_y = 3
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Настройки
 
@@ -165,12 +125,8 @@ font_size = 13.56
 letter_spacing = 0
 color = #FFFFFFFF
 align = left
-vertical_align = top
 margin_x = 6
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Назад
 
@@ -180,12 +136,8 @@ font_size = 13.56
 letter_spacing = -0.05
 color = #FFFFFFFF
 align = left
-vertical_align = top
 margin_x = 6
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Завершить игру
 
@@ -194,13 +146,8 @@ rect = 384, 225, 128, 20
 font_size = 13.43
 letter_spacing = -0.11
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Настройки
 
@@ -210,12 +157,8 @@ font_size = 14.09
 letter_spacing = -0.15
 color = #FFFFFFFF
 align = right
-vertical_align = top
 margin_x = 8
 margin_y = 3
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Эффект пленки
 
@@ -225,12 +168,8 @@ font_size = 13.69
 letter_spacing = -0.35
 color = #FFFFFFFF
 align = right
-vertical_align = top
 margin_x = 6
 margin_y = 5
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Звук
 
@@ -239,13 +178,8 @@ rect = 128, 160, 128, 20
 font_size = 13.33
 letter_spacing = -0.69
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Стерео
 
@@ -254,13 +188,8 @@ rect = 340, 20, 86, 20
 font_size = 13.9
 letter_spacing = -0.31
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 1
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Моно
 
@@ -270,27 +199,19 @@ font_size = 13.5
 letter_spacing = 0.06
 color = #FFFFFFFF
 align = right
-vertical_align = top
 margin_x = 6
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Вибрация
 
 [hold_type]
 rect = 192, 100, 192, 20
-font_size = 14.25
+font_size = 13
 letter_spacing = -0.06
 color = #FFFFFFFF
 align = right
-vertical_align = top
 margin_x = 7
-margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
+margin_y = 0
 text =
 Как держать Йорду
 
@@ -300,12 +221,8 @@ font_size = 13.49
 ;letter_spacing = -0.53
 color = #FFFFFFFF
 align = right
-vertical_align = top
 margin_x = 6
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Настройки управления
 
@@ -315,12 +232,8 @@ font_size = 13.63
 letter_spacing = -0.12
 color = #FFFFFFFF
 align = right
-vertical_align = top
 margin_x = 7
 margin_y = 3
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Яркость
 
@@ -330,12 +243,8 @@ font_size = 14.39
 letter_spacing = -0.02
 color = #FFFFFFFF
 align = right
-vertical_align = top
 margin_x = 7
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Игроки
 
@@ -344,13 +253,8 @@ rect = 0, 225, 256, 20
 font_size = 13.84
 letter_spacing = -0.25
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 3
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Настройки управления
 
@@ -360,12 +264,8 @@ font_size = 13.5
 letter_spacing = 0.05
 color = #FFFFFFFF
 align = right
-vertical_align = top
 margin_x = 7
 margin_y = 5
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Прыжок
 
@@ -375,27 +275,19 @@ font_size = 13.9
 letter_spacing = -0.08
 color = #FFFFFFFF
 align = right
-vertical_align = top
 margin_x = 7
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Атака
 
 [action]
 rect = 426, 20, 86, 20
-font_size = 12
+font_size = 11
 letter_spacing = -0.12
 color = #FFFFFFFF
 align = right
-vertical_align = top
 margin_x = 6
 margin_y = 3
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Действие
 
@@ -405,12 +297,8 @@ font_size = 13.23
 letter_spacing = 0
 color = #FFFFFFFF
 align = right
-vertical_align = top
 margin_x = 6
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Отпустить
 
@@ -420,12 +308,8 @@ font_size = 13.7
 letter_spacing = -0.01
 color = #FFFFFFFF
 align = right
-vertical_align = top
 margin_x = 6
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Взять за руку / Позвать
 
@@ -435,12 +319,8 @@ font_size = 13.68
 letter_spacing = -0.25
 color = #FFFFFFFF
 align = right
-vertical_align = top
 margin_x = 5
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Зум
 
@@ -450,12 +330,8 @@ font_size = 13.84
 letter_spacing = 0.17
 color = #FFFFFFFF
 align = left
-vertical_align = top
 margin_x = 6
 margin_y = 3
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 По умолчанию
 
@@ -464,13 +340,8 @@ rect = 256, 225, 128, 20
 font_size = 13.36
 letter_spacing = -0.4
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Яркость
 
@@ -479,13 +350,8 @@ rect = 0, 80, 384, 20
 font_size = 13.43
 letter_spacing = 0.31
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 1
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Настройте кнопками направления
 
@@ -494,13 +360,8 @@ rect = 0, 180, 300, 25
 font_size = 17.48
 letter_spacing = 0
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -1
 margin_y = 4
-line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Продолжить?
 
@@ -509,9 +370,8 @@ rect = 0, 205, 512, 20
 font_size = 11.85
 font_scale_x = 198.37
 bold = true
-vertical_align = top
 margin_x = -1
 margin_y = 5
-line_spacing = 0
+outline_width = 0
 text =
 ©  2002  Sony Computer Entertainment Inc.

@@ -19,7 +19,7 @@ line_spacing = 0
 letter_spacing = 0
 outline_width = 0
 outline_color = #000000FF
-glow_radius = 0
+glow_radius = 1.5
 glow_color = #000000C0
 wrap = false
 overflow = error
@@ -28,672 +28,322 @@ debug_bounds = false
 
 [activate]
 rect = 512, 320, 256, 40
-font = Arial
 font_size = 29.8
 font_scale_x = 159.43
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -2
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Activate
 
 [deactivate]
 rect = 768, 320, 256, 40
-font = Arial
 font_size = 30.8
 font_scale_x = 154.17
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -4
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Deactivate
 
 [continue]
 rect = 768, 280, 256, 40
-font = Arial
 font_size = 33.6
 font_scale_x = 140
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Continue
 
 [new_game]
 rect = 680, 0, 344, 40
-font = Arial
 font_size = 30.8
 font_scale_x = 155.63
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 New Game
 
 [back]
 rect = 768, 160, 256, 40
-font = Arial
 font_size = 30.8
 font_scale_x = 147.89
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -64
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Back
 
 [back_id201]
 rect = 0, 40, 256, 40
-font = Arial
 font_size = 30.8
 font_scale_x = 146.48
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 1
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Back
 
 [save_q]
 rect = 600, 360, 424, 50
-font = Arial
 font_size = 40.5
 font_scale_x = 163.16
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -2
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Save?
 
 [options]
 rect = 768, 240, 256, 40
-font = Arial
 font_size = 30.7
 font_scale_x = 155.24
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -36
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Options
 
 [pause_back]
 rect = 256, 40, 256, 40
-font = Arial
 font_size = 30.8
 font_scale_x = 147.89
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -64
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Back
 
 [end_game]
 rect = 256, 0, 424, 40
-font = Arial
 font_size = 31.7
 font_scale_x = 138.1
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 4
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Return to title screen
 
 [options_id299]
 rect = 768, 450, 256, 40
-font = Arial
 font_size = 25.6
 font_scale_x = 161.63
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 4
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Options
 
 [film_effect]
 rect = 0, 200, 384, 40
-font = Arial
 font_size = 30.8
 font_scale_x = 151.02
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 67
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Film Effect
 
 [stereo]
 rect = 256, 320, 256, 40
-font = Arial
 font_size = 30.8
 font_scale_x = 158.14
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -2
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 ON
 
 [mono]
 rect = 680, 40, 172, 40
-font = Arial
 font_size = 29.8
 font_scale_x = 164.91
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 OFF
 
 [hold_type]
 rect = 384, 200, 384, 40
-font = Arial
 font_size = 29.7
 font_scale_x = 158.52
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 70
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Hold Type
 
 [button_config]
 rect = 0, 240, 512, 40
-font = Arial
 font_size = 31.6
 font_scale_x = 148.62
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 24
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Button Configuration
 
 [brightness]
 rect = 512, 240, 256, 40
-font = Arial
 font_size = 30.7
 font_scale_x = 154.86
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 2
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Brightness
 
 [players]
 rect = 0, 280, 256, 40
-font = Arial
 font_size = 30.7
 font_scale_x = 145.79
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 36
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Players
 
 [button_config_id335]
 rect = 0, 450, 512, 40
-font = Arial
 font_size = 25.6
 font_scale_x = 160.43
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 4
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Button Configuration
 
 [jump]
 rect = 256, 280, 256, 40
-font = Arial
 font_size = 29.7
 font_scale_x = 158.9
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 56
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Jump
 
 [attack]
 rect = 512, 280, 256, 40
-font = Arial
 font_size = 29.8
 font_scale_x = 160.24
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 48
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Attack
 
 [action]
 rect = 852, 40, 172, 40
-font = Arial
 font_size = 29.8
 font_scale_x = 158.54
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 5
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Action
 
 [release]
 rect = 0, 320, 256, 40
-font = Arial
 font_size = 30.8
 font_scale_x = 155.45
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 28
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Release
 
 [hold_hand_call]
 rect = 0, 120, 600, 40
-font = Arial
 font_size = 31.7
 font_scale_x = 148.89
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 116
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Hold hand / Call
 
 [zoom]
 rect = 680, 80, 172, 40
-font = Arial
 font_size = 29.8
 font_scale_x = 151.9
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 11
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Zoom
 
 [default]
 rect = 600, 120, 420, 40
-font = Arial
 font_size = 31.7
 font_scale_x = 148
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -123
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Default
 
 [brightness_id394]
 rect = 512, 450, 256, 40
-font = Arial
 font_size = 24.6
 font_scale_x = 161.02
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 4
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Brightness
 
 [adjust_hint]
 rect = 0, 160, 768, 40
-font = Arial
 font_size = 29.7
 font_scale_x = 158.4
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -1
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Adjust with directional buttons
 
 [continue_q]
 rect = 0, 360, 600, 50
-font = Arial
 font_size = 40.5
 font_scale_x = 165.22
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -2
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Continue?
 
 [copyright]
 rect = 0, 410, 1024, 40
-font = Arial
 font_size = 26.5
 font_scale_x = 151.61
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -1
 margin_y = 10
-line_spacing = 0
-letter_spacing = 0
 outline_width = 0
-outline_color = #000000FF
 glow_radius = 1.5
-glow_color = #000000C0
 text =
 ICO © 2002 - 2011 Sony Computer Entertainment Inc.
 
 [minimum]
 rect = 0, 80, 256, 40
-font = Arial
 font_size = 31.7
 font_scale_x = 148.82
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -20
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Minimum
 
 [maximum]
 rect = 256, 80, 256, 40
-font = Arial
 font_size = 31.7
 font_scale_x = 148.53
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -14
 margin_y = 7
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Maximum

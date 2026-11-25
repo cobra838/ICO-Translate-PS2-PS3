@@ -28,108 +28,55 @@ debug_bounds = false
 
 [title]
 rect = 0, 120, 512, 48
-font = Arial
 font_size = 34.8
 font_scale_x = 62.6
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 11
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Stereoscopic 3D
 
 [change_mode]
 rect = 0, 192, 512, 84
-font = Arial
 font_size = 35.7
 font_scale_x = 60.68
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 11
 line_spacing = 3
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Would you like to attempt to change to
 Stereoscopic 3D mode?
 
 [keep_settings]
 rect = 0, 310, 512, 82
-font = Arial
 font_size = 35.7
 font_scale_x = 60.75
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 11
 line_spacing = 3
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Display mode changed to Stereoscopic 3D.
 Do you wish to keep these settings?
 
 [yes]
 rect = 32, 444, 88, 40
-font = Arial
 font_size = 35.9
 font_scale_x = 63.93
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 9
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Yes
 
 [no]
 rect = 120, 444, 80, 40
-font = Arial
 font_size = 37.9
 font_scale_x = 62.22
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -2
 margin_y = 9
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 No
 
@@ -160,210 +107,100 @@ color = #AFAEAEFF
 
 [digit_0]
 rect = 212, 466, 30, 38
-font = Arial
 font_size = 34.5
 font_scale_x = 70.59
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -1
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 0
 
 [digit_1]
 rect = 242, 466, 30, 38
-font = Arial
 font_size = 34.6
 font_scale_x = 63.64
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -2
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 1
 
 [digit_2]
 rect = 272, 466, 30, 38
-font = Arial
 font_size = 32.6
 font_scale_x = 81.25
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -2
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 2
 
 [digit_3]
 rect = 302, 466, 30, 38
-font = Arial
 font_size = 34.5
 font_scale_x = 70.59
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -2
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 3
 
 [digit_4]
 rect = 332, 466, 30, 38
-font = Arial
 font_size = 32.6
 font_scale_x = 76.47
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -2
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 4
 
 [digit_5]
 rect = 362, 466, 30, 38
-font = Arial
 font_size = 33.5
 font_scale_x = 70.59
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -3
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 5
 
 [digit_6]
 rect = 392, 466, 30, 38
-font = Arial
 font_size = 33.5
 font_scale_x = 70.59
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -3
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 6
 
 [digit_7]
 rect = 422, 466, 30, 38
-font = Arial
 font_size = 32.6
 font_scale_x = 81.25
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -4
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 7
 
 [digit_8]
 rect = 452, 466, 30, 38
-font = Arial
 font_size = 33.5
 font_scale_x = 70.59
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -4
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 8
 
 [digit_9]
 rect = 482, 466, 30, 38
-font = Arial
 font_size = 33.5
 font_scale_x = 70.59
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -4
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 9

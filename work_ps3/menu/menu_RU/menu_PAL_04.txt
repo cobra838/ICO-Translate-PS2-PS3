@@ -28,254 +28,136 @@ debug_bounds = false
 
 [accessing]
 rect = 0, 0, 512, 30
-font = Arial
 font_size = 25.6
 font_scale_x = 159.48
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -2
 margin_y = 4
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Доступ к данным
 
 [saving]
 rect = 0, 30, 512, 30
-font = Arial
 font_size = 25.6
 font_scale_x = 160.53
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -1
 margin_y = 4
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Сохранение
 
 [loading]
 rect = 0, 60, 512, 30
-font = Arial
 font_size = 25.6
 font_scale_x = 160.23
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 4
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Загрузка
 
 [formatting]
 rect = 0, 90, 512, 30
-font = Arial
 font_size = 25.6
 font_scale_x = 159.17
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 4
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Форматирование
 
 [loc_west_idol_stairs]
 rect = 0, 120, 512, 30
-font = Arial
 font_size = 26
 font_scale_x = 150
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -1
 margin_y = 4
 line_spacing = 4
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Западная лестница идола
 
 [file_saved]
 rect = 0, 150, 512, 30
-font = Arial
 font_size = 27.6
 font_scale_x = 135.92
 bold = true
-italic = false
 color = #000000FF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 4
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Файл сохранен.
 
 [full_pixel_mode]
 rect = 0, 180, 512, 40
-font = Arial
 font_size = 32.7
 font_scale_x = 147.49
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 14
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
 outline_width = 1
-outline_color = #000000FF
 glow_radius = 1
-glow_color = #000000C0
 text =
 Попиксельный режим
 
 [stereoscopic_3d]
 rect = 0, 220, 512, 40
-font = Arial
 font_size = 30.7
 font_scale_x = 153.98
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 3
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
 outline_width = 1
-outline_color = #000000FF
 glow_radius = 1
-glow_color = #000000C0
 text =
 Стереоскопическое 3D
 
 [resume_game]
 rect = 0, 270, 512, 40
-font = Arial
 font_size = 31.7
 font_scale_x = 148.13
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
 outline_width = 1
-outline_color = #000000FF
 glow_radius = 1
-glow_color = #000000C0
 text =
 Вернуться в игру
 
 [end_game]
 rect = 0, 310, 512, 40
-font = Arial
 font_size = 31.7
 font_scale_x = 148.3
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 6
-line_spacing = 0
-letter_spacing = 0
 outline_width = 1
-outline_color = #000000FF
 glow_radius = 1
-glow_color = #000000C0
 text =
 В главное меню
 
 [game_will_end]
 rect = 0, 350, 512, 60
-font = Arial
 font_size = 25.6
 font_scale_x = 160.43
-bold = false
-italic = false
 color = #000000FF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 1
 line_spacing = 11
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Возврат в главное меню.
 Продолжить?
 
 [game_will_end_id423]
 rect = 0, 410, 512, 70
-font = Arial
 font_size = 25.6
 font_scale_x = 160.43
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 8
 line_spacing = 9
-letter_spacing = 0
 outline_width = 1
-outline_color = #000000FF
 glow_radius = 1
-glow_color = #000000C0
 text =
 Возврат в главное меню.
 Продолжить?

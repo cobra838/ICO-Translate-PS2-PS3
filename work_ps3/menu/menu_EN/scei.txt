@@ -55,18 +55,10 @@ rect = 0, 0, 1024, 58
 font_size = 22.7
 font_scale_x = 234.01
 bold = true
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 1
 margin_y = 2
 line_spacing = 14
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Sony Computer Entertainment Europe
 Presents
@@ -75,19 +67,9 @@ Presents
 rect = 0, 60, 768, 60
 font_size = 31.6
 font_scale_x = 142.67
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 31
-line_spacing = 0
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 No Memory Card (PS2) inserted
 
@@ -95,19 +77,10 @@ No Memory Card (PS2) inserted
 rect = 0, 120, 768, 150
 font_size = 29.6
 font_scale_x = 152.6
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 2
 line_spacing = 3
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 Insufficient space
 on the Memory Card (PS2).
@@ -119,19 +92,10 @@ Do you want to start?
 rect = 0, 330, 512, 170
 font_size = 29.7
 font_scale_x = 150.57
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 1
 margin_y = 54
 line_spacing = 2
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 50 Hz display.
 Can be displayed
@@ -141,19 +105,10 @@ on all PAL televisions.
 rect = 512, 330, 512, 170
 font_size = 29.7
 font_scale_x = 151.19
-bold = false
-italic = false
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 40
 line_spacing = 2
-letter_spacing = 0
-outline_width = 0
-outline_color = #000000FF
-glow_radius = 0
-glow_color = #000000C0
 text =
 60 Hz display.
 Requires a television

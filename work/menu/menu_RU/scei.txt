@@ -12,40 +12,43 @@ bold = false
 italic = false
 color = #FFFFFFFF
 align = center
-vertical_align = center
+vertical_align = top
 margin_x = 0
 margin_y = 0
-line_spacing = 2
+line_spacing = 0
+letter_spacing = 0
 outline_width = 0
+outline_color = #000000FF
 glow_radius = 0
+glow_color = #000000C0
 wrap = false
 overflow = error
 min_font_size = 1
 debug_bounds = false
 
 [publisher_background]
-shape = rectangle
 rect = 0, 0, 512, 30
+shape = rectangle
 color = #010101FE
 debug_bounds = false
 
 [publisher_background_edge]
-shape = rectangle
 rect = 0, 30, 512, 1
+shape = rectangle
 color = #0000000E
 debug_bounds = false
 
 [display_50hz_frame]
-shape = polyline
 rect = 0, 165, 256, 85
+shape = polyline
 points = 14.50,13.50; 149.00,13.50; 169.50,2.00; 169.50,13.50; 240.50,13.50; 243.61,13.74; 246.50,14.44; 248.99,15.55; 250.89,17.00; 252.09,18.69; 252.50,20.50; 252.50,76.00; 252.09,77.81; 250.89,79.50; 248.99,80.95; 246.50,82.06; 243.61,82.76; 240.50,83.00; 14.50,83.00; 11.39,82.76; 8.50,82.06; 6.01,80.95; 4.11,79.50; 2.91,77.81; 2.50,76.00; 2.50,20.50; 2.91,18.69; 4.11,17.00; 6.01,15.55; 8.50,14.44; 11.39,13.74; 14.50,13.50
 stroke_width = 1.5
 color = #FFFFFFFC
 debug_bounds = false
 
 [display_60hz_frame]
-shape = polyline
 rect = 256, 165, 256, 85
+shape = polyline
 points = 241.50,13.50; 107.00,13.50; 86.50,2.00; 86.50,13.50; 15.50,13.50; 12.39,13.74; 9.50,14.44; 7.01,15.55; 5.11,17.00; 3.91,18.69; 3.50,20.50; 3.50,76.00; 3.91,77.81; 5.11,79.50; 7.01,80.95; 9.50,82.06; 12.39,82.76; 15.50,83.00; 241.50,83.00; 244.61,82.76; 247.50,82.06; 249.99,80.95; 251.89,79.50; 253.09,77.81; 253.50,76.00; 253.50,20.50; 253.09,18.69; 251.89,17.00; 249.99,15.55; 247.50,14.44; 244.61,13.74; 241.50,13.50
 stroke_width = 1.5
 color = #FFFFFFFC
@@ -56,7 +59,6 @@ rect = 0, 0, 512, 29
 font_size = 11.85
 font_scale_x = 223.81
 bold = true
-vertical_align = top
 margin_x = -1
 margin_y = 1
 line_spacing = 7
@@ -67,15 +69,9 @@ Sony Computer Entertainment Europe
 [no_card]
 rect = 0, 30, 384, 30
 font_size = 14.9
-letter_spacing = 0
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 16
-line_spacing = 0
-outline_width = 0
-glow_radius = 0
 font_scale_x = 154.5
 text =
 Карта памяти (PS2) не вставлена
@@ -83,15 +79,10 @@ text =
 [no_space_start]
 rect = 0, 60, 384, 75
 font_size = 13.65
-letter_spacing = 0
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 0
 line_spacing = 2
-outline_width = 0
-glow_radius = 0
 font_scale_x = 160.86
 text =
 На карте памяти (PS2)
@@ -104,7 +95,6 @@ text =
 rect = 0, 165, 256, 85
 font_size = 14.65
 font_scale_x = 154.69
-vertical_align = top
 margin_x = 1
 margin_y = 27
 line_spacing = 1
@@ -115,8 +105,6 @@ text =
 
 [display_60hz]
 rect = 256, 165, 256, 85
-align = center
-vertical_align = top
 margin_x = 1
 margin_y = 20
 font_size = 14.9

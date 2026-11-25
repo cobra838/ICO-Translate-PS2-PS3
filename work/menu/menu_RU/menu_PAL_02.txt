@@ -8,14 +8,19 @@ colors = 16
 font = Arial
 font_size = 15
 font_scale_x = 150
+bold = false
+italic = false
 color = #FFFFFFFF
 align = center
-vertical_align = center
+vertical_align = top
 margin_x = 0
 margin_y = 0
-line_spacing = 2
+line_spacing = 0
+letter_spacing = 0
 outline_width = 0
+outline_color = #000000FF
 glow_radius = 0
+glow_color = #000000C0
 wrap = false
 overflow = error
 min_font_size = 1
@@ -25,30 +30,20 @@ debug_bounds = false
 [no_card]
 rect = 0, 0, 340, 30
 font_size = 12.1
-letter_spacing = 0
 color = #000000FF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 8
 line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Карта памяти (PS2) не вставлена
 
 [no_space]
 rect = 0, 30, 340, 30
 font_size = 12.1
-letter_spacing = 0
 color = #000000FF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 0
 line_spacing = 3
-outline_width = 0
-glow_radius = 0
 text =
 На карте памяти (PS2)
 недостаточно свободного места.
@@ -56,15 +51,10 @@ text =
 [no_access]
 rect = 0, 60, 340, 30
 font_size = 12.1
-letter_spacing = 0
 color = #000000FF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 1
 line_spacing = 5
-outline_width = 0
-glow_radius = 0
 text =
 Нет доступа к
 карте памяти (PS2)
@@ -72,45 +62,30 @@ text =
 [format_failed]
 rect = 0, 90, 340, 15
 font_size = 12.1
-letter_spacing = 0
 color = #000000FF
-align = center
-vertical_align = top
 margin_x = 2
 margin_y = 0
 line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Ошибка форматирования.
 
 [load_failed]
 rect = 0, 105, 340, 15
 font_size = 12.1
-letter_spacing = 0
 color = #000000FF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 1
 line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Ошибка загрузки данных
 
 [overwrite]
 rect = 0, 120, 340, 45
 font_size = 12.1
-letter_spacing = 0
 color = #000000FF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 1
 line_spacing = 4
-outline_width = 0
-glow_radius = 0
 text =
 Данные в этом файле
 будут перезаписаны.
@@ -119,30 +94,20 @@ text =
 [save_failed]
 rect = 0, 165, 320, 15
 font_size = 12.1
-letter_spacing = 0
 color = #000000FF
-align = center
-vertical_align = top
 margin_x = 1
 margin_y = 2
 line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Ошибка сохранения.
 
 [do_not_remove]
 rect = 0, 180, 340, 45
 font_size = 12.1
-letter_spacing = 0
 color = #000000FF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 1
 line_spacing = 4
-outline_width = 0
-glow_radius = 0
 text =
 Не извлекайте карту памяти (PS2)
 и не выключайте консоль
@@ -150,45 +115,29 @@ text =
 [no_save_data]
 rect = 0, 225, 340, 15
 font_size = 12.1
-letter_spacing = 0
 color = #000000FF
-align = center
-vertical_align = top
 margin_x = 1
 margin_y = 1
 line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 Нет сохраненных данных.
 
 [need_360]
 rect = 0, 240, 340, 15
 font_size = 12.1
-letter_spacing = 0
 color = #000000FF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 2
 line_spacing = 2
-outline_width = 0
-glow_radius = 0
 text =
 (Требуется не менее 360 КБ)
 
 [loc_old_bridge]
 rect = 340, 0, 172, 15
 font_size = 16
-letter_spacing = 0
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 1
 margin_y = 0
-line_spacing = 0
-outline_width = 0
-glow_radius = 0
 font_scale_x = 151.32
 text =
 Старый мост
@@ -196,15 +145,9 @@ text =
 [loc_trolley_b]
 rect = 340, 15, 172, 15
 font_size = 15.75
-letter_spacing = 0
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 0
-line_spacing = 0
-outline_width = 0
-glow_radius = 0
 font_scale_x = 152.54
 text =
 Вагонетка 1
@@ -212,30 +155,18 @@ text =
 [loc_trolley_a]
 rect = 340, 30, 172, 15
 font_size = 16
-letter_spacing = 0
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 2
 margin_y = 0
-line_spacing = 0
-outline_width = 0
-glow_radius = 0
 text =
 Вагонетка 2
 
 [loc_crane]
 rect = 340, 45, 172, 15
 font_size = 14
-letter_spacing = 0
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = -1
 margin_y = 0
-line_spacing = 0
-outline_width = 0
-glow_radius = 0
 font_scale_x = 146.67
 text =
 Подъемный кран
@@ -243,15 +174,9 @@ text =
 [loc_graveyard]
 rect = 340, 60, 172, 15
 font_size = 16
-letter_spacing = 0
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 0
-line_spacing = 0
-outline_width = 0
-glow_radius = 0
 font_scale_x = 154.79
 text =
 Кладбище
@@ -259,15 +184,9 @@ text =
 [loc_east_arena]
 rect = 340, 75, 172, 15
 font_size = 14
-letter_spacing = 0
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 0
-line_spacing = 0
-outline_width = 0
-glow_radius = 0
 font_scale_x = 152.56
 text =
 Восточная арена
@@ -275,15 +194,9 @@ text =
 [loc_east_reflector]
 rect = 340, 90, 172, 15
 font_size = 15
-letter_spacing = 0
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 0
-line_spacing = 0
-outline_width = 0
-glow_radius = 0
 font_scale_x = 136.28
 text =
 Вост. отражатель
@@ -291,15 +204,9 @@ text =
 [loc_waterfall]
 rect = 340, 105, 172, 15
 font_size = 16.45
-letter_spacing = 0
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 1
 margin_y = 0
-line_spacing = 0
-outline_width = 0
-glow_radius = 0
 font_scale_x = 153.23
 text =
 Водопад
@@ -307,15 +214,9 @@ text =
 [loc_gondola]
 rect = 340, 120, 172, 15
 font_size = 16.7
-letter_spacing = 0
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 0
-line_spacing = 0
-outline_width = 0
-glow_radius = 0
 font_scale_x = 148.39
 text =
 Гондола
@@ -324,28 +225,17 @@ text =
 rect = 340, 135, 172, 15
 font_size = 14.66
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 0
-line_spacing = 0
-outline_width = 0
-glow_radius = 0
 text =
 Водохранилище
 
 [loc_sandy_beach]
 rect = 340, 150, 172, 15
 font_size = 15
-letter_spacing = 0
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 0
 margin_y = 0
-line_spacing = 0
-outline_width = 0
-glow_radius = 0
 font_scale_x = 152.63
 text =
 Песчаный пляж
@@ -353,15 +243,9 @@ text =
 [loc_windmill]
 rect = 320, 165, 192, 15
 font_size = 13.40
-letter_spacing = 0
 color = #FFFFFFFF
-align = center
-vertical_align = top
 margin_x = 4
 margin_y = 0
-line_spacing = 0
-outline_width = 0
-glow_radius = 0
 font_scale_x = 149.18
 text =
 Ветряная мельница
@@ -370,10 +254,10 @@ text =
 rect = 340, 240, 40, 15
 font_size = 13
 font_scale_x = 207.69
-vertical_align = top
 margin_x = -1
 margin_y = 3
-line_spacing = 0
+outline_width = 1
+outline_color = #000000FF
 text =
 R1
 
@@ -381,9 +265,9 @@ R1
 rect = 380, 240, 40, 15
 font_size = 13
 font_scale_x = 200
-vertical_align = top
 margin_y = 3
-line_spacing = 0
+outline_width = 1
+outline_color = #000000FF
 text =
 R2
 
@@ -391,10 +275,10 @@ R2
 rect = 420, 240, 40, 15
 font_size = 13.75
 font_scale_x = 176.92
-vertical_align = top
 margin_x = -3
 margin_y = 3
-line_spacing = 0
+outline_width = 1
+outline_color = #000000FF
 text =
 L1
 
@@ -402,9 +286,9 @@ L1
 rect = 460, 240, 40, 15
 font_size = 14
 font_scale_x = 173.33
-vertical_align = top
 margin_x = -2
 margin_y = 3
-line_spacing = 0
+outline_width = 1
+outline_color = #000000FF
 text =
 L2

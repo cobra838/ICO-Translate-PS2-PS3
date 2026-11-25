@@ -1,0 +1,18 @@
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\menu\menu_EN\menu_PAL_01.txt"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\menu\menu_EN\menu_PAL_02.txt"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\menu\menu_EN\menu_PAL_03.txt"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\menu\menu_EN\menu_PAL_03_us.txt"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\menu\menu_EN\menu_PAL_04.txt"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\menu\menu_EN\s3d_alert_uk.txt"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\menu\menu_EN\scei.txt"
+
+
+
+
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\menu\menu_RU\menu_PAL_01.txt"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\menu\menu_RU\menu_PAL_02.txt"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\menu\menu_RU\menu_PAL_03.txt"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\menu\menu_RU\menu_PAL_03_us.txt"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\menu\menu_RU\menu_PAL_04.txt"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\menu\menu_RU\s3d_alert_uk.txt"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\menu\menu_RU\scei.txt"
