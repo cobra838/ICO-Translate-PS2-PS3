@@ -190,8 +190,10 @@ font_scale_x = 150
 color = #FFFFFFFF
 align = right
 margin_x = 2
-margin_y = 7
+margin_y = 0
 letter_spacing = -0.12
+outline_width = 1
+glow_radius = 1
 text =
 Как держать Йорду
 
@@ -203,6 +205,8 @@ color = #FFFFFFFF
 align = right
 margin_x = 12
 margin_y = 6
+outline_width = 1
+glow_radius = 1
 text =
 Настройки управления
 
@@ -215,6 +219,8 @@ align = right
 margin_x = 14
 margin_y = 6
 letter_spacing = -0.24
+outline_width = 1
+glow_radius = 1
 text =
 Яркость
 

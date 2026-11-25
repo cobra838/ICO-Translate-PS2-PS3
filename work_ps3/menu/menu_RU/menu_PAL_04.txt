@@ -90,11 +90,11 @@ text =
 
 [full_pixel_mode]
 rect = 0, 180, 512, 40
-font_size = 32.7
+font_size = 32
 font_scale_x = 147.49
 color = #FFFFFFFF
 margin_x = 14
-margin_y = 6
+margin_y = 0
 outline_width = 1
 glow_radius = 1
 text =
@@ -102,7 +102,7 @@ text =
 
 [stereoscopic_3d]
 rect = 0, 220, 512, 40
-font_size = 30.7
+font_size = 30
 font_scale_x = 153.98
 color = #FFFFFFFF
 margin_x = 3

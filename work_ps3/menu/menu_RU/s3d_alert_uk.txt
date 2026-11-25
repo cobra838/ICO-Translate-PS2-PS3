@@ -51,7 +51,7 @@ text =
 [keep_settings]
 rect = 0, 310, 512, 82
 font_size = 35.7
-font_scale_x = 60.75
+font_scale_x = 60.68
 color = #FFFFFFFF
 margin_x = 0
 margin_y = 11
