@@ -4,7 +4,7 @@ alpha = 128
 color_mode = rgba
 debug_bounds = false
 
-font = ../work/font/BalsamiqSans-Bold.ttf
+font = arial
 font_size = 30
 font_scale_x = 130
 bold = true

@@ -4,7 +4,7 @@ alpha = 128
 color_mode = indexed
 debug_bounds = false
 
-font = font/BalsamiqSans-Bold.ttf
+font = arial
 font_size = 15
 font_scale_x = 130
 bold = true

@@ -3,7 +3,7 @@ canvas_height = 48
 alpha = 128
 color_mode = indexed
 
-font = ../font/BalsamiqSans-Bold.ttf
+font = arial
 font_size = 17
 font_scale_x = 130
 bold = true
