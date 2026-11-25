@@ -374,19 +374,27 @@ def indexed_png(image: Image.Image, count: int, fixed_colors=(), alpha_max: int 
                 candidates.append(pixel)
         if len(candidates) > count:
             raise ValueError("rectangle colors exceed the palette; use colors = 256")
+        single_rgb = len({pixel[:3] for pixel in colors if pixel[3]}) == 1
         groups = {}
         available = count - len(candidates)
         if available:
             source = image
-            if fixed_colors:
+            if fixed_colors or single_rgb:
                 reserved = set(candidates)
                 remaining = b"".join(bytes(pixel) for pixel in pixels(image)
                                      if pixel not in reserved)
                 source = Image.frombytes("RGBA", (len(remaining) // 4, 1), remaining)
-            reduced = source.quantize(
-                colors=available, method=Image.Quantize.FASTOCTREE,
-                dither=Image.Dither.NONE,
-            )
+            # For one RGB color, spend the palette on opacity rather than RGB octree bins.
+            if single_rgb:
+                reduced = source.getchannel("A").convert("RGB").quantize(
+                    colors=available, method=Image.Quantize.MEDIANCUT,
+                    dither=Image.Dither.NONE,
+                )
+            else:
+                reduced = source.quantize(
+                    colors=available, method=Image.Quantize.FASTOCTREE,
+                    dither=Image.Dither.NONE,
+                )
             for (index, pixel), frequency in Counter(
                     zip(reduced.tobytes(), pixels(source))).items():
                 groups.setdefault(index, Counter())[pixel] = frequency
