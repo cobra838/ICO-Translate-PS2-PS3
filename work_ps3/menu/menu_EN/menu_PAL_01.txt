@@ -43,22 +43,22 @@ rect = 8, 188, 752, 4
 color = #979797EE
 
 [streoscopic_3d]
-rect = 0, 240, 384, 50
+rect = 0, 252, 370, 40
 font_size = 25.6
 font_scale_x = 160.22
 color = #FFFFFFFF
-margin_x = -8
-margin_y = 16
+margin_x = -1
+margin_y = 4
 text =
 Stereoscopic 3D
 
 [enable_streoscopic_3d]
-rect = 384, 240, 384, 50
+rect = 396, 250, 360, 40
 font_size = 30.7
 font_scale_x = 100.3
 color = #FFFFFFFF
 margin_x = 0
-margin_y = 16
+margin_y = 6
 outline_width = 0
 outline_color = #000000FF
 glow_radius = 2
@@ -71,17 +71,17 @@ text =
 Enable Stereoscopic 3D
 
 [select_save]
-rect = 0, 290, 768, 40
+rect = 0, 300, 768, 30
 font_size = 27.6
 color = #FFFFFFFF
 margin_x = -1
-margin_y = 14
+margin_y = 4
 font_scale_x = 144.27
 text =
 Select user file to save to.
 
 [select_load]
-rect = 0, 330, 768, 40
+rect = 0, 330, 768, 30
 font_size = 27.6
 color = #FFFFFFFF
 margin_x = -1

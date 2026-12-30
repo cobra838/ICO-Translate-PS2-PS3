@@ -267,10 +267,9 @@ font_size = 27
 font_scale_x = 150
 color = #FFFFFFFF
 align = right
-margin_x = 2
-margin_y = 0
+margin_x = 3
+margin_y = 1
 letter_spacing = -0.12
-outline_width = 1
 glow_radius = 2
 glow_mode = gaussian
 glow_spread = 1
@@ -286,9 +285,8 @@ font_size = 26.98
 font_scale_x = 150
 color = #FFFFFFFF
 align = right
-margin_x = 12
-margin_y = 6
-outline_width = 1
+margin_x = 13
+margin_y = 7
 glow_radius = 2
 glow_mode = gaussian
 glow_spread = 1
@@ -304,10 +302,9 @@ font_size = 27.26
 font_scale_x = 150
 color = #FFFFFFFF
 align = right
-margin_x = 14
-margin_y = 6
+margin_x = 15
+margin_y = 7
 letter_spacing = -0.24
-outline_width = 1
 glow_radius = 2
 glow_mode = gaussian
 glow_spread = 1
@@ -534,12 +531,12 @@ text =
 ICO © 2002 - 2011 Sony Computer Entertainment Inc.
 
 [minimum]
-rect = 0, 80, 256, 40
+rect = 0, 78, 256, 40
 font_size = 31.7
 font_scale_x = 148.82
 color = #FFFFFFFF
 margin_x = -20
-margin_y = 7
+margin_y = 9
 glow_mode = gaussian
 glow_radius = 2
 glow_spread = 1
@@ -550,12 +547,12 @@ text =
 Минимум
 
 [maximum]
-rect = 256, 80, 256, 40
+rect = 256, 78, 256, 40
 font_size = 31.7
 font_scale_x = 148.53
 color = #FFFFFFFF
 margin_x = -14
-margin_y = 7
+margin_y = 9
 glow_mode = gaussian
 glow_radius = 2
 glow_spread = 1
