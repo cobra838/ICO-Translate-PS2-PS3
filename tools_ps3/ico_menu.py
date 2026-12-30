@@ -27,8 +27,8 @@ import numpy as np
 from PIL import Image
 
 
-renderer_path = Path(__file__).resolve().parents[1] / 'tools_ps2/sotc_menu.py'
-renderer_spec = importlib.util.spec_from_file_location('_sotc_ps2_menu', renderer_path)
+renderer_path = Path(__file__).resolve().parents[1] / 'tools_ps2/ico_menu.py'
+renderer_spec = importlib.util.spec_from_file_location('_ico_ps2_menu', renderer_path)
 menu_renderer = importlib.util.module_from_spec(renderer_spec)
 sys.modules[renderer_spec.name] = menu_renderer
 renderer_spec.loader.exec_module(menu_renderer)
@@ -39,7 +39,7 @@ def encode_menu_dds(canvas: Image.Image, count: int) -> bytes:
     linear = bool(current.width & (current.width - 1) or current.height & (current.height - 1))
     if linear and (count != 1 or current.getchannel('A').getextrema() != (255, 255)):
         raise ValueError('non-power-of-two images require mipmaps = 1 and a fully opaque canvas')
-    levels = ico_ctxr.Texture(ctxr_format=0xBE if linear else 0x85, ctxr_version=ico_ctxr.SOTC_VERSION)
+    levels = ico_ctxr.Texture(ctxr_format=0xBE if linear else 0x85)
     for width, height in ico_ctxr.dimensions(current.width, current.height, count, linear=linear):
         if current.size != (width, height):
             current = current.resize((width, height), Image.Resampling.BOX)

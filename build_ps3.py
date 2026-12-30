@@ -114,7 +114,7 @@ def build(args: argparse.Namespace, work: Path) -> dict[Path, Path]:
     changes = {}
     language = "eg" if args.language == "US" else args.language.lower()
     dds = work / "text_dds"
-    run_tool("ico_subtitles.py", args.text, dds, *(["--force"] if args.force else []))
+    run_tool("ico_menu.py", args.text, dds, *(["--force"] if args.force else []))
     counts = [0, 0, 0]
     for path in sorted(dds.glob("*.dds")):
         number = path.stem
@@ -200,7 +200,7 @@ def main() -> int:
                 raise NotADirectoryError(f"TXT/DDS/PNG folder not found: {path}")
         if args.menu_common is not None and not any((args.menu_common / part).is_dir() for part in ("Font", "text")):
             raise NotADirectoryError(f"Common folder must contain Font and/or text: {args.menu_common}")
-        for name in ("ico_subtitles.py", "ico_menu.py", "ico_ctxr.py"):
+        for name in ("ico_menu.py", "ico_ctxr.py"):
             if not (ROOT / "tools_ps3" / name).is_file():
                 raise FileNotFoundError(f"Tool not found: {ROOT / 'tools_ps3' / name}")
         work = Path(tempfile.mkdtemp(prefix=WORK_PREFIX, dir=ROOT))

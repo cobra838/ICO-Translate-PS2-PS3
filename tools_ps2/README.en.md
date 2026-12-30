@@ -5,7 +5,7 @@
 Create subtitle PNGs from `work_ps2\text_rus.txt`:
 
 ```cmd
-python tools_ps2\ico_subtitles.py "work_ps2\text_rus.txt" "work_ps2\text_rus_png" --overwrite
+python tools_ps2\ico_menu.py "work_ps2\text_rus.txt" "work_ps2\text_rus_png" --overwrite
 ```
 
 Each `[XXX.png]` block creates a separate texture. The TXT format and command-line options are described in section 6. The generated PNGs are used in “Repacking” below.
@@ -57,7 +57,7 @@ ___
 
 ## Repacking
 
-1. Pack the subtitle PNGs created by `ico_subtitles.py` in `work_ps2\text_rus_png` into `work_ps2\text_rus_tm2`. Then pack the PAL menu and startup menu PNGs:
+1. Pack the subtitle PNGs created by `ico_menu.py` in `work_ps2\text_rus_png` into `work_ps2\text_rus_tm2`. Then pack the PAL menu and startup menu PNGs:
 
 ```cmd
 python tools_ps2\ico_tm2.py pack-dir "work_ps2\text_rus_png" "work_ps2\text_rus_tm2"
@@ -260,36 +260,13 @@ python tools_ps2\ico_tm2.py pack-dir "work_ps2\menu_common_png\Font" "work_ps2\m
 python tools_ps2\ico_tm2.py pack-dir "work_ps2\menu_common_png\text" "work_ps2\menu_common_new\text"
 ```
 
-## 6. ico_subtitles.py — subtitles from TXT to ICO PNG
-
-`tools_ps2\ico_subtitles.py` creates subtitle textures from a txt file.
+## 6. ico_menu.py — subtitles from TXT to PNG
 
 ```cmd
-python tools_ps2\ico_subtitles.py "work_ps2\text_rus.txt" "work_ps2\text_rus_png" --overwrite
+python tools_ps2\ico_menu.py "work_ps2\text_rus.txt" "work_ps2\text_rus_png" --overwrite
 ```
 
-`--overwrite` allows PNGs to be overwritten. `--force` allows text to be clipped beyond the canvas boundaries; `overflow = shrink` reduces the font size instead.
-
-List system fonts:
-
-```cmd
-python tools_ps2\ico_subtitles.py --list-fonts
-```
-
-### Settings at the beginning of the txt file
-
-- `font` — a system font name (for example, `Arial`) or a path relative to the TXT: here, `work_ps2\font\BalsamiqSans-Bold.ttf`.
-- `font_size` accepts fractional values with a decimal point, for example `17.5`.
-- `font_scale_x` sets letter width as a percentage.
-- With `center`, `margin_x` and `margin_y` shift the text from the center: positive values move it right and down, negative values move it left and up. `0` keeps the text centered.
-- `line_spacing` — the distance between lines, starting at zero.
-- `letter_spacing` — additional spacing between letters.
-- A `512×48` canvas produces a `256×128` PNG: the script splits the text into two halves for the game automatically.
-- `debug_bounds = true` marks the outermost allowed pixels with a red border. Set it to `false` for final generation.
-
-Unspecified settings use default values.
-
-The parameter list in English is at the beginning of `tools_ps2\ico_subtitles.py`.
+The parameter list is at the beginning of `tools_ps2/ico_menu.py`.
 
 ### Distributing translated subtitles
 

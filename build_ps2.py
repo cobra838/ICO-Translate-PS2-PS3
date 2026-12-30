@@ -96,7 +96,7 @@ def build(args: argparse.Namespace, work: Path) -> Path:
     png = work / "text_png"
     tm2 = work / "text_tm2"
     force = ["--force"] if args.force else []
-    run_tool("ico_subtitles.py", args.text, png, *force)
+    run_tool("ico_menu.py", args.text, png, *force)
     run_tool("ico_tm2.py", "pack-dir", png, tm2)
     copy_subtitles(tm2, work / f"{args.language}01" / "files", work / f"{args.language}02" / "files", args.language)
 
@@ -170,7 +170,7 @@ def main() -> int:
         if args.menu_common is not None:
             if not any((args.menu_common / folder).is_dir() for folder in ("Font", "text")):
                 raise NotADirectoryError(f"COMMON folder must contain Font and/or text: {args.menu_common}")
-        for name in ("ico_archive_df.py", "ico_nested_df.py", "ico_jim.py", "ico_subtitles.py", "ico_menu.py", "ico_tm2.py", "ico_menu_sync.py"):
+        for name in ("ico_archive_df.py", "ico_nested_df.py", "ico_jim.py", "ico_menu.py", "ico_tm2.py", "ico_menu_sync.py"):
             if not (ROOT / "tools_ps2" / name).is_file():
                 raise FileNotFoundError(f"Tool not found: {ROOT / 'tools_ps2' / name}")
         gzip = ROOT / "tools_ps2" / "gzip-1.15" / "gzip.exe"

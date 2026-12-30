@@ -5,7 +5,7 @@
 Создать PNG субтитров из `work_ps2\text_rus.txt`:
 
 ```cmd
-python tools_ps2\ico_subtitles.py "work_ps2\text_rus.txt" "work_ps2\text_rus_png" --overwrite
+python tools_ps2\ico_menu.py "work_ps2\text_rus.txt" "work_ps2\text_rus_png" --overwrite
 ```
 
 Каждый блок `[XXX.png]` создает отдельную текстуру. Формат TXT и параметры запуска описаны в разделе 6. Созданные PNG используются в «Сборке обратно» ниже.
@@ -57,7 +57,7 @@ ___
 
 ## Сборка обратно
 
-1. Собрать PNG субтитров, созданные `ico_subtitles.py` в `work_ps2\text_rus_png`, в `work_ps2\text_rus_tm2`. Затем собрать PNG PAL меню и меню запуска:
+1. Собрать PNG субтитров, созданные `ico_menu.py` в `work_ps2\text_rus_png`, в `work_ps2\text_rus_tm2`. Затем собрать PNG PAL меню и меню запуска:
 
 ```cmd
 python tools_ps2\ico_tm2.py pack-dir "work_ps2\text_rus_png" "work_ps2\text_rus_tm2"
@@ -266,36 +266,13 @@ python tools_ps2\ico_tm2.py pack-dir "work_ps2\menu_common_png\Font" "work_ps2\m
 python tools_ps2\ico_tm2.py pack-dir "work_ps2\menu_common_png\text" "work_ps2\menu_common_new\text"
 ```
 
-## 6. ico_subtitles.py — субтитры из TXT в ICO PNG
-
-`tools_ps2\ico_subtitles.py` создает текстуры субтитров из txt файла.
+## 6. ico_menu.py — субтитры из TXT в PNG
 
 ```cmd
-python tools_ps2\ico_subtitles.py "work_ps2\text_rus.txt" "work_ps2\text_rus_png" --overwrite
+python tools_ps2\ico_menu.py "work_ps2\text_rus.txt" "work_ps2\text_rus_png" --overwrite
 ```
 
-`--overwrite` разрешает перезапись PNG. `--force` разрешает обрезание текста за границами холста; `overflow = shrink` вместо этого уменьшает размер шрифта.
-
-Посмотреть системные шрифты:
-
-```cmd
-python tools_ps2\ico_subtitles.py --list-fonts
-```
-
-### Настройки в начале txt-файла
-
-- `font` — имя системного шрифта (например, `Arial`) или путь относительно TXT: здесь `work_ps2\font\BalsamiqSans-Bold.ttf`.
-- `font_size` допускает дробные значения через точку, например `17.5`.
-- `font_scale_x` задаёт ширину букв в процентах.
-- При `center` параметры `margin_x` и `margin_y` сдвигают текст от центра: положительные значения вправо и вниз, отрицательные — влево и вверх. `0` оставляет текст по центру.
-- `line_spacing` — расстояние между строками, от нуля.
-- `letter_spacing` — дополнительное расстояние между буквами.
-- При холсте `512×48` получается PNG `256×128`: скрипт сам разделяет надпись на две половины для игры.
-- `debug_bounds = true` закрашивает крайние допустимые пиксели красной рамкой. Для финальной генерации задайте `false`.
-
-Неуказанные настройки используют значения по умолчанию.
-
-Список параметров на английском находится в начале `tools_ps2\ico_subtitles.py`.
+Список параметров находится в начале `tools_ps2/ico_menu.py`.
 
 ### Распределение переведённых субтитров
 
