@@ -95,7 +95,12 @@ color = #FFFFFFFF
 margin_x = 86
 margin_y = 6
 outline_width = 1
-glow_radius = 1
+glow_radius = 2
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Full Pixel Mode
 
@@ -107,7 +112,12 @@ color = #FFFFFFFF
 margin_x = 73
 margin_y = 6
 outline_width = 1
-glow_radius = 1
+glow_radius = 2
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Stereoscopic 3D
 
@@ -119,7 +129,12 @@ color = #FFFFFFFF
 margin_x = 0
 margin_y = 6
 outline_width = 1
-glow_radius = 1
+glow_radius = 2
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Resume Game
 
@@ -131,18 +146,24 @@ color = #FFFFFFFF
 margin_x = 0
 margin_y = 6
 outline_width = 1
-glow_radius = 1
+glow_radius = 2
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Return to title screen
 
 [game_will_end]
 rect = 0, 350, 512, 60
 font_size = 25.6
-font_scale_x = 160.43
+font_scale_x = 146.4
 color = #000000FF
 margin_x = 0
 margin_y = 4
 line_spacing = 11
+bold = true
 text =
 Return to the title screen
 Is this okay?
@@ -156,7 +177,12 @@ margin_x = 0
 margin_y = 8
 line_spacing = 9
 outline_width = 1
-glow_radius = 1
+glow_radius = 2
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Return to the title screen
 Is this okay?

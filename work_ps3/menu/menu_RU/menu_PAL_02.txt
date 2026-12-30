@@ -28,22 +28,25 @@ debug_bounds = false
 
 [load_failed]
 rect = 0, 210, 680, 30
-font_size = 24.2
+font_size = 25.6
 font_scale_x = 150
 color = #000000FF
 margin_x = 0
 margin_y = 4
+bold = true
 text =
 Ошибка загрузки данных
 
 [overwrite]
 rect = 0, 240, 680, 90
-font_size = 24.2
-font_scale_x = 150
+font_size = 25.6
+font_scale_x = 145.85
 color = #000000FF
 margin_x = -1
-margin_y = 2
-line_spacing = 8
+margin_y = 4
+line_spacing = 1
+bold = true
+line_spacing_mode = baseline
 text =
 Данные в этом файле
 будут перезаписаны.
@@ -51,22 +54,25 @@ text =
 
 [save_failed]
 rect = 0, 330, 640, 30
-font_size = 24.2
+font_size = 25.6
 font_scale_x = 150
 color = #000000FF
 margin_x = 2
 margin_y = 4
+bold = true
 text =
 Ошибка сохранения.
 
 [do_not_remove]
 rect = 0, 360, 680, 90
-font_size = 24.2
+font_size = 25.6
 font_scale_x = 150
 color = #000000FF
 margin_x = 0
 margin_y = 4
-line_spacing = 8
+line_spacing = 1
+bold = true
+line_spacing_mode = baseline
 text =
 Не выключайте консоль,
 пока мигает индикатор
@@ -74,11 +80,12 @@ text =
 
 [no_save_data]
 rect = 0, 450, 680, 30
-font_size = 24.2
+font_size = 25.6
 font_scale_x = 150
 color = #000000FF
 margin_x = -2
 margin_y = 4
+bold = true
 text =
 Нет сохраненных данных.
 

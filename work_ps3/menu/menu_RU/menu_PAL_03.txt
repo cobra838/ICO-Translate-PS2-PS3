@@ -34,6 +34,12 @@ color = #FFFFFFFF
 margin_x = -2
 margin_y = 8
 letter_spacing = 0.18
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Включить
 
@@ -45,6 +51,12 @@ color = #FFFFFFFF
 margin_x = 0
 margin_y = 8
 letter_spacing = 0.16
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Выключить
 
@@ -56,6 +68,12 @@ color = #FFFFFFFF
 margin_x = 0
 margin_y = 6
 letter_spacing = -0.28
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Продолжить
 
@@ -67,6 +85,12 @@ color = #FFFFFFFF
 margin_x = 6
 margin_y = 10
 letter_spacing = 0.22
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Новая игра
 
@@ -79,6 +103,12 @@ align = left
 margin_x = 12
 margin_y = 7
 letter_spacing = -0.12
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Назад
 
@@ -90,6 +120,12 @@ color = #FFFFFFFF
 margin_x = -2
 margin_y = 7
 letter_spacing = -0.84
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Назад
 
@@ -100,6 +136,12 @@ font_scale_x = 150
 color = #FFFFFFFF
 margin_x = -2
 margin_y = 10
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Сохранить?
 
@@ -112,6 +154,12 @@ align = left
 margin_x = 12
 margin_y = 6
 letter_spacing = -0.4
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Настройки
 
@@ -123,6 +171,12 @@ color = #FFFFFFFF
 align = left
 margin_x = 12
 margin_y = 7
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Назад
 
@@ -135,6 +189,12 @@ align = left
 margin_x = 12
 margin_y = 7
 letter_spacing = -0.1
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 В главное меню
 
@@ -158,6 +218,12 @@ align = right
 margin_x = 16
 margin_y = 6
 letter_spacing = -0.3
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Эффект пленки
 
@@ -169,6 +235,12 @@ color = #FFFFFFFF
 margin_x = -2
 margin_y = 7
 letter_spacing = -1.38
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 ВКЛ.
 
@@ -180,6 +252,12 @@ color = #FFFFFFFF
 margin_x = 0
 margin_y = 7
 letter_spacing = -0.62
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 ВЫКЛ.
 
@@ -193,7 +271,12 @@ margin_x = 2
 margin_y = 0
 letter_spacing = -0.12
 outline_width = 1
-glow_radius = 1
+glow_radius = 2
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Как держать Йорду
 
@@ -206,7 +289,12 @@ align = right
 margin_x = 12
 margin_y = 6
 outline_width = 1
-glow_radius = 1
+glow_radius = 2
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Настройки управления
 
@@ -220,7 +308,12 @@ margin_x = 14
 margin_y = 6
 letter_spacing = -0.24
 outline_width = 1
-glow_radius = 1
+glow_radius = 2
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Яркость
 
@@ -233,6 +326,12 @@ align = right
 margin_x = 14
 margin_y = 7
 letter_spacing = -0.04
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Игроки
 
@@ -256,6 +355,12 @@ align = right
 margin_x = 14
 margin_y = 10
 letter_spacing = 0.1
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Прыжок
 
@@ -268,6 +373,12 @@ align = right
 margin_x = 14
 margin_y = 7
 letter_spacing = -0.16
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Атака
 
@@ -280,6 +391,12 @@ align = right
 margin_x = 12
 margin_y = 6
 letter_spacing = -0.24
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Действие
 
@@ -291,6 +408,12 @@ color = #FFFFFFFF
 align = right
 margin_x = 12
 margin_y = 7
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Отпустить
 
@@ -303,6 +426,12 @@ align = right
 margin_x = 12
 margin_y = 8
 letter_spacing = -0.02
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Взять за руку / Позвать
 
@@ -315,6 +444,12 @@ align = right
 margin_x = 10
 margin_y = 7
 letter_spacing = -0.5
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Зум
 
@@ -327,6 +462,12 @@ align = left
 margin_x = 12
 margin_y = 6
 letter_spacing = 0.34
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 По умолчанию
 
@@ -349,6 +490,12 @@ color = #FFFFFFFF
 margin_x = -1
 margin_y = 7
 letter_spacing = 0.62
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Настройте кнопками направления
 
@@ -359,6 +506,12 @@ font_scale_x = 150
 color = #FFFFFFFF
 margin_x = -2
 margin_y = 6
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Продолжить?
 
@@ -370,7 +523,13 @@ color = #FFFFFFFF
 margin_x = -1
 margin_y = 10
 outline_width = 0
-glow_radius = 1.5
+glow_radius = 2
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 1.5
+glow_noise = 30
+glow_color = #404040FF
+text_blur = 0.35
 text =
 ICO © 2002 - 2011 Sony Computer Entertainment Inc.
 
@@ -381,6 +540,12 @@ font_scale_x = 148.82
 color = #FFFFFFFF
 margin_x = -20
 margin_y = 7
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Минимум
 
@@ -391,5 +556,11 @@ font_scale_x = 148.53
 color = #FFFFFFFF
 margin_x = -14
 margin_y = 7
+glow_mode = gaussian
+glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Максимум

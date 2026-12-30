@@ -34,6 +34,12 @@ letter_spacing = 0.12
 color = #FFFFFFFF
 margin_x = 1
 margin_y = 3
+glow_mode = gaussian
+glow_radius = 1.8
+glow_spread = 1
+glow_strength = 2.4
+glow_noise = 30
+glow_color = #000000E0
 text =
 Вибрация
 
@@ -44,6 +50,12 @@ letter_spacing = 0.09
 color = #FFFFFFFF
 margin_x = 1
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.8
+glow_spread = 1
+glow_strength = 2.4
+glow_noise = 30
+glow_color = #000000E0
 text =
 Включить
 
@@ -54,6 +66,12 @@ letter_spacing = 0.08
 color = #FFFFFFFF
 margin_x = 0
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.8
+glow_spread = 1
+glow_strength = 2.4
+glow_noise = 30
+glow_color = #000000E0
 text =
 Выключить
 
@@ -64,6 +82,12 @@ letter_spacing = -0.14
 color = #FFFFFFFF
 margin_x = 0
 margin_y = 3
+glow_mode = gaussian
+glow_radius = 1.8
+glow_spread = 1
+glow_strength = 2.4
+glow_noise = 30
+glow_color = #000000E0
 text =
 Продолжить
 
@@ -74,6 +98,12 @@ letter_spacing = 0.11
 color = #FFFFFFFF
 margin_x = 3
 margin_y = 5
+glow_mode = gaussian
+glow_radius = 1.8
+glow_spread = 1
+glow_strength = 2.4
+glow_noise = 30
+glow_color = #000000E0
 text =
 Новая игра
 
@@ -85,6 +115,12 @@ color = #FFFFFFFF
 align = left
 margin_x = 6
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Назад
 
@@ -95,6 +131,12 @@ letter_spacing = -0.42
 color = #FFFFFFFF
 margin_x = -1
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Назад
 
@@ -105,6 +147,12 @@ letter_spacing = 0
 color = #FFFFFFFF
 margin_x = -2
 margin_y = 5
+glow_mode = gaussian
+glow_radius = 1.8
+glow_spread = 1
+glow_strength = 2.4
+glow_noise = 30
+glow_color = #000000E0
 text =
 Сохранить?
 
@@ -116,6 +164,12 @@ color = #FFFFFFFF
 align = left
 margin_x = 6
 margin_y = 3
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Настройки
 
@@ -127,6 +181,12 @@ color = #FFFFFFFF
 align = left
 margin_x = 6
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Назад
 
@@ -138,6 +198,12 @@ color = #FFFFFFFF
 align = left
 margin_x = 6
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Завершить игру
 
@@ -159,6 +225,12 @@ color = #FFFFFFFF
 align = right
 margin_x = 8
 margin_y = 3
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Эффект пленки
 
@@ -170,6 +242,12 @@ color = #FFFFFFFF
 align = right
 margin_x = 6
 margin_y = 5
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Звук
 
@@ -180,6 +258,12 @@ letter_spacing = -0.69
 color = #FFFFFFFF
 margin_x = 0
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Стерео
 
@@ -190,6 +274,12 @@ letter_spacing = -0.31
 color = #FFFFFFFF
 margin_x = 1
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Моно
 
@@ -201,6 +291,12 @@ color = #FFFFFFFF
 align = right
 margin_x = 6
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Вибрация
 
@@ -212,6 +308,12 @@ color = #FFFFFFFF
 align = right
 margin_x = 7
 margin_y = 0
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Как держать Йорду
 
@@ -223,6 +325,12 @@ color = #FFFFFFFF
 align = right
 margin_x = 6
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Настройки управления
 
@@ -234,6 +342,12 @@ color = #FFFFFFFF
 align = right
 margin_x = 7
 margin_y = 3
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Яркость
 
@@ -245,6 +359,12 @@ color = #FFFFFFFF
 align = right
 margin_x = 7
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Игроки
 
@@ -266,6 +386,12 @@ color = #FFFFFFFF
 align = right
 margin_x = 7
 margin_y = 5
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Прыжок
 
@@ -277,6 +403,12 @@ color = #FFFFFFFF
 align = right
 margin_x = 7
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Атака
 
@@ -288,6 +420,12 @@ color = #FFFFFFFF
 align = right
 margin_x = 6
 margin_y = 3
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Действие
 
@@ -299,6 +437,12 @@ color = #FFFFFFFF
 align = right
 margin_x = 6
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Отпустить
 
@@ -310,6 +454,12 @@ color = #FFFFFFFF
 align = right
 margin_x = 6
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Взять за руку / Позвать
 
@@ -321,6 +471,12 @@ color = #FFFFFFFF
 align = right
 margin_x = 5
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Зум
 
@@ -332,6 +488,12 @@ color = #FFFFFFFF
 align = left
 margin_x = 6
 margin_y = 3
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 По умолчанию
 
@@ -352,6 +514,12 @@ letter_spacing = 0.31
 color = #FFFFFFFF
 margin_x = 1
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Настройте кнопками направления
 
@@ -362,6 +530,12 @@ letter_spacing = 0
 color = #FFFFFFFF
 margin_x = -1
 margin_y = 4
+glow_mode = gaussian
+glow_radius = 1.8
+glow_spread = 1
+glow_strength = 2.4
+glow_noise = 30
+glow_color = #000000E0
 text =
 Продолжить?
 

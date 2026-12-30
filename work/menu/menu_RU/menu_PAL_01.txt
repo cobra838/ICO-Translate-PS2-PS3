@@ -432,8 +432,12 @@ color = #FFFFFFFF
 margin_x = 1
 margin_y = 3
 font_scale_x = 208.33
-glow_radius = 2
-glow_color = #ffffffb0
+glow_radius = 1.2
+glow_color = #000000C0
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
 text =
 B
 
@@ -444,8 +448,12 @@ color = #FFFFFFFF
 margin_x = 1
 margin_y = 2
 font_scale_x = 190.91
-glow_radius = 2
-glow_color = #ffffffb0
+glow_radius = 1.2
+glow_color = #000000C0
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
 text =
 0
 
@@ -456,8 +464,12 @@ color = #FFFFFFFF
 margin_x = 0
 margin_y = 3
 font_scale_x = 171.43
-glow_radius = 2
-glow_color = #ffffffb0
+glow_radius = 1.2
+glow_color = #000000C0
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
 text =
 1
 
@@ -468,8 +480,12 @@ color = #FFFFFFFF
 margin_x = 0
 margin_y = 3
 font_scale_x = 190
-glow_radius = 2
-glow_color = #ffffffb0
+glow_radius = 1.2
+glow_color = #000000C0
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
 text =
 2
 
@@ -480,8 +496,12 @@ color = #FFFFFFFF
 margin_x = 1
 margin_y = 3
 font_scale_x = 172.73
-glow_radius = 2
-glow_color = #ffffffb0
+glow_radius = 1.2
+glow_color = #000000C0
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
 text =
 3
 
@@ -492,8 +512,12 @@ color = #FFFFFFFF
 margin_x = 1
 margin_y = 4
 font_scale_x = 190
-glow_radius = 2
-glow_color = #ffffffb0
+glow_radius = 1.2
+glow_color = #000000C0
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
 text =
 4
 
@@ -504,8 +528,12 @@ color = #FFFFFFFF
 margin_x = 1
 margin_y = 2
 font_scale_x = 156.25
-glow_radius = 2
-glow_color = #ffffffb0
+glow_radius = 1.2
+glow_color = #000000C0
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
 text =
 A
 
@@ -515,8 +543,12 @@ color = #FFFFFFFF
 font_size = 15.75
 font_scale_x = 120
 margin_y = 3
-glow_radius = 2
-glow_color = #ffffffb0
+glow_radius = 1.2
+glow_color = #000000C0
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
 text =
 (
 
@@ -526,8 +558,12 @@ color = #FFFFFFFF
 font_size = 15.5
 font_scale_x = 120
 margin_y = 3
-glow_radius = 2
-glow_color = #ffffffb0
+glow_radius = 1.2
+glow_color = #000000C0
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
 text =
 )
 
@@ -540,8 +576,12 @@ margin_y = 3
 font_scale_x = 148.57
 outline_width = 0
 outline_color = #000000FF
-glow_radius = 1.5
+glow_radius = 1.2
 glow_color = #000000C0
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
 text =
 Светлее
 
@@ -554,8 +594,12 @@ margin_y = 3
 font_scale_x = 145.71
 outline_width = 0
 outline_color = #000000FF
-glow_radius = 1.5
+glow_radius = 1.2
 glow_color = #000000C0
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
 text =
 Темнее
 
@@ -568,8 +612,12 @@ margin_x = 1
 margin_y = 3
 outline_width = 0
 outline_color = #000000FF
-glow_radius = 1.5
+glow_radius = 1.2
 glow_color = #000000C0
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
 text =
 Да
 
@@ -581,8 +629,12 @@ font_scale_x = 145
 margin_y = 3
 outline_width = 0
 outline_color = #000000FF
-glow_radius = 1.5
+glow_radius = 1.2
 glow_color = #000000C0
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
 text =
 Нет
 

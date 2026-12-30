@@ -115,6 +115,12 @@ color = #FFFFFFFF
 margin_x = 1
 margin_y = 4
 font_scale_x = 153
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Вернуться в игру
 
@@ -126,6 +132,12 @@ color = #FFFFFFFF
 margin_x = 0
 margin_y = 4
 font_scale_x = 154.29
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Завершить игру
 
@@ -151,6 +163,12 @@ margin_x = 0
 margin_y = 4
 line_spacing = 2
 font_scale_x = 160.43
+glow_mode = gaussian
+glow_radius = 1.2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Игра будет завершена.
 Продолжить?

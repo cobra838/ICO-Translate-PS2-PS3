@@ -33,17 +33,20 @@ font_scale_x = 149.22
 color = #000000FF
 margin_x = 0
 margin_y = 4
+bold = true
 text =
 Load data failed
 
 [overwrite]
 rect = 0, 240, 680, 90
-font_size = 26.5
-font_scale_x = 149.54
+font_size = 25.6
+font_scale_x = 145.85
 color = #000000FF
-margin_x = -1
-margin_y = 3
-line_spacing = 8
+margin_x = 0
+margin_y = 4
+line_spacing = 1
+bold = true
+line_spacing_mode = baseline
 text =
 Saving will overwrite
 the data on this file.
@@ -51,22 +54,25 @@ Is this okay?
 
 [save_failed]
 rect = 0, 330, 640, 30
-font_size = 28.5
-font_scale_x = 143.54
+font_size = 25.6
+font_scale_x = 150
 color = #000000FF
-margin_x = 18
-margin_y = 3
+margin_x = 19
+margin_y = 4
+bold = true
 text =
 Save failed.
 
 [do_not_remove]
 rect = 0, 360, 680, 90
 font_size = 25.6
-font_scale_x = 160.49
+font_scale_x = 150
 color = #000000FF
 margin_x = 0
 margin_y = 4
-line_spacing = 8
+line_spacing = 1
+bold = true
+line_spacing_mode = baseline
 text =
 Please do not turn off the
 system when the HDD access
@@ -79,6 +85,7 @@ font_scale_x = 151.88
 color = #000000FF
 margin_x = -2
 margin_y = 4
+bold = true
 text =
 There is no save data.
 

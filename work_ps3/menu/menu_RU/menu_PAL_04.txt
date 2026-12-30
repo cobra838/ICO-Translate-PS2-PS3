@@ -96,7 +96,12 @@ color = #FFFFFFFF
 margin_x = 14
 margin_y = 0
 outline_width = 1
-glow_radius = 1
+glow_radius = 2
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Попиксельный режим
 
@@ -108,7 +113,12 @@ color = #FFFFFFFF
 margin_x = 3
 margin_y = 6
 outline_width = 1
-glow_radius = 1
+glow_radius = 2
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Стереоскопическое 3D
 
@@ -120,7 +130,12 @@ color = #FFFFFFFF
 margin_x = 0
 margin_y = 6
 outline_width = 1
-glow_radius = 1
+glow_radius = 2
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Вернуться в игру
 
@@ -132,18 +147,24 @@ color = #FFFFFFFF
 margin_x = 0
 margin_y = 6
 outline_width = 1
-glow_radius = 1
+glow_radius = 2
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 В главное меню
 
 [game_will_end]
 rect = 0, 350, 512, 60
 font_size = 25.6
-font_scale_x = 160.43
+font_scale_x = 146.81
 color = #000000FF
 margin_x = 0
 margin_y = 1
 line_spacing = 11
+bold = true
 text =
 Возврат в главное меню.
 Продолжить?
@@ -157,7 +178,12 @@ margin_x = 0
 margin_y = 8
 line_spacing = 9
 outline_width = 1
-glow_radius = 1
+glow_radius = 2
+glow_mode = gaussian
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
+glow_color = #000000C0
 text =
 Возврат в главное меню.
 Продолжить?
