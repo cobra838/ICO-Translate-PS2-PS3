@@ -28,6 +28,9 @@ glow_color = #000000C0
 wrap = false
 overflow = error
 
+[000.png] Man
+Get the sword.
+
 [001.png] Man
 Do not be angry with us.
 This is for the good of the village.

@@ -1,0 +1,13 @@
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\splash_EN\epilepsy_720.txt" "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\png\en"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\splash_EN\epilepsy_1080.txt" "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\png\en"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\splash_EN\sce_presents_720.txt" "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\png\en"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\splash_EN\sce_presents_1080.txt" "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\png\en"
+
+
+
+
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\splash_RU\epilepsy_720.txt" "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\png\ru"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\splash_RU\epilepsy_1080.txt" "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\png\ru"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\splash_RU\sce_presents_720.txt" "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\png\ru"
+"I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\tools_ps3\ico_menu.py" --png "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\splash_RU\sce_presents_1080.txt" "I:\Game\Ico (Europe) (En,Fr,De,Es,It)\ICO-Translate-PS2\work_ps3\splash_screen\png\ru"
+
