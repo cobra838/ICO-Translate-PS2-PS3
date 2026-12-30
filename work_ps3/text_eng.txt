@@ -25,7 +25,12 @@ letter_spacing = 0
 
 outline_width = 1
 outline_color = #000000FF
+
+glow_mode = gaussian
 glow_radius = 2
+glow_spread = 1
+glow_strength = 2
+glow_noise = 30
 glow_color = #000000C0
 
 wrap = false
