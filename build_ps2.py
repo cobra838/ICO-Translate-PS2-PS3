@@ -23,7 +23,7 @@ UNUSED = frozenset("""
 
 
 def run_tool(name: str, *arguments: str | Path) -> None:
-    command = [sys.executable, "-B", str(ROOT / "tools" / name),
+    command = [sys.executable, "-B", str(ROOT / "tools_ps2" / name),
                *(str(arg) for arg in arguments)]
     print("\n> " + subprocess.list2cmdline(command), flush=True)
     subprocess.run(command, check=True)
@@ -171,9 +171,9 @@ def main() -> int:
             if not any((args.menu_common / folder).is_dir() for folder in ("Font", "text")):
                 raise NotADirectoryError(f"COMMON folder must contain Font and/or text: {args.menu_common}")
         for name in ("ico_archive_df.py", "ico_nested_df.py", "ico_jim.py", "ico_subtitles.py", "ico_menu.py", "ico_tm2.py", "ico_menu_sync.py"):
-            if not (ROOT / "tools" / name).is_file():
-                raise FileNotFoundError(f"Tool not found: {ROOT / 'tools' / name}")
-        gzip = ROOT / "tools" / "gzip-1.15" / "gzip.exe"
+            if not (ROOT / "tools_ps2" / name).is_file():
+                raise FileNotFoundError(f"Tool not found: {ROOT / 'tools_ps2' / name}")
+        gzip = ROOT / "tools_ps2" / "gzip-1.15" / "gzip.exe"
         if not gzip.is_file():
             raise FileNotFoundError(f"Bundled gzip not found: {gzip}")
 

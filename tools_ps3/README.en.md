@@ -1,19 +1,19 @@
 # ICO PS3 CTXR
 
 ```cmd
-python tools_ps3\ico_ctxr.py unpack "work\data_eg01_000.ctxr" "work\data_eg01_000.dds"
-python tools_ps3\ico_ctxr.py pack "work\data_eg01_000.dds" "work\data_eg01_000_new.ctxr"
-python tools_ps3\ico_ctxr.py unpack-dir "work\ctxr" "work\dds"
-python tools_ps3\ico_ctxr.py unpack-all "work\ctxr" "work\dds_all"
-python tools_ps3\ico_ctxr.py pack-dir "work\dds" "work\ctxr_packed"
+python tools_ps3\ico_ctxr.py unpack "work_ps3\data_eg01_000.ctxr" "work_ps3\data_eg01_000.dds"
+python tools_ps3\ico_ctxr.py pack "work_ps3\data_eg01_000.dds" "work_ps3\data_eg01_000_new.ctxr"
+python tools_ps3\ico_ctxr.py unpack-dir "work_ps3\ctxr" "work_ps3\dds"
+python tools_ps3\ico_ctxr.py unpack-all "work_ps3\ctxr" "work_ps3\dds_all"
+python tools_ps3\ico_ctxr.py pack-dir "work_ps3\dds" "work_ps3\ctxr_packed"
 ```
 
 PNG previews:
 
 ```cmd
-python tools_ps3\ico_ctxr.py unpack "work\data_eg01_000.ctxr" "work\data_eg01_000.png" --png
-python tools_ps3\ico_ctxr.py unpack-dir "work\ctxr" "work\png" --png
-python tools_ps3\ico_ctxr.py unpack-all "work\ctxr" "work\png_all" --png
+python tools_ps3\ico_ctxr.py unpack "work_ps3\data_eg01_000.ctxr" "work_ps3\data_eg01_000.png" --png
+python tools_ps3\ico_ctxr.py unpack-dir "work_ps3\ctxr" "work_ps3\png" --png
+python tools_ps3\ico_ctxr.py unpack-all "work_ps3\ctxr" "work_ps3\png_all" --png
 ```
 
 - `--png`: unpack the base level as a PNG preview instead of DDS. Alpha 128 becomes 255; higher values are clipped. PNG is for viewing; packing still requires DDS Float.
@@ -35,7 +35,7 @@ python tools_ps3\ico_ctxr.py unpack-all "work\ctxr" "work\png_all" --png
 - The marker occupies DDS `dwReserved1[0:3]` (file offset `0x20`): `ICOL`, version `1`, flags `1` (little-endian integers). Editors may discard it when saving.
 
 ```cmd
-python tools_ps3\ico_ctxr.py pack "work\fog1.dds" "work\fog1.ctxr" --texture-lod
+python tools_ps3\ico_ctxr.py pack "work_ps3\fog1.dds" "work_ps3\fog1.ctxr" --texture-lod
 ```
 
 These 34 original textures have `TEXTURE_LOD=1`. Paths are relative to `PS3_GAME/USRDIR/ICO/ico`:
@@ -80,24 +80,9 @@ dfdatas/stgstaff3/object/sdf/st13c/texture/_ps3/st13c_fractal.ctxr
 ## Subtitles from TXT
 
 ```cmd
-python tools_ps3\ico_subtitles.py "work_ps3\text_rus.txt" "work_ps3\text_rus_dds" --overwrite
-python tools_ps3\ico_subtitles.py "work_ps3\text_rus.txt" "work_ps3\text_rus_png" --png --overwrite
+python tools_ps3\ico_menu.py "work_ps3\text_rus.txt" "work_ps3\text_rus_dds" --overwrite
+python tools_ps3\ico_menu.py "work_ps3\text_rus.txt" "work_ps3\text_rus_png" --png --overwrite
 ```
-
-- Uses text rendering from `tools/ico_subtitles.py`.
-- `[000.png]` and `[000.dds]` both produce `000.dds` by default, or `000.png` with `--png`.
-- `canvas_width` and `canvas_height` are the complete texture dimensions; both accept any positive integers. No splitting or automatic font scaling. Transparent DDS with non-power-of-two dimensions can be generated; packing them into CTXR is not yet supported.
-- DDS includes a full mipmap chain generated with BOX filtering.  
-`--mipmaps N` sets the number of levels including the base.  
-`--mipmaps 1` keeps only the base.
-
-- `--png`: base-level preview.
-- `--overwrite`: replace outputs.
-- `--force`: allow text clipping.
-- `--font`
-- `--font-size`: override TXT settings.
-- `--list-fonts`: list installed fonts.
-- Other TXT settings work as in the PS2 subtitle generator.
 
 ## Menu from TXT
 
@@ -108,7 +93,7 @@ python tools_ps3\ico_menu.py "work_ps3\menu\menu_RU\menu_PAL_01.txt" --png --ove
 python tools_ps3\ico_ctxr.py pack-dir "work_ps3\menu\menu_RU" "work_ps3\menu\ctxr_RU"
 ```
 
-- Same TXT settings and rendering as `tools/ico_menu.py`; outputs go beside TXT, or into the optional output folder.
+- Same TXT settings and rendering as `tools_ps2/ico_menu.py`; outputs go beside TXT, or into the optional output folder.
 - DDS uses RGBA16_FLOAT with a full BOX-filtered mipmap chain. `mipmaps = N` in TXT selects the level count, including the base; `--mipmaps N` overrides it. Without either, a full chain is generated.
 - Original menu_PAL_01/02/03 and scei use 11 levels; menu_PAL_04 uses 10; s3d_alert_uk uses 1.
 - `--png`: base PNG. `--alpha N`: override TXT alpha. PNG alpha 255 becomes DDS alpha 1.0 and CTXR alpha 128.

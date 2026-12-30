@@ -1,19 +1,19 @@
 # ICO PS3 CTXR
 
 ```cmd
-python tools_ps3\ico_ctxr.py unpack "work\data_eg01_000.ctxr" "work\data_eg01_000.dds"
-python tools_ps3\ico_ctxr.py pack "work\data_eg01_000.dds" "work\data_eg01_000_new.ctxr"
-python tools_ps3\ico_ctxr.py unpack-dir "work\ctxr" "work\dds"
-python tools_ps3\ico_ctxr.py unpack-all "work\ctxr" "work\dds_all"
-python tools_ps3\ico_ctxr.py pack-dir "work\dds" "work\ctxr_packed"
+python tools_ps3\ico_ctxr.py unpack "work_ps3\data_eg01_000.ctxr" "work_ps3\data_eg01_000.dds"
+python tools_ps3\ico_ctxr.py pack "work_ps3\data_eg01_000.dds" "work_ps3\data_eg01_000_new.ctxr"
+python tools_ps3\ico_ctxr.py unpack-dir "work_ps3\ctxr" "work_ps3\dds"
+python tools_ps3\ico_ctxr.py unpack-all "work_ps3\ctxr" "work_ps3\dds_all"
+python tools_ps3\ico_ctxr.py pack-dir "work_ps3\dds" "work_ps3\ctxr_packed"
 ```
 
 PNG для просмотра:
 
 ```cmd
-python tools_ps3\ico_ctxr.py unpack "work\data_eg01_000.ctxr" "work\data_eg01_000.png" --png
-python tools_ps3\ico_ctxr.py unpack-dir "work\ctxr" "work\png" --png
-python tools_ps3\ico_ctxr.py unpack-all "work\ctxr" "work\png_all" --png
+python tools_ps3\ico_ctxr.py unpack "work_ps3\data_eg01_000.ctxr" "work_ps3\data_eg01_000.png" --png
+python tools_ps3\ico_ctxr.py unpack-dir "work_ps3\ctxr" "work_ps3\png" --png
+python tools_ps3\ico_ctxr.py unpack-all "work_ps3\ctxr" "work_ps3\png_all" --png
 ```
 
 - `--png`: распаковать основной уровень в PNG для просмотра вместо DDS. Альфа 128 превращается в 255; более высокие значения обрезаются. PNG предназначен для просмотра; для сборки нужен DDS Float.
@@ -35,7 +35,7 @@ python tools_ps3\ico_ctxr.py unpack-all "work\ctxr" "work\png_all" --png
 - Метка занимает DDS `dwReserved1[0:3]` (смещение в файле `0x20`): `ICOL`, версия `1`, флаги `1` (целые числа little-endian). Редакторы могут удалять её при сохранении.
 
 ```cmd
-python tools_ps3\ico_ctxr.py pack "work\fog1.dds" "work\fog1.ctxr" --texture-lod
+python tools_ps3\ico_ctxr.py pack "work_ps3\fog1.dds" "work_ps3\fog1.ctxr" --texture-lod
 ```
 
 У этих 34 исходных текстур установлен `TEXTURE_LOD=1`. Пути указаны относительно `PS3_GAME/USRDIR/ICO/ico`:
@@ -80,24 +80,9 @@ dfdatas/stgstaff3/object/sdf/st13c/texture/_ps3/st13c_fractal.ctxr
 ## Субтитры из TXT
 
 ```cmd
-python tools_ps3\ico_subtitles.py "work_ps3\text_rus.txt" "work_ps3\text_rus_dds" --overwrite
-python tools_ps3\ico_subtitles.py "work_ps3\text_rus.txt" "work_ps3\text_rus_png" --png --overwrite
+python tools_ps3\ico_menu.py "work_ps3\text_rus.txt" "work_ps3\text_rus_dds" --overwrite
+python tools_ps3\ico_menu.py "work_ps3\text_rus.txt" "work_ps3\text_rus_png" --png --overwrite
 ```
-
-- Используется отрисовка текста из `tools/ico_subtitles.py`.
-- Блоки `[000.png]` и `[000.dds]` по умолчанию создают `000.dds`, а с `--png` — `000.png`.
-- `canvas_width` и `canvas_height` задают полный размер текстуры; принимают любые положительные целые числа. Без разделения изображения и автоматического масштабирования шрифта. Можно создавать прозрачные DDS с размерами, не равными степеням двойки; их сборка в CTXR пока не поддерживается.
-- DDS содержит полную цепочку mipmap, созданную фильтром BOX.  
-`--mipmaps N` задаёт количество уровней, включая основной.  
-`--mipmaps 1` оставляет только основной уровень.
-
-- `--png`: основной уровень в PNG для просмотра.
-- `--overwrite`: перезаписать результаты.
-- `--force`: разрешить обрезание текста.
-- `--font`
-- `--font-size`: переопределить настройки TXT.
-- `--list-fonts`: вывести список установленных шрифтов.
-- Остальные настройки TXT работают так же, как в генераторе субтитров PS2.
 
 ## Меню из TXT
 
@@ -108,7 +93,7 @@ python tools_ps3\ico_menu.py "work_ps3\menu\menu_RU\menu_PAL_01.txt" --png --ove
 python tools_ps3\ico_ctxr.py pack-dir "work_ps3\menu\menu_RU" "work_ps3\menu\ctxr_RU"
 ```
 
-- Настройки TXT и отрисовка такие же, как в `tools/ico_menu.py`; результаты сохраняются рядом с TXT или в указанную выходную папку.
+- Настройки TXT и отрисовка такие же, как в `tools_ps2/ico_menu.py`; результаты сохраняются рядом с TXT или в указанную выходную папку.
 - DDS использует RGBA16_FLOAT с полной цепочкой mipmap, созданной фильтром BOX. `mipmaps = N` в TXT задаёт количество уровней, включая основной; `--mipmaps N` переопределяет его. Если не указано ни то ни другое, создаётся полная цепочка.
 - В оригинале menu_PAL_01/02/03 и scei используют 11 уровней, menu_PAL_04 — 10, s3d_alert_uk — 1.
 - `--png`: основной уровень в PNG. `--alpha N`: переопределить альфу из TXT. Альфа PNG 255 превращается в альфу DDS 1.0 и альфу CTXR 128.

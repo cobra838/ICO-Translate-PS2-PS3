@@ -4,7 +4,7 @@ Unpack/pack ISO using [N4gtan/mkps2iso](https://github.com/N4gtan/mkps2iso)
 
 
 ```cmd
-python build.py --data "..\ICO PAL\Dfdatas\data.df" --text "work\text_rus.txt" --language EG --menu "work\menu\menu_RU" --menu-common "work\menu\COMMON_RU" --output "data_new.df"
+python build_ps2.py --data "..\ICO PAL\Dfdatas\data.df" --text "work_ps2\text_rus.txt" --language EG --menu "work_ps2\menu\menu_RU" --menu-common "work_ps2\menu\COMMON_RU" --output "data_new.df"
 ```
 
 - `--data`: original `data.df` (required).
@@ -12,10 +12,10 @@ python build.py --data "..\ICO PAL\Dfdatas\data.df" --text "work\text_rus.txt" -
 - `--language`: language to replace: `EG` English (default), `FR` French, `GR` German, `IT` Italian, `SP` Spanish.
 - `--menu`: optional PAL menu folder containing PNGs and/or TXTs. TXT-generated PNGs take precedence.
 - `--menu-common`: optional COMMON folder containing `Font` and/or `text` subfolders with PNGs and/or TXTs.
-- `--output`: output archive path (default: `data_new.df` beside `build.py`). Overwrites an existing file.
+- `--output`: output archive path (default: `data_new.df` beside `build_ps2.py`). Overwrites an existing file.
 - `--force`: allow text clipping when generating subtitles and menus.
 
-PS2: [English](tools/README.en.md) | [Russian](tools/README.ru.md)
+PS2: [English](tools_ps2/README.en.md) | [Russian](tools_ps2/README.ru.md)
 
 ___
 
