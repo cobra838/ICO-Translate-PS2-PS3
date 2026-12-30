@@ -38,3 +38,9 @@ python tools_ps3\ico_menu.py "work_ps3\text_rus.txt" "work_build_ps3\text_rus_pn
 - `--auto-scale "PARAMETERS"` — параметры для пересчёта через запятую, вместе с целевой шириной и высотой.
 
 Полученный DDS преобразуйте в CTXR командой `ico_ctxr.py pack`.
+
+## Субтитры PS3
+
+Текстура — 1024×128, игра выводит верхние 1024×96.
+
+При `vertical_align = center` задайте `margin_y = -16`, чтобы центрировать текст в этой области.

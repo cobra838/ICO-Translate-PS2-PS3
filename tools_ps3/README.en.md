@@ -38,3 +38,9 @@ python tools_ps3\ico_menu.py "work_ps3\text_rus.txt" "work_build_ps3\text_rus_pn
 - `--auto-scale "PARAMETERS"` selects comma-separated parameters to rescale, together with the target width and height.
 
 Convert the generated DDS to CTXR with `ico_ctxr.py pack`.
+
+## PS3 subtitles
+
+The texture is 1024×128, but the game displays the top 1024×96.
+
+With `vertical_align = center`, set `margin_y = -16` to center the text in this area.

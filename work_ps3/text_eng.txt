@@ -1,6 +1,6 @@
 canvas_width = 1024
 canvas_height = 128
-alpha = 128
+alpha = 255
 color_mode = rgba
 debug_bounds = false
 
@@ -19,7 +19,7 @@ color = #FFFFFFFF
 align = center
 vertical_align = center
 margin_x = 0
-margin_y = 0
+margin_y = -16
 line_spacing = 2
 letter_spacing = 0
 
@@ -27,8 +27,8 @@ outline_width = 1
 outline_color = #000000FF
 
 glow_mode = gaussian
-glow_radius = 2
-glow_spread = 1
+glow_radius = 4
+glow_spread = 2
 glow_strength = 2
 glow_noise = 30
 glow_color = #000000C0
