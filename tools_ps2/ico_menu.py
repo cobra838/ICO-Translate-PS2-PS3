@@ -1127,7 +1127,7 @@ def render_block(block: Block, font_spec, force: bool, button_font_spec=None) ->
     return (tile, size)
 
 
-def neutral_palette(image: Image.Image, count: int, fixed_colors, normalize_alpha):
+def neutral_palette(image: Image.Image, count: int, fixed_colors, normalize_alpha, foreground_colors=()):
     """Keep foreground RGB while fitting its coverage separately from shadow shades."""
     def pixels(raw):
         return zip(raw[0::4], raw[1::4], raw[2::4], raw[3::4])
@@ -1141,11 +1141,14 @@ def neutral_palette(image: Image.Image, count: int, fixed_colors, normalize_alph
             candidates.append(pixel)
     reserved = set(candidates)
     brightest = max((max(pixel[:3]) for pixel in frequencies if pixel[3]), default=255)
+    foreground_colors = set(foreground_colors)
     def role(pixel):
         if max(pixel[:3]) <= 2:
             return 'shadow'
         if min(pixel[:3]) >= brightest - 2:
             return 'foreground'
+        if pixel[:3] in foreground_colors:
+            return pixel[:3]
         return 'mixed'
     # Bitmap white (254/254) and text white (255/255) are effectively
     # the same solid endpoint. Reuse it instead of wasting an edge shade.
@@ -1165,7 +1168,7 @@ def neutral_palette(image: Image.Image, count: int, fixed_colors, normalize_alph
         return image
     # Fixed bitmap colours already provide coverage for their roles. Counting them avoids spending extra slots on shadows while text edges get only one.
     fixed_roles = Counter(role(pixel) for pixel in candidates if pixel[3])
-    slots = {key: 0 if fixed_roles[key] else 1 for key in pools}
+    slots = {key: min(3, len(pools[key])) if isinstance(key, tuple) else (0 if fixed_roles[key] else 1) for key in pools}
     if available < sum(slots.values()):
         return None
     priorities = {'foreground': 0.55, 'shadow': 0.25, 'mixed': 0.20}
@@ -1173,7 +1176,7 @@ def neutral_palette(image: Image.Image, count: int, fixed_colors, normalize_alph
         eligible = [key for key in pools if slots[key] < len(pools[key])]
         if not eligible:
             break
-        key = max(eligible, key=lambda key: priorities[key] / (fixed_roles[key] + slots[key] + 1))
+        key = max(eligible, key=lambda key: priorities.get(key, priorities['mixed']) / (fixed_roles[key] + slots[key] + 1))
         slots[key] += 1
     for key, frequencies_in_pool in pools.items():
         if not slots[key]:
@@ -1194,6 +1197,8 @@ def neutral_palette(image: Image.Image, count: int, fixed_colors, normalize_alph
             total = sum(group.values())
             total_alpha = sum(pixel[3] * frequency for pixel, frequency in group.items())
             a = normalize_alpha(round(total_alpha / total))
+            if isinstance(key, tuple) and any(pixel[3] == 255 for pixel in group):
+                a = 255
             rgb = tuple(round(sum(pixel[channel] * pixel[3] * frequency for pixel, frequency in group.items()) / total_alpha) for channel in range(3))
             candidate = (*rgb, a) if a else (0, 0, 0, 0)
             if candidate not in candidates:
@@ -1208,8 +1213,8 @@ def neutral_palette(image: Image.Image, count: int, fixed_colors, normalize_alph
             best = pixel
         elif pixel in fixed_equivalents:
             best = fixed_equivalents[pixel]
-        elif role(pixel) in ('foreground', 'shadow'):
-            # A translucent white edge must stay white on both dark and light backgrounds.
+        elif role(pixel) != 'mixed':
+            # Preserve text RGB on both dark and light backgrounds.
             eligible = [candidate for candidate in candidates if candidate[3] and role(candidate) == role(pixel)]
             if eligible:
                 best = min(eligible, key=lambda candidate: (abs(pixel[3] - candidate[3]), sum(abs(pixel[c] - candidate[c]) for c in range(3))))
@@ -1225,7 +1230,7 @@ def neutral_palette(image: Image.Image, count: int, fixed_colors, normalize_alph
     return Image.frombytes('RGBA', image.size, b''.join(mapping[pixel] for pixel in pixels(raw)))
 
 
-def indexed_png(image: Image.Image, count: int, fixed_colors=(), alpha_max: int=128) -> Image.Image:
+def indexed_png(image: Image.Image, count: int, fixed_colors=(), alpha_max: int=128, foreground_colors=()) -> Image.Image:
 
     def normalize_alpha(a):
         return (255 if a == 255 else a // 2 * 2) if alpha_max == 128 else a
@@ -1248,12 +1253,12 @@ def indexed_png(image: Image.Image, count: int, fixed_colors=(), alpha_max: int=
         # Reserve small icon palettes separately from neutral text and halo shades.
         neutral = Image.frombytes('RGBA', image.size, b''.join(bytes((0, 0, 0, 0) if pixel in chromatic else pixel) for pixel in pixels(image)))
         neutral_fixed = [pixel for pixel in fixed_colors if max(pixel[:3]) - min(pixel[:3]) <= 2]
-        reduced = neutral_palette(neutral, count - len(chromatic), neutral_fixed, normalize_alpha)
+        reduced = neutral_palette(neutral, count - len(chromatic), neutral_fixed, normalize_alpha, foreground_colors)
         if reduced is not None:
             image = Image.frombytes('RGBA', image.size, b''.join(bytes(original if original in chromatic else grey) for original, grey in zip(pixels(image), pixels(reduced))))
             colors = set(pixels(image))
     if len(colors | {(0, 0, 0, 0)}) > count and all(max(pixel[:3]) - min(pixel[:3]) <= 2 for pixel in colors):
-        reduced = neutral_palette(image, count, fixed_colors, normalize_alpha)
+        reduced = neutral_palette(image, count, fixed_colors, normalize_alpha, foreground_colors)
         if reduced is not None:
             image = reduced
             colors = set(pixels(image))
@@ -1481,7 +1486,8 @@ def render_menu(menu: Menu, base: Path, force: bool=False, *, fonts=None) -> Ima
     elif menu.color_mode == 'rgba':
         image = rgba_png(canvas, menu.alpha)
     else:
-        image = indexed_png(canvas, menu.colors, fixed_colors, menu.alpha)
+        foreground_colors = {rgba(block.settings.color)[:3] for block in menu.blocks if not block.shape and not block.settings.embedded_color}
+        image = indexed_png(canvas, menu.colors, fixed_colors, menu.alpha, foreground_colors)
     image = pack_strips(image, menu.strip_width)
     image.info['text_overflow'] = problems
     image.info['glow_overflow'] = warnings
