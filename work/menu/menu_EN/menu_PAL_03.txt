@@ -1,4 +1,4 @@
-texture = menu_PAL_03.tm2
+texture = menu_PAL_03
 canvas_width = 512
 canvas_height = 256
 alpha = 128

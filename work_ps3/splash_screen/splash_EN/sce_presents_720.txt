@@ -1,4 +1,4 @@
-texture = sce_presents_720.png
+texture = sce_presents_720
 canvas_width = 1280
 canvas_height = 720
 mipmaps = 1

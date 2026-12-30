@@ -1,8 +1,13 @@
-canvas_width = 4096
-canvas_height = 384
+canvas_width = 2048
+canvas_height = 1024
 alpha = 128
 color_mode = indexed
 debug_bounds = false
+
+output_mode = separate
+packing = split
+split_width = 2048
+split_height = 384
 
 font = arial
 font_size = 120

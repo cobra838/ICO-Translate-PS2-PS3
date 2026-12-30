@@ -1,10 +1,15 @@
 ;From https://glitterberri.com/ico/unused-dialogue-and-retranslation/
 ;Archive https://web.archive.org/web/20261020182141/https://glitterberri.com/ico/unused-dialogue-and-retranslation/
-canvas_width = 512
-canvas_height = 48
+canvas_width = 256
+canvas_height = 128
 alpha = 128
 color_mode = indexed
-debug_bounds = true
+debug_bounds = false
+
+output_mode = separate
+packing = split
+split_width = 256
+split_height = 48
 
 font = arial
 font_size = 17

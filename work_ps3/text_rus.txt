@@ -4,6 +4,9 @@ alpha = 128
 color_mode = rgba
 debug_bounds = false
 
+packing = none
+output_mode = separate
+
 font = arial
 font_size = 30
 font_scale_x = 130

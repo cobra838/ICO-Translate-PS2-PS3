@@ -1,4 +1,4 @@
-texture = scei.png
+texture = scei
 canvas_width = 1024
 canvas_height = 512
 mipmaps = 11

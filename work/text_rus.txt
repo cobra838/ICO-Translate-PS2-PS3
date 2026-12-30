@@ -1,8 +1,13 @@
-canvas_width = 512
-canvas_height = 48
+canvas_width = 256
+canvas_height = 128
 alpha = 128
 color_mode = indexed
-debug_bounds = false
+colors = 16
+
+output_mode = separate
+packing = split
+split_width = 256
+split_height = 48
 
 font = arial
 font_size = 15
@@ -15,18 +20,26 @@ color = #FFFFFFFF
 
 align = center
 vertical_align = center
+
 margin_x = 0
 margin_y = 0
 line_spacing = 2
 letter_spacing = 0
 
-outline_width = 1
+outline_width = 0
 outline_color = #000000FF
-glow_radius = 2
-glow_color = #000000C0
+
+glow_mode = contour
+glow_radius = 5.5
+glow_spread = 1
+glow_strength = 0.95
+glow_noise = 30
+glow_color = #000000FF
 
 wrap = false
 overflow = error
+min_font_size = 1
+debug_bounds = false
 
 [000.png] Man
 Принеси меч.

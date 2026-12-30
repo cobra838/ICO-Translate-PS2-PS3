@@ -1,4 +1,4 @@
-texture = epilepsy_720.png
+texture = epilepsy_720
 canvas_width = 1280
 canvas_height = 720
 mipmaps = 1

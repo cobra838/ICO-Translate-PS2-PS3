@@ -1,10 +1,16 @@
-canvas_width = 512
-canvas_height = 48
+canvas_width = 256
+canvas_height = 128
 alpha = 128
 color_mode = indexed
+debug_bounds = false
+
+output_mode = separate
+packing = split
+split_width = 256
+split_height = 48
 
 font = arial
-font_size = 17
+font_size = 15
 font_scale_x = 130
 bold = true
 italic = false
@@ -13,8 +19,8 @@ background = #00000000
 color = #FFFFFFFF
 
 align = center
-vertical_align = bottom
-margin_x = 8
+vertical_align = center
+margin_x = 0
 margin_y = 0
 line_spacing = 2
 letter_spacing = 0

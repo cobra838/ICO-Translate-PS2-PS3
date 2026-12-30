@@ -1,4 +1,4 @@
-texture = s3d_alert_uk.png
+texture = s3d_alert_uk
 canvas_width = 512
 canvas_height = 512
 mipmaps = 1

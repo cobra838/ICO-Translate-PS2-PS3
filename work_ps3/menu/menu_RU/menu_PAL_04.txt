@@ -1,4 +1,4 @@
-texture = menu_PAL_04.png
+texture = menu_PAL_04
 canvas_width = 512
 canvas_height = 512
 mipmaps = 10
